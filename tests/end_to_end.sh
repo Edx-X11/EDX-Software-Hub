@@ -7,7 +7,7 @@ t=$(mktemp -d); port=${PORT:-8911}
 trap 'kill $pid 2>/dev/null || true; chmod -R u+w "$t"; rm -rf "$t"' EXIT
 go build -o "$t/hubsmith" ./cmd/hubsmith
 "$t/hubsmith" keygen -out "$t/key" -pub "$t/pub" >/dev/null
-mkdir -p "$t/apps/icons" "$t/www"; cp apps/rbihub.json "$t/apps/"; cp apps/icons/rbihub.png "$t/apps/icons/"
+mkdir -p "$t/apps/icons" "$t/apps/shots" "$t/www"; cp apps/rbihub.json "$t/apps/"; cp apps/icons/rbihub.png "$t/apps/icons/"; cp apps/shots/rbihub.webp "$t/apps/shots/"
 # a bare repository that plain http can serve, for the store to read tags from
 git init -q --bare "$t/www/Edx-X11/rbi-software-hub"
 bare() { git -C "$t/www/Edx-X11/rbi-software-hub" -c user.name=t -c user.email=t@example.org "$@"; }

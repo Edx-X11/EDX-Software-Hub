@@ -10,10 +10,9 @@
     if (/Linux|X11|CrOS|Chrome OS/.test(pf + ua)) return /aarch64|arm64/.test(pf + ua) ? "linux/arm64" : /armv/.test(pf + ua) ? "linux/armv7" : "linux/amd64";
     return "";
   }
-  var KEY = "rbihub-system", pick = document.getElementById("system"), mine = "";
-  try { mine = localStorage.getItem(KEY) || ""; } catch (e) {}
-  mine = mine || guess();
-  function has(list, s) { return !s || list.indexOf(s) > -1 || list.indexOf(s.split("/")[0] + "/any") > -1 || list.indexOf("any/any") > -1; }
+  var KEY = "rbihub-os", pick = document.getElementById("system"), tabs = document.getElementById("tabs"), mine = guess(), os = null;
+  try { os = localStorage.getItem(KEY); } catch (e) {}
+  if (os === null) os = mine.split("/")[0];
   function set(s) {
     for (var i = 0; i < pick.options.length; i++) if (pick.options[i].value === s) { pick.selectedIndex = i; return true; }
     return false;
@@ -22,31 +21,45 @@
 
   var find = document.getElementById("find");
   function front() {
-    var s = pick.value, n = 0, ws = find.value.toLowerCase().split(/\s+/).filter(Boolean);
+    var n = 0, ws = find.value.toLowerCase().split(/\s+/).filter(Boolean);
     all(".app", function (li) {
-      var hay = li.dataset.words;
-      li.hidden = !has(li.dataset.fits.split(" "), s) || !ws.every(function (w) { return hay.indexOf(w) > -1; });
+      var fits = !os || li.dataset.fits.split(" ").some(function (p) { return p === "any/any" || p.split("/")[0] === os; });
+      li.hidden = !fits || !ws.every(function (w) { return li.dataset.words.indexOf(w) > -1; });
       if (!li.hidden) n++;
     });
     all(".shelf", function (x) { x.hidden = !x.querySelector("li:not([hidden])"); });
+    all("[data-os]", function (b) { b.setAttribute("aria-pressed", String(b.dataset.os === os)); });
     document.getElementById("none").hidden = n > 0;
     document.getElementById("count").textContent = n + (n === 1 ? " app" : " apps");
-    all("[data-sys]", function (c) { c.hidden = !!s && c.dataset.sys.split(" ").indexOf(s.split("/")[0]) < 0; });
+    all("[data-sys]", function (c) { c.hidden = !!os && c.dataset.sys.split(" ").indexOf(os) < 0; });
   }
   function one() { all("[data-build]", function (b) { b.hidden = b.dataset.build !== pick.value; }); }
 
-  if (pick && pick.hasAttribute("data-app")) {
-    if (mine && !set(mine) && !set(mine.split("/")[0] + "/any") && !set("any/any")) {
+  if (pick) { // one app: this computer's download, or the nearest thing to it
+    var near = function (o) {
+      for (var i = 0; i < pick.options.length; i++) if (pick.options[i].value.split("/")[0] === o) { pick.selectedIndex = i; return true; }
+      return false;
+    };
+    var ok = mine.split("/")[0] === os && set(mine) || os && set(os + "/any") || set("any/any") || set(os === "darwin" ? "darwin/arm64" : os + "/amd64") || os && near(os);
+    if (os && !ok) {
       var m = document.getElementById("missing");
       m.textContent = "It doesn't come for your computer yet. These are the ones it has.";
       m.hidden = false;
     }
     one();
     pick.addEventListener("change", one);
-  } else if (pick) {
-    set(mine); front();
+  } else if (tabs) {
+    tabs.hidden = false;
+    if (!tabs.querySelector('[data-os="' + os + '"]')) os = "";
+    tabs.addEventListener("click", function (e) {
+      var b = e.target.closest("button");
+      if (!b) return;
+      os = b.dataset.os;
+      try { localStorage.setItem(KEY, os); } catch (x) {}
+      front();
+    });
     find.addEventListener("input", front);
-    pick.addEventListener("change", function () { try { localStorage.setItem(KEY, pick.value); } catch (e) {} front(); });
+    front();
   }
 
   if (navigator.clipboard) all(".cmd", function (c) {

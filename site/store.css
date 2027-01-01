@@ -32,6 +32,11 @@ body:not(.one) main, body:not(.one) .foot { max-width: 82rem; }
 .pick { display: flex; flex-wrap: wrap; align-items: end; gap: 0.9rem 1.2rem; margin-top: 1.8rem; }
 .pick label { display: grid; gap: 0.3rem; font-weight: 600; } .pick .find { flex: 0 1 24rem; min-width: 0; }
 .pick p { color: var(--dim); padding-bottom: 0.7rem; }
+.tabs { display: flex; flex-wrap: wrap; border: 1px solid var(--line); border-radius: 4px; overflow: hidden; }
+.tabs button { font: 600 1.05rem/1 var(--sans); min-height: 46px; padding: 0 1.15rem; color: var(--ink); background: var(--raise); border: 0; border-right: 1px solid var(--line); cursor: pointer; }
+.tabs button:last-child { border-right: 0; } .tabs button:hover { color: var(--bright); }
+.tabs button[aria-pressed="true"] { background: var(--go); color: var(--on-go); }
+.tabs button:focus-visible { outline-offset: -5px; outline-color: currentColor; }
 select, input { font: 600 1.05rem/1.2 var(--sans); color: var(--bright); background: var(--raise); border: 1px solid var(--line); border-radius: 4px; padding: 0.7rem 0.8rem; max-width: 100%; min-height: 48px; }
 input { width: 100%; font-weight: 400; } input::placeholder { color: var(--dim); opacity: 1; }
 .shelf { padding-top: 2.8rem; }
@@ -76,5 +81,5 @@ input { width: 100%; font-weight: 400; } input::placeholder { color: var(--dim);
 @media (max-width: 760px) {
   .cmds, .cols { grid-template-columns: minmax(0, 1fr); }
   .title { grid-template-columns: 72px minmax(0, 1fr); gap: 1rem; }
-  .pick .find { flex-basis: 100%; }
+  .pick .find, .tabs { flex: 1 0 100%; } .tabs button { flex: 1 1 auto; padding: 0 0.6rem; font-size: 1rem; }
 }

@@ -43,7 +43,13 @@ func pages(c *catalog.Catalogue, pub ed25519.PublicKey, from, to, url string) er
 		},
 		"seal":     func(sum string) string { return strings.Join(catalog.Seal(sum), " ") },
 		"friendly": hub.Friendly,
-		"size":     size,
+		"osname": func(o string) string {
+			if o == "darwin" {
+				return "Mac"
+			}
+			return hub.Friendly(o + "/any")
+		},
+		"size": size,
 		"plats": func(a catalog.App) string {
 			var o []string
 			for _, b := range a.Builds {
@@ -78,13 +84,13 @@ func pages(c *catalog.Catalogue, pub ed25519.PublicKey, from, to, url string) er
 		}
 		v.Shelves[i].Apps = append(v.Shelves[i].Apps, a)
 		for _, b := range a.Builds {
-			sys[b.Platform] = true
+			o, _, _ := strings.Cut(b.Platform, "/")
+			sys[o] = true
 		}
 	}
-	for _, p := range []string{"windows/amd64", "windows/arm64", "darwin/arm64", "darwin/amd64", "linux/amd64", "linux/arm64", "linux/armv7", "freebsd/amd64", "freebsd/arm64"} {
-		s, _, _ := strings.Cut(p, "/")
-		if sys[p] || sys[s+"/any"] || sys["any/any"] {
-			v.Systems = append(v.Systems, p)
+	for _, o := range []string{"windows", "darwin", "linux", "freebsd"} {
+		if sys[o] {
+			v.Systems = append(v.Systems, o)
 		}
 	}
 	// The shelves people look for first come first. Any new one goes before the last.

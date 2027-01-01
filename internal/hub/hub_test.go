@@ -337,3 +337,118 @@ func TestMenuEntryQuoting(t *testing.T) {
 		t.Error(got)
 	}
 }
+
+// A list that arrives while something is being installed: neither may undo the other.
+func TestListAndInstallAtOnce(t *testing.T) {
+	s := open4shop(t)
+	s.put("1.0.0", targz(t, tar.Header{Name: "w/bin/wellies", Uname: "#!/bin/sh\n"}))
+	ls, err := s.h.Lists(context.Background(), true)
+	if err != nil {
+		t.Fatal(err)
+	}
+	h := *s.h
+	var during error
+	h.Progress = func(string, int64, int64) { // in the middle of the download
+		s.c.Serial = 50
+		s.publish()
+		_, during = s.h.Lists(context.Background(), true)
+	}
+	if _, err := h.Install(context.Background(), &ls[0], &ls[0].Apps[0], false); err != nil || during != nil {
+		t.Fatal(err, during)
+	}
+	s.c.Serial = 40
+	s.publish()
+	if _, err := s.h.Lists(context.Background(), true); err == nil {
+		t.Error("an older list was taken after the install")
+	}
+	stop := make(chan struct{})
+	go func() {
+		defer close(stop)
+		for i := int64(51); i < 400; i++ {
+			s.h.see("test", i)
+		}
+	}()
+	for range 60 {
+		if _, err := h.Install(context.Background(), &ls[0], &ls[0].Apps[0], true); err != nil {
+			t.Fatal(err)
+		}
+		if st, err := s.h.State(); err != nil || len(st.Apps) != 1 {
+			t.Fatal("the app was forgotten", err)
+		}
+	}
+	<-stop
+}
+
+func TestOddFolderNames(t *testing.T) {
+	s := open4shop(t)
+	t.Setenv("EDXHUB_HOME", filepath.Join(t.TempDir(), "my [old] *stuff"))
+	if runtime.GOOS == "windows" {
+		t.Setenv("EDXHUB_HOME", filepath.Join(t.TempDir(), "my [old] stuff"))
+	}
+	h, err := New()
+	if err != nil {
+		t.Fatal(err)
+	}
+	defer removeAll(h.Root)
+	s.h = h
+	h.AddStore(Store{"test", s.srv.URL, base64.StdEncoding.EncodeToString(s.priv.Public().(ed25519.PublicKey))})
+	s.put("1.0.0", targz(t, tar.Header{Name: "w/bin/wellies", Uname: "#!/bin/sh\n"}))
+	if _, err := s.install(); err != nil {
+		t.Fatal(err)
+	}
+	os.MkdirAll(filepath.Join(h.Root, "apps", "a.b.C", "1.0-left"), 0o755)
+	ps, err := h.Doctor()
+	n := 0
+	for _, p := range ps {
+		if p.Fix != nil {
+			n++
+		}
+	}
+	if err != nil || n != 1 {
+		t.Error("doctor should find the one leftover", n, err)
+	}
+}
+
+// Whatever is in an archive, nothing may land outside its folder or hang.
+func FuzzUnpack(f *testing.F) {
+	tt := &testing.T{}
+	f.Add(targz(tt, tar.Header{Name: "a/b", Uname: "x"}, tar.Header{Name: "a/c", Typeflag: tar.TypeSymlink, Linkname: "b"}), byte(0))
+	f.Add(targz(tt, tar.Header{Name: "a", Typeflag: tar.TypeSymlink, Linkname: ".."}, tar.Header{Name: "a/x", Uname: "x"}), byte(0))
+	var z bytes.Buffer
+	w := zip.NewWriter(&z)
+	e, _ := w.Create("a/b.txt")
+	e.Write([]byte("hello"))
+	w.Close()
+	f.Add(z.Bytes(), byte(1))
+	f.Fuzz(func(t *testing.T, b []byte, kind byte) {
+		d := t.TempDir()
+		in, name := filepath.Join(d, "in"), "x.tar.gz"
+		if kind%2 == 1 {
+			name = "x.zip"
+		} else if len(b) > 2 && b[0] != 0x1f { // let it get past the gzip
+			var g bytes.Buffer
+			z := gzip.NewWriter(&g)
+			z.Write(b)
+			z.Close()
+			b = g.Bytes()
+		}
+		os.WriteFile(in, b, 0o600)
+		out := filepath.Join(d, "box", "out")
+		unpack(context.Background(), in, name, out)
+		for _, p := range []string{d, filepath.Join(d, "box")} {
+			es, _ := os.ReadDir(p)
+			if len(es) > 2 || p != d && len(es) > 1 {
+				t.Fatal("something got out", es)
+			}
+		}
+		filepath.WalkDir(out, func(p string, e os.DirEntry, err error) error {
+			if err == nil && e.Type()&os.ModeSymlink != 0 {
+				to, _ := os.Readlink(p)
+				if r, err := filepath.Rel(out, filepath.Join(filepath.Dir(p), to)); err != nil || filepath.IsAbs(to) || strings.HasPrefix(r, "..") {
+					t.Fatal("a link points outside", p, to)
+				}
+			}
+			return nil
+		})
+	})
+}

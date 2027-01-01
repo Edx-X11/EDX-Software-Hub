@@ -209,7 +209,12 @@ func openMac(ctx context.Context, a *catalog.App, kind, file, name, work string)
 		}
 		done = func() { exec.Command("hdiutil", "detach", disk, "-force").Run() }
 	}
-	found, _ := filepath.Glob(filepath.Join(disk, "*.app"))
+	var found []string
+	for _, p := range inFolder(disk) {
+		if strings.HasSuffix(p, ".app") && !strings.HasPrefix(filepath.Base(p), ".") {
+			found = append(found, p)
+		}
+	}
 	if len(found) != 1 {
 		done()
 		return "", func() {}, fmt.Errorf("%s's download should hold one app and has %d", a.Name, len(found))

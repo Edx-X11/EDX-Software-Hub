@@ -188,29 +188,61 @@ func (h *Hub) missing(r *Receipt) {
 	}
 }
 
-// installMac copies the app out of a disk image into your own Applications folder.
-func (h *Hub) installMac(ctx context.Context, st *State, old, r *Receipt, a *catalog.App, file, work string) (*Receipt, error) {
+// openMac finds the one app inside a download: a disk image, or a zip. Call done when it's been copied.
+func openMac(ctx context.Context, a *catalog.App, kind, file, name, work string) (app string, done func(), err error) {
+	done = func() {}
 	disk := filepath.Join(work, "disk")
-	if err := os.Mkdir(disk, 0o755); err != nil {
-		return nil, err
+	if kind == "app" {
+		if err = unpack(ctx, file, name, disk); err != nil {
+			return "", done, err
+		}
+	} else {
+		if err = os.Mkdir(disk, 0o755); err != nil {
+			return "", done, err
+		}
+		dmg := filepath.Join(work, "download.dmg")
+		if err = os.Rename(file, dmg); err != nil {
+			return "", done, err
+		}
+		if out, err := exec.CommandContext(ctx, "hdiutil", "attach", dmg, "-nobrowse", "-readonly", "-noautoopen", "-mountpoint", disk).CombinedOutput(); err != nil {
+			return "", done, fmt.Errorf("couldn't open %s's disk image: %s", a.Name, bytes.TrimSpace(out))
+		}
+		done = func() { exec.Command("hdiutil", "detach", disk, "-force").Run() }
 	}
-	dmg := filepath.Join(work, "download.dmg")
-	if err := os.Rename(file, dmg); err != nil {
-		return nil, err
-	}
-	if out, err := exec.CommandContext(ctx, "hdiutil", "attach", dmg, "-nobrowse", "-readonly", "-noautoopen", "-mountpoint", disk).CombinedOutput(); err != nil {
-		return nil, fmt.Errorf("couldn't open %s's disk image: %s", a.Name, bytes.TrimSpace(out))
-	}
-	defer exec.Command("hdiutil", "detach", disk, "-force").Run()
 	found, _ := filepath.Glob(filepath.Join(disk, "*.app"))
 	if len(found) != 1 {
-		return nil, fmt.Errorf("%s's disk image should hold one app and has %d", a.Name, len(found))
+		done()
+		return "", func() {}, fmt.Errorf("%s's download should hold one app and has %d", a.Name, len(found))
 	}
+	return found[0], done, nil
+}
+
+// signed makes sure a Mac will start the app. One whose maker's signature is broken is turned away. One that was never
+// signed gets a signature of this computer's own: its checksum was checked against the store's list before it was opened.
+func signed(ctx context.Context, a *catalog.App, app string) error {
+	if _, err := os.Lstat(filepath.Join(app, "Contents", "_CodeSignature")); errors.Is(err, os.ErrNotExist) {
+		if out, err := exec.CommandContext(ctx, "codesign", "--force", "--deep", "--sign", "-", app).CombinedOutput(); err != nil {
+			return fmt.Errorf("couldn't get %s ready for this Mac: %s", a.Name, bytes.TrimSpace(out))
+		}
+	}
+	if out, err := exec.CommandContext(ctx, "codesign", "--verify", "--deep", app).CombinedOutput(); err != nil {
+		return fmt.Errorf("%s's own signature doesn't hold up, so it wasn't installed: %s", a.Name, bytes.TrimSpace(out))
+	}
+	return nil
+}
+
+// installMac puts an app into your own Applications folder.
+func (h *Hub) installMac(ctx context.Context, st *State, old, r *Receipt, a *catalog.App, b *catalog.Build, file, work string) (*Receipt, error) {
+	app, done, err := openMac(ctx, a, b.Kind, file, b.Name, work)
+	if err != nil {
+		return nil, err
+	}
+	defer done()
 	if err := os.MkdirAll(h.MacApps, 0o755); err != nil {
 		return nil, err
 	}
-	to := filepath.Join(h.MacApps, filepath.Base(found[0]))
-	_, err := os.Lstat(to)
+	to := filepath.Join(h.MacApps, filepath.Base(app))
+	_, err = os.Lstat(to)
 	there := err == nil
 	if there && (old == nil || old.Dir != to) {
 		return nil, fmt.Errorf("there's already a %s that the hub didn't install. Move it to the Bin and try again", to)
@@ -218,12 +250,12 @@ func (h *Hub) installMac(ctx context.Context, st *State, old, r *Receipt, a *cat
 	fresh := filepath.Join(h.MacApps, ".rbihub-"+a.Alias+".app")
 	removeAll(fresh)
 	defer removeAll(fresh)
-	if out, err := exec.CommandContext(ctx, "ditto", found[0], fresh).CombinedOutput(); err != nil {
+	if out, err := exec.CommandContext(ctx, "ditto", app, fresh).CombinedOutput(); err != nil {
 		return nil, fmt.Errorf("couldn't copy %s: %s", a.Name, bytes.TrimSpace(out))
 	}
-	// An app whose own signature is broken won't start, so find out now and keep the old one.
-	if out, err := exec.CommandContext(ctx, "codesign", "--verify", "--deep", fresh).CombinedOutput(); err != nil {
-		return nil, fmt.Errorf("%s's own signature doesn't hold up, so it wasn't installed: %s", a.Name, bytes.TrimSpace(out))
+	// Better to find out now, and keep the old one, than to put on an app that won't start.
+	if err := signed(ctx, a, fresh); err != nil {
+		return nil, err
 	}
 	aside := filepath.Join(h.MacApps, ".rbihub-old-"+a.Alias+".app")
 	removeAll(aside)

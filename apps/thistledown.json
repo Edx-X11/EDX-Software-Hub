@@ -1,0 +1,125 @@
+{
+  "id": "xyz.etworks.Thistledown",
+  "alias": "thistledown",
+  "name": "Thistledown",
+  "shelf": "Everyday",
+  "summary": "Chat, calls and files straight between friends, with no server to rent",
+  "about": [
+    "Spaces with channels, voice, video and screen sharing",
+    "IRC, Matrix, XMPP and Twitch chat in the same window",
+    "Bots, themes and profiles you can script"
+  ],
+  "words": [
+    "chat",
+    "discord",
+    "irc",
+    "matrix",
+    "xmpp",
+    "voice",
+    "call",
+    "friends"
+  ],
+  "homepage": "https://edx-x11.github.io/Thistledown/",
+  "repo": "Edx-X11/Thistledown",
+  "licence": "MPL-2.0",
+  "shot": "thistledown.webp",
+  "data": {
+    "linux": [
+      "{config}/Thistledown"
+    ],
+    "freebsd": [
+      "{config}/Thistledown"
+    ],
+    "windows": [
+      "{config}/Thistledown"
+    ],
+    "darwin": [
+      "{config}/Thistledown"
+    ]
+  },
+  "builds": {
+    "linux/amd64": {
+      "file": "Thistledown-{version}-linux-amd64.tar.gz",
+      "kind": "archive",
+      "run": "thistledown",
+      "bins": {
+        "thistledown": "thistledown"
+      },
+      "window": true,
+      "desktop": {
+        "Args": "%u",
+        "GenericName": "Chat",
+        "Categories": "Network;Chat;IRCClient;InstantMessaging;",
+        "Keywords": "chat;irc;voice;call;",
+        "MimeType": "x-scheme-handler/thistledown;"
+      },
+      "needs": "Chrome, Chromium, Edge or Brave"
+    },
+    "linux/arm64": {
+      "file": "Thistledown-{version}-linux-arm64.tar.gz",
+      "kind": "archive",
+      "run": "thistledown",
+      "bins": {
+        "thistledown": "thistledown"
+      },
+      "window": true,
+      "desktop": {
+        "Args": "%u",
+        "GenericName": "Chat",
+        "Categories": "Network;Chat;IRCClient;InstantMessaging;",
+        "Keywords": "chat;irc;voice;call;",
+        "MimeType": "x-scheme-handler/thistledown;"
+      },
+      "needs": "Chrome, Chromium, Edge or Brave"
+    },
+    "freebsd/amd64": {
+      "file": "Thistledown-{version}-freebsd-amd64.tar.gz",
+      "kind": "archive",
+      "run": "thistledown",
+      "bins": {
+        "thistledown": "thistledown"
+      },
+      "window": true,
+      "desktop": {
+        "Args": "%u",
+        "GenericName": "Chat",
+        "Categories": "Network;Chat;IRCClient;InstantMessaging;",
+        "Keywords": "chat;irc;voice;call;",
+        "MimeType": "x-scheme-handler/thistledown;"
+      },
+      "needs": "Chrome, Chromium, Edge or Brave"
+    },
+    "windows/amd64": {
+      "file": "Thistledown-{version}-windows-amd64.zip",
+      "kind": "archive",
+      "run": "Thistledown.exe",
+      "bins": {
+        "thistledown": "Thistledown.exe"
+      },
+      "window": true,
+      "needs": "Chrome, Edge or Brave"
+    },
+    "windows/arm64": {
+      "file": "Thistledown-{version}-windows-arm64.zip",
+      "kind": "archive",
+      "run": "Thistledown.exe",
+      "bins": {
+        "thistledown": "Thistledown.exe"
+      },
+      "window": true,
+      "needs": "Chrome, Edge or Brave"
+    },
+    "darwin/arm64": {
+      "file": "Thistledown-{version}-mac-arm64.zip",
+      "kind": "app",
+      "window": true,
+      "needs": "Chrome, Edge or Brave"
+    },
+    "darwin/amd64": {
+      "file": "Thistledown-{version}-mac-amd64.zip",
+      "kind": "app",
+      "window": true,
+      "needs": "Chrome, Edge or Brave"
+    }
+  }
+}

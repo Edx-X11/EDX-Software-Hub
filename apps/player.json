@@ -1,0 +1,125 @@
+{
+  "id": "xyz.etworks.Player",
+  "alias": "player",
+  "name": "EDX Player",
+  "shelf": "Everyday",
+  "summary": "Your music, videos, radio, YouTube, Spotify and torrents in one player",
+  "about": [
+    "Two decks that blend songs with their beats lined up",
+    "MilkDrop, lyrics in time and classic Winamp skins",
+    "Three songs in the box, written for it"
+  ],
+  "words": [
+    "music",
+    "video",
+    "radio",
+    "mp3",
+    "youtube",
+    "spotify",
+    "torrent",
+    "winamp"
+  ],
+  "homepage": "https://edx-x11.github.io/EDX-Player/",
+  "repo": "Edx-X11/EDX-Player",
+  "licence": "MPL-2.0",
+  "shot": "player.webp",
+  "data": {
+    "linux": [
+      "{config}/EDX Player"
+    ],
+    "freebsd": [
+      "{config}/EDX Player"
+    ],
+    "windows": [
+      "{config}/EDX Player"
+    ],
+    "darwin": [
+      "{config}/EDX Player"
+    ]
+  },
+  "builds": {
+    "linux/amd64": {
+      "file": "EDX-Player-{version}-linux-amd64.tar.gz",
+      "kind": "archive",
+      "run": "edx-player",
+      "bins": {
+        "edx-player": "edx-player"
+      },
+      "window": true,
+      "desktop": {
+        "Args": "%U",
+        "GenericName": "Music and video player",
+        "Categories": "AudioVideo;Audio;Video;Player;",
+        "Keywords": "music;video;radio;torrent;",
+        "MimeType": "audio/mpeg;audio/flac;audio/ogg;audio/mp4;audio/x-wav;audio/opus;video/mp4;video/webm;application/x-bittorrent;x-scheme-handler/magnet;"
+      },
+      "needs": "Chrome, Chromium, Edge or Brave"
+    },
+    "linux/arm64": {
+      "file": "EDX-Player-{version}-linux-arm64.tar.gz",
+      "kind": "archive",
+      "run": "edx-player",
+      "bins": {
+        "edx-player": "edx-player"
+      },
+      "window": true,
+      "desktop": {
+        "Args": "%U",
+        "GenericName": "Music and video player",
+        "Categories": "AudioVideo;Audio;Video;Player;",
+        "Keywords": "music;video;radio;torrent;",
+        "MimeType": "audio/mpeg;audio/flac;audio/ogg;audio/mp4;audio/x-wav;audio/opus;video/mp4;video/webm;application/x-bittorrent;x-scheme-handler/magnet;"
+      },
+      "needs": "Chrome, Chromium, Edge or Brave"
+    },
+    "freebsd/amd64": {
+      "file": "EDX-Player-{version}-freebsd-amd64.tar.gz",
+      "kind": "archive",
+      "run": "edx-player",
+      "bins": {
+        "edx-player": "edx-player"
+      },
+      "window": true,
+      "desktop": {
+        "Args": "%U",
+        "GenericName": "Music and video player",
+        "Categories": "AudioVideo;Audio;Video;Player;",
+        "Keywords": "music;video;radio;torrent;",
+        "MimeType": "audio/mpeg;audio/flac;audio/ogg;audio/mp4;audio/x-wav;audio/opus;video/mp4;video/webm;application/x-bittorrent;x-scheme-handler/magnet;"
+      },
+      "needs": "Chrome, Chromium, Edge or Brave"
+    },
+    "windows/amd64": {
+      "file": "EDX-Player-{version}-windows-amd64.zip",
+      "kind": "archive",
+      "run": "EDX Player.exe",
+      "bins": {
+        "edx-player": "EDX Player.exe"
+      },
+      "window": true,
+      "needs": "Chrome, Edge or Brave"
+    },
+    "windows/arm64": {
+      "file": "EDX-Player-{version}-windows-arm64.zip",
+      "kind": "archive",
+      "run": "EDX Player.exe",
+      "bins": {
+        "edx-player": "EDX Player.exe"
+      },
+      "window": true,
+      "needs": "Chrome, Edge or Brave"
+    },
+    "darwin/arm64": {
+      "file": "EDX-Player-{version}-mac-arm64.zip",
+      "kind": "app",
+      "window": true,
+      "needs": "Chrome, Edge or Brave"
+    },
+    "darwin/amd64": {
+      "file": "EDX-Player-{version}-mac-amd64.zip",
+      "kind": "app",
+      "window": true,
+      "needs": "Chrome, Edge or Brave"
+    }
+  }
+}

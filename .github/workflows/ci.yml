@@ -37,11 +37,15 @@ jobs:
           "$python" -m http.server 8911 --bind 127.0.0.1 -d _site > /dev/null 2>&1 &
           sleep 3
           ./rbihub.exe store add test http://127.0.0.1:8911 "$(grep -v '#' pub.tmp)"
-          ./rbihub.exe install drive crate rb-files
+          ./rbihub.exe install drive crate rb-files player thistledown
           ./rbihub.exe list
+          if [ "$RUNNER_OS" = macOS ]; then
+            for a in "EDX Player" Thistledown; do codesign --verify --deep "$RBIHUB_HOME/Applications/$a.app"; done
+            "$RBIHUB_HOME/Applications/Thistledown.app/Contents/MacOS/thistledown" --version
+          fi
           ./rbihub.exe doctor
           ./rbihub.exe install --again drive
-          ./rbihub.exe uninstall drive crate rb-files
+          ./rbihub.exe uninstall drive crate rb-files player thistledown player thistledown
           test -z "$(./rbihub.exe list --json | tr -d '[] \r\n')"
   builds:
     runs-on: ubuntu-latest

@@ -28,7 +28,7 @@ The app's GitHub release has to carry a `SHA256SUMS` file. The store finds the n
 }
 ```
 
-- `kind` is `archive` (zip, tar.gz, tar.xz, tar.bz2), `dmg`, `program` for a single file, or `jar` for a Java one. `any/any` as the platform means every computer.
+- `kind` is `archive` (zip, tar.gz, tar.xz, tar.bz2), `dmg`, `app` for a Mac app in a zip, `program` for a single file, or `jar` for a Java one. `any/any` as the platform means every computer.
 - `run` is the program inside, `bins` the commands it adds, and `window` gives it a menu entry.
 - `data` lists its settings folders for `--purge`, such as `{"linux": ["{config}/wellies"]}`. Leave it out if you aren't sure.
 - `sums` and `tag` are there if yours aren't called `SHA256SUMS` and `v{version}`. If a release has no checksums, set `sums` to `-` and the store makes its own.

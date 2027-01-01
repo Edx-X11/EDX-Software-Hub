@@ -476,8 +476,8 @@ func (h *Hub) Install(ctx context.Context, sh *Shelf, a *catalog.App, again bool
 				err = os.Chmod(filepath.Join(fresh, filepath.FromSlash(b.Run)), 0o755)
 			}
 		}
-	case "dmg":
-		return h.installMac(ctx, st, old, r, a, file, work)
+	case "dmg", "app":
+		return h.installMac(ctx, st, old, r, a, b, file, work)
 	}
 	if err != nil {
 		return nil, fmt.Errorf("couldn't unpack %s: %w", a.Name, err)

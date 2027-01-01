@@ -60,7 +60,7 @@ type Build struct {
 	Platform string `json:"platform"` // linux/amd64, windows/arm64, darwin/any …
 	Name     string `json:"name"`     // the file's own name
 	File
-	Kind    string            `json:"kind"`              // archive, dmg, program or jar
+	Kind    string            `json:"kind"`              // archive, dmg, app, program or jar
 	Run     string            `json:"run,omitempty"`     // the program inside, for the menu and for "run"
 	Bins    map[string]string `json:"bins,omitempty"`    // command name → program inside
 	Window  bool              `json:"window"`            // has a window, so it gets a menu entry
@@ -167,7 +167,7 @@ func (c *Catalogue) Check() error {
 				if !CleanPath(b.Run) {
 					return bad("bad program path %q", b.Run)
 				}
-			case "dmg":
+			case "dmg", "app":
 			default:
 				return bad("unknown kind %q", b.Kind)
 			}

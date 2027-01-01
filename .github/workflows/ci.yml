@@ -35,7 +35,7 @@ jobs:
           ./hubsmith.exe build -key key.tmp -url http://127.0.0.1:8911 -out _site
           python=$(command -v python3 || command -v python)
           "$python" -m http.server 8911 --bind 127.0.0.1 -d _site > /dev/null 2>&1 &
-          sleep 3
+          for _ in $(seq 1 60); do curl -fsS -m 2 -o /dev/null http://127.0.0.1:8911/catalogue.json && break; sleep 1; done
           ./rbihub.exe store add test http://127.0.0.1:8911 "$(grep -v '#' pub.tmp)"
           ./rbihub.exe install drive crate rb-files player thistledown
           ./rbihub.exe list
@@ -45,7 +45,7 @@ jobs:
           fi
           ./rbihub.exe doctor
           ./rbihub.exe install --again drive
-          ./rbihub.exe uninstall drive crate rb-files player thistledown player thistledown
+          ./rbihub.exe uninstall drive crate rb-files player thistledown
           test -z "$(./rbihub.exe list --json | tr -d '[] \r\n')"
   builds:
     runs-on: ubuntu-latest

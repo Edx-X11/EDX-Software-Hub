@@ -1,8 +1,8 @@
 # Adding an app
 
-Like Flathub, each app is one file in this repository: `apps/NAME.json`, with a square PNG in `apps/icons`. Open a pull request with both.
+Like Flathub, each app is one file in this repository: `apps/NAME.json`, with a square PNG in `apps/icons` and a real screenshot in `apps/shots`. Open a pull request with all three.
 
-The app's GitHub release has to carry a `SHA256SUMS` file. The store reads the version from the file names, so you never edit the manifest for a new release.
+The app's GitHub release has to carry a `SHA256SUMS` file. The store finds the newest version from its tags, so you never edit the manifest for a new release.
 
 ```json
 {
@@ -14,6 +14,7 @@ The app's GitHub release has to carry a `SHA256SUMS` file. The store reads the v
   "about": ["Three things worth knowing"],
   "repo": "Edx-X11/Wellies",
   "licence": "MIT",
+  "shot": "wellies.webp",
   "builds": {
     "linux/amd64": {
       "file": "wellies-{version}-linux-x86_64.tar.gz",
@@ -27,10 +28,10 @@ The app's GitHub release has to carry a `SHA256SUMS` file. The store reads the v
 }
 ```
 
-- `kind` is `archive` (zip, tar.gz, tar.xz, tar.bz2), `dmg`, or `program` for a single file.
+- `kind` is `archive` (zip, tar.gz, tar.xz, tar.bz2), `dmg`, `program` for a single file, or `jar` for a Java one. `any/any` as the platform means every computer.
 - `run` is the program inside, `bins` the commands it adds, and `window` gives it a menu entry.
 - `data` lists its settings folders for `--purge`, such as `{"linux": ["{config}/wellies"]}`. Leave it out if you aren't sure.
-- `sums` and `tag` are there if yours aren't called `SHA256SUMS` and `v{version}`.
+- `sums` and `tag` are there if yours aren't called `SHA256SUMS` and `v{version}`. If a release has no checksums, set `sums` to `-` and the store makes its own.
 
 Try it with `sh tests/end_to_end.sh`, or build the real store with a throwaway key as `.github/workflows/ci.yml` does.
 

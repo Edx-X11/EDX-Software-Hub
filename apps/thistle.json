@@ -2,7 +2,7 @@
   "id": "xyz.etworks.Thistle",
   "alias": "thistle",
   "name": "Thistle",
-  "shelf": "Online",
+  "shelf": "Everyday",
   "summary": "The browser you define: script any page, chat browser to browser, pick a mood",
   "about": [
     "Moods change its look, picture and sound",
@@ -18,7 +18,7 @@
   "homepage": "https://edx-x11.github.io/Thistle/",
   "repo": "Edx-X11/Thistle",
   "licence": "MPL-2.0",
-  "shot": "thistle.png",
+  "shot": "thistle.webp",
   "builds": {
     "linux/amd64": {
       "file": "thistle-{version}-linux-x86_64.tar.xz",

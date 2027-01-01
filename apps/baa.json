@@ -1,0 +1,52 @@
+{
+  "id": "xyz.etworks.DailyBaa",
+  "alias": "baa",
+  "name": "Daily Baa",
+  "shelf": "Games and Minecraft",
+  "summary": "Find the hidden sheep in six guesses, a new one every day",
+  "about": [
+    "The same sheep for everyone, once a day",
+    "Practice as often as you like",
+    "Keeps your streak"
+  ],
+  "words": [
+    "game",
+    "sheep",
+    "puzzle",
+    "daily"
+  ],
+  "homepage": "https://guess.etworks.xyz/",
+  "repo": "Edx-X11/Daily-Baa",
+  "sums": "SHA256SUMS-apps.txt",
+  "licence": "MIT",
+  "builds": {
+    "linux/amd64": {
+      "file": "Daily-Baa-{version}-linux-x86_64.tar.gz",
+      "kind": "archive",
+      "run": "Daily-Baa/daily-baa",
+      "bins": {
+        "daily-baa": "Daily-Baa/daily-baa"
+      },
+      "window": true,
+      "needs": "WebKitGTK 4.1, from your system's packages (webkit2gtk-4.1 on Arch, libwebkit2gtk-4.1-0 on Ubuntu)",
+      "desktop": {
+        "Categories": "Game;"
+      }
+    },
+    "windows/amd64": {
+      "file": "Daily-Baa-{version}-windows-x64-portable.zip",
+      "kind": "archive",
+      "run": "Daily-Baa/Daily-Baa.exe",
+      "bins": {
+        "daily-baa": "Daily-Baa/Daily-Baa.exe"
+      },
+      "window": true
+    },
+    "darwin/any": {
+      "file": "Daily-Baa-{version}-macos-universal.dmg",
+      "kind": "dmg",
+      "window": true
+    }
+  },
+  "shot": "baa.webp"
+}

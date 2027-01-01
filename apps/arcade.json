@@ -1,0 +1,50 @@
+{
+  "id": "xyz.etworks.Arcade",
+  "alias": "arcade",
+  "name": "EDX Terminal Arcade",
+  "shelf": "Games and Minecraft",
+  "summary": "Small number games you play by typing",
+  "about": [
+    "Codebreaker, and the number game that started it",
+    "Feels like a terminal, needs no setting up"
+  ],
+  "words": [
+    "game",
+    "numbers",
+    "codebreaker"
+  ],
+  "homepage": "https://arcade.etworks.xyz/",
+  "repo": "Edx-X11/EDX-Terminal-Arcade",
+  "sums": "SHA256SUMS-apps.txt",
+  "licence": "MIT",
+  "builds": {
+    "linux/amd64": {
+      "file": "EDX-Terminal-Arcade-{version}-linux-x86_64.tar.gz",
+      "kind": "archive",
+      "run": "EDX-Terminal-Arcade/edx-arcade",
+      "bins": {
+        "edx-arcade": "EDX-Terminal-Arcade/edx-arcade"
+      },
+      "window": true,
+      "needs": "WebKitGTK 4.1, from your system's packages (webkit2gtk-4.1 on Arch, libwebkit2gtk-4.1-0 on Ubuntu)",
+      "desktop": {
+        "Categories": "Game;"
+      }
+    },
+    "windows/amd64": {
+      "file": "EDX-Terminal-Arcade-{version}-windows-x64-portable.zip",
+      "kind": "archive",
+      "run": "EDX-Terminal-Arcade/EDX-Terminal-Arcade.exe",
+      "bins": {
+        "edx-arcade": "EDX-Terminal-Arcade/EDX-Terminal-Arcade.exe"
+      },
+      "window": true
+    },
+    "darwin/any": {
+      "file": "EDX-Terminal-Arcade-{version}-macos-universal.dmg",
+      "kind": "dmg",
+      "window": true
+    }
+  },
+  "shot": "arcade.webp"
+}

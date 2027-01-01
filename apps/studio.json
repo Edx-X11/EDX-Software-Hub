@@ -1,0 +1,44 @@
+{
+  "id": "xyz.etworks.Studio",
+  "alias": "studio",
+  "name": "EDX-Studio",
+  "shelf": "Terminal and code",
+  "summary": "Write RBIScript, build voxel worlds and walk around in them",
+  "about": [
+    "A code editor for RBIScript",
+    "A world builder you can play in",
+    "Opens NBT, schematics and RBI crates"
+  ],
+  "words": [
+    "ide",
+    "editor",
+    "voxel",
+    "game",
+    "code"
+  ],
+  "homepage": "https://github.com/Edx-X11/EDX-Studio",
+  "repo": "Edx-X11/EDX-Studio",
+  "licence": "MIT",
+  "builds": {
+    "linux/amd64": {
+      "file": "EDX-Studio-portable-{version}.tar.gz",
+      "kind": "archive",
+      "run": "edx-studio/bin/edx-studio",
+      "bins": {
+        "edx-studio": "edx-studio/bin/edx-studio"
+      },
+      "window": true,
+      "needs": "Java 21 or newer",
+      "desktop": {
+        "Categories": "Development;IDE;"
+      }
+    },
+    "darwin/arm64": {
+      "file": "EDX-Studio-{version}.dmg",
+      "kind": "dmg",
+      "window": true
+    }
+  },
+  "shot": "studio.webp",
+  "sums": "SHA256SUMS.txt"
+}

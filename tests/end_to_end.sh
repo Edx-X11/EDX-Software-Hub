@@ -8,12 +8,16 @@ trap 'kill $pid 2>/dev/null || true; chmod -R u+w "$t"; rm -rf "$t"' EXIT
 go build -o "$t/hubsmith" ./cmd/hubsmith
 "$t/hubsmith" keygen -out "$t/key" -pub "$t/pub" >/dev/null
 mkdir -p "$t/apps/icons" "$t/www"; cp apps/rbihub.json "$t/apps/"; cp apps/icons/rbihub.png "$t/apps/icons/"
+# a bare repository that plain http can serve, for the store to read tags from
+git init -q --bare "$t/www/Edx-X11/rbi-software-hub"
+bare() { git -C "$t/www/Edx-X11/rbi-software-hub" -c user.name=t -c user.email=t@example.org "$@"; }
 rel="$t/www/Edx-X11/rbi-software-hub/releases"
 os=$(go env GOOS); arch=$(go env GOARCH)
 release() {
   mkdir -p "$rel/download/v$1" "$rel/latest"
   CGO_ENABLED=0 go build -ldflags "-X github.com/Edx-X11/rbi-software-hub/internal/hub.Version=$1" -o "$rel/download/v$1/rbihub-$1-$os-$arch" ./cmd/rbihub
   (cd "$rel/download/v$1" && { sha256sum rbihub-* 2>/dev/null || shasum -a 256 rbihub-*; } > SHA256SUMS)
+  bare tag "v$1" "$(bare commit-tree -m "$1" "$(bare mktree </dev/null)")"; bare update-server-info
   rm -rf "$rel/latest/download"; cp -R "$rel/download/v$1" "$rel/latest/download"
 }
 smith() { "$t/hubsmith" build -key "$t/key" -apps "$t/apps" -github "http://127.0.0.1:$port" -url "http://127.0.0.1:$port" -out "$t/www" "$@"; }
@@ -33,7 +37,7 @@ smith -prev "http://127.0.0.1:$port"
 "$hub" version | grep -q "rbihub 0.1.1"
 # the same version with different insides has to be refused, and the store keeps what it sealed
 echo x >> "$rel/download/v0.1.1/rbihub-0.1.1-$os-$arch"
-(cd "$rel/download/v0.1.1" && { sha256sum rbihub-* 2>/dev/null || shasum -a 256 rbihub-*; } > ../../latest/download/SHA256SUMS)
+(cd "$rel/download/v0.1.1" && { sha256sum rbihub-* 2>/dev/null || shasum -a 256 rbihub-*; } > SHA256SUMS)
 smith -prev "http://127.0.0.1:$port" | grep "changed after the store sealed it"
 if "$hub" install --again rbihub; then echo "installed a changed file"; exit 1; fi
 "$hub" version | grep -q "rbihub 0.1.1"

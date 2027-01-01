@@ -2,7 +2,7 @@
   "id": "xyz.etworks.Hub",
   "alias": "rbihub",
   "name": "rbihub",
-  "shelf": "Make things",
+  "shelf": "Terminal and code",
   "summary": "The store's own command: puts apps on, updates them and takes them off",
   "about": [
     "One line to install, one to update everything",
@@ -172,5 +172,6 @@
       },
       "window": false
     }
-  }
+  },
+  "shot": "rbihub.webp"
 }

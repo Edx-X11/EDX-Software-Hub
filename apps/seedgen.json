@@ -1,0 +1,33 @@
+{
+  "id": "xyz.etworks.Seedgen",
+  "alias": "seedgen",
+  "name": "RBI Seedgen",
+  "shelf": "Games and Minecraft",
+  "summary": "Turn anything you type into the exact Minecraft seed it makes",
+  "about": [
+    "Seeds from text, from a phrase, or at random",
+    "A seed of the day, the same for everyone"
+  ],
+  "words": [
+    "minecraft",
+    "seed",
+    "world"
+  ],
+  "homepage": "https://seeds.etworks.xyz/",
+  "repo": "Edx-X11/RBI-Seedgen",
+  "licence": "MIT",
+  "sums": "SHA256SUMS.txt",
+  "builds": {
+    "any/any": {
+      "file": "seedgen-{version}.jar",
+      "kind": "jar",
+      "run": "seedgen.jar",
+      "bins": {
+        "seedgen": "seedgen.jar"
+      },
+      "window": false,
+      "needs": "Java 21 or newer"
+    }
+  },
+  "shot": "seedgen.webp"
+}

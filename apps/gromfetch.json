@@ -1,0 +1,44 @@
+{
+  "id": "xyz.etworks.Gromfetch",
+  "alias": "gromfetch",
+  "name": "gromfetch",
+  "shelf": "Terminal and code",
+  "summary": "Your computer's details at a glance, in the terminal",
+  "about": [
+    "System, processor, memory and graphics card",
+    "One tiny program written in C",
+    "The opening act for any terminal"
+  ],
+  "words": [
+    "neofetch",
+    "fastfetch",
+    "fetch",
+    "system"
+  ],
+  "homepage": "https://gromfetch.etworks.xyz/",
+  "repo": "Edx-X11/Gromfetch",
+  "tag": "gromfetchv{version}",
+  "sums": "-",
+  "licence": "GPL-3.0",
+  "builds": {
+    "linux/amd64": {
+      "file": "gromfetch-linux-x86_64.tar.gz",
+      "kind": "archive",
+      "run": "gromfetch",
+      "bins": {
+        "gromfetch": "gromfetch"
+      },
+      "window": false
+    },
+    "windows/amd64": {
+      "file": "gromfetch-windows-x86_64.zip",
+      "kind": "archive",
+      "run": "gromfetch.exe",
+      "bins": {
+        "gromfetch": "gromfetch.exe"
+      },
+      "window": false
+    }
+  },
+  "shot": "gromfetch.webp"
+}

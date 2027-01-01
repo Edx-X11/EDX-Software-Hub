@@ -36,10 +36,21 @@ func (h *Hub) link(ctx context.Context, a *catalog.App, b *catalog.Build, r *Rec
 	sort.Strings(names)
 	for _, n := range names {
 		target, p := filepath.Join(r.Dir, filepath.FromSlash(b.Bins[n])), h.binPath(n)
-		if h.System == "windows" {
-			// %~dp0 isn't used: the command has to point at the exact version that's installed.
-			err = writeWhole(p, []byte("@echo off\r\n\""+strings.ReplaceAll(target, "%", "%%")+"\" %*\r\n"), 0o755)
-		} else {
+		line := starter(target)
+		ext := strings.ToLower(filepath.Ext(target))
+		switch {
+		case h.System == "windows":
+			// The command names the exact version that's installed, so an update changes them together.
+			for i, w := range line {
+				line[i] = "\"" + strings.ReplaceAll(w, "%", "%%") + "\""
+			}
+			err = writeWhole(p, []byte("@echo off\r\n"+strings.Join(line, " ")+" %*\r\n"), 0o755)
+		case len(line) > 1 || ext == ".sh": // scripts often look for their files beside $0, which a link would hide
+			for i, w := range line {
+				line[i] = "'" + strings.ReplaceAll(w, "'", `'\''`) + "'"
+			}
+			err = writeWhole(p, []byte("#!/bin/sh\nexec "+strings.Join(line, " ")+" \"$@\"\n"), 0o755)
+		default:
 			err = swapLink(target, p)
 		}
 		if err != nil {
@@ -115,10 +126,18 @@ func menuEntry(a *catalog.App, b *catalog.Build, run, icon string) []byte {
 func (h *Hub) shortcut(ctx context.Context, lnk, target, about string) error {
 	ctx, stop := context.WithTimeout(ctx, time.Minute)
 	defer stop()
+	line := starter(target)
+	start, args := line[0], line[1:]
+	if len(args) > 0 { // a script: the shortcut starts what runs it
+		if p, err := exec.LookPath(start); err == nil {
+			start = p
+		}
+		args[len(args)-1] = "\"" + target + "\""
+	}
 	// The values travel as environment variables, so nothing in a name can be taken for a command.
 	c := exec.CommandContext(ctx, "powershell", "-NoProfile", "-NonInteractive", "-Command",
-		`$s=(New-Object -ComObject WScript.Shell).CreateShortcut($env:RBIHUB_LNK);$s.TargetPath=$env:RBIHUB_TARGET;$s.WorkingDirectory=$env:RBIHUB_DIR;$s.Description=$env:RBIHUB_ABOUT;$s.Save()`)
-	c.Env = append(os.Environ(), "RBIHUB_LNK="+lnk, "RBIHUB_TARGET="+target, "RBIHUB_DIR="+filepath.Dir(target), "RBIHUB_ABOUT="+about)
+		`$s=(New-Object -ComObject WScript.Shell).CreateShortcut($env:RBIHUB_LNK);$s.TargetPath=$env:RBIHUB_TARGET;$s.Arguments=$env:RBIHUB_ARGS;$s.WorkingDirectory=$env:RBIHUB_DIR;$s.Description=$env:RBIHUB_ABOUT;$s.Save()`)
+	c.Env = append(os.Environ(), "RBIHUB_LNK="+lnk, "RBIHUB_TARGET="+start, "RBIHUB_ARGS="+strings.Join(args, " "), "RBIHUB_DIR="+filepath.Dir(target), "RBIHUB_ABOUT="+about)
 	out, err := c.CombinedOutput()
 	if err != nil {
 		return fmt.Errorf("%w: %s", err, bytes.TrimSpace(out))
@@ -140,6 +159,12 @@ func (h *Hub) refreshMenus(ctx context.Context) {
 
 // missing warns if a Linux program needs libraries that aren't on this computer.
 func (h *Hub) missing(r *Receipt) {
+	if strings.HasSuffix(r.Run, ".jar") {
+		if _, err := exec.LookPath("java"); err != nil {
+			h.Say("! %s needs Java, which isn't on this computer yet. Get version 21 or newer from https://adoptium.net", r.Name)
+		}
+		return
+	}
 	if h.System != "linux" {
 		return
 	}

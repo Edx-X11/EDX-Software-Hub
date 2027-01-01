@@ -470,7 +470,7 @@ func (h *Hub) Install(ctx context.Context, sh *Shelf, a *catalog.App, again bool
 	switch b.Kind {
 	case "archive":
 		err = unpack(ctx, file, b.Name, fresh)
-	case "program":
+	case "program", "jar":
 		if err = os.MkdirAll(filepath.Dir(filepath.Join(fresh, filepath.FromSlash(b.Run))), 0o755); err == nil {
 			if err = os.Rename(file, filepath.Join(fresh, filepath.FromSlash(b.Run))); err == nil {
 				err = os.Chmod(filepath.Join(fresh, filepath.FromSlash(b.Run)), 0o755)
@@ -533,6 +533,17 @@ func (h *Hub) Install(ctx context.Context, sh *Shelf, a *catalog.App, again bool
 	h.refreshMenus(ctx)
 	h.missing(r)
 	return r, nil
+}
+
+// starter is how a program is started. Most start themselves.
+func starter(run string) []string {
+	switch strings.ToLower(filepath.Ext(run)) {
+	case ".jar":
+		return []string{"java", "-jar", run}
+	case ".ps1":
+		return []string{"powershell", "-NoProfile", "-ExecutionPolicy", "Bypass", "-File", run}
+	}
+	return []string{run}
 }
 
 // seal makes the app's folder read-only, so its own updater leaves updating to the hub.
@@ -678,7 +689,8 @@ func (h *Hub) Run(r *Receipt, args []string) error {
 		}
 		return exec.Command("open", c...).Run()
 	}
-	c := exec.Command(r.Run, args...)
+	line := append(starter(r.Run), args...)
+	c := exec.Command(line[0], line[1:]...)
 	c.Stdin, c.Stdout, c.Stderr = os.Stdin, os.Stdout, os.Stderr
 	return c.Run()
 }
@@ -686,6 +698,9 @@ func (h *Hub) Run(r *Receipt, args []string) error {
 // Friendly is a platform's name in words.
 func Friendly(p string) string {
 	sys, arch, _ := strings.Cut(p, "/")
+	if p == "any/any" {
+		return "Any computer"
+	}
 	n := map[string]string{"linux": "Linux", "windows": "Windows", "darwin": "macOS", "freebsd": "FreeBSD", "openbsd": "OpenBSD", "netbsd": "NetBSD", "dragonfly": "DragonFly BSD", "illumos": "illumos", "solaris": "Solaris", "android": "Android", "ios": "iOS"}[sys]
 	if n == "" {
 		n = sys

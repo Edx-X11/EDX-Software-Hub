@@ -2,7 +2,7 @@
   "id": "xyz.etworks.RBFiles",
   "alias": "rb-files",
   "name": "RB-Files",
-  "shelf": "Files and folders",
+  "shelf": "Files",
   "summary": "A file manager that checks RBI crates the moment you select them",
   "about": [
     "Tabs that are still there next time, pinned folders and drives",
@@ -19,7 +19,7 @@
   "homepage": "https://github.com/Edx-X11/RB-Files",
   "repo": "Edx-X11/RB-Files",
   "licence": "MIT",
-  "shot": "rb-files.png",
+  "shot": "rb-files.webp",
   "builds": {
     "linux/amd64": {
       "file": "rb-files-{version}-linux-x86_64.tar.gz",

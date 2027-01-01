@@ -1,0 +1,35 @@
+{
+  "id": "xyz.etworks.Archive",
+  "alias": "rbi",
+  "name": "RBI Archive",
+  "shelf": "Terminal and code",
+  "summary": "Archive and search your project folders, survey Minecraft seeds, and more",
+  "about": [
+    "Finds and files everything in a folder of projects",
+    "Minecraft structures and slime chunks from a seed",
+    "baafetch: your computer's details, beside a sheep"
+  ],
+  "words": [
+    "archive",
+    "minecraft",
+    "seed",
+    "baafetch",
+    "crate"
+  ],
+  "homepage": "https://rbi.etworks.xyz/",
+  "repo": "Edx-X11/rbi",
+  "licence": "See its repository",
+  "builds": {
+    "any/any": {
+      "file": "rbi.jar",
+      "kind": "jar",
+      "run": "rbi.jar",
+      "bins": {
+        "rbi": "rbi.jar"
+      },
+      "window": false,
+      "needs": "Java 21 or newer"
+    }
+  },
+  "shot": "rbi.webp"
+}

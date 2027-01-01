@@ -1,9 +1,9 @@
 <h1 align="center">RBI Software Hub</h1>
 
 <p align="center"><b>Free apps for the computer you've already got.</b><br>
-An app store on the web and in the terminal. Every release is checked, signed and given a tartan of its own.</p>
+An app store on the web and in the terminal. Find it, get it, and keep it up to date with one command.</p>
 
-<p align="center"><img src="docs/store.png" alt="The store: a length of tartan for each app" width="860"></p>
+<p align="center"><img src="docs/store.png" alt="The store, with a screenshot of each app" width="860"></p>
 
 ```
 rbihub install quill       put an app on
@@ -14,7 +14,7 @@ rbihub uninstall quill     take it off
 ## What's in it
 
 - **Signed by itself.** Each hour the store looks for new releases, downloads them, checks them and signs the list. Nobody has to press anything.
-- **A tartan for every release.** The cloth and four Scots words come from the file's own checksum, on the website and in the terminal alike.
+- **A seal on every download.** A small tartan and four Scots words, worked out from the file's own checksum, the same on the website and in the terminal.
 - **No administrator needed.** Apps go in your own folders, and taking one off takes off everything it put on.
 - **Updates that can't leave you stuck.** A new version is complete and checked before the old one goes.
 - **Other stores too.** Anyone can run their own with the same tools, and you can add it: `rbihub store add`.

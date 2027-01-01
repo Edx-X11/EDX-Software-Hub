@@ -1,0 +1,65 @@
+{
+  "id": "xyz.etworks.Health",
+  "alias": "health",
+  "name": "EDX-HEALTH",
+  "shelf": "Everyday",
+  "summary": "Health tracking that stays on your own devices",
+  "about": [
+    "Steps, heart rate, sleep, cycle and medication",
+    "Your phone and watch join in over your own network",
+    "Everything is kept in plain files you own"
+  ],
+  "words": [
+    "fitness",
+    "steps",
+    "cycle",
+    "medication",
+    "heart"
+  ],
+  "homepage": "https://edx-x11.github.io/EDX-HEALTH/",
+  "repo": "Edx-X11/EDX-HEALTH",
+  "licence": "MIT",
+  "builds": {
+    "linux/any": {
+      "file": "edx-health-{version}.tar.gz",
+      "kind": "archive",
+      "run": "bin/edx-health",
+      "bins": {
+        "edx-health": "bin/edx-health"
+      },
+      "window": false,
+      "needs": "Python 3, and RBIScript for its desktop window (rbihub install rbiscript)"
+    },
+    "darwin/any": {
+      "file": "edx-health-{version}.tar.gz",
+      "kind": "archive",
+      "run": "bin/edx-health",
+      "bins": {
+        "edx-health": "bin/edx-health"
+      },
+      "window": false,
+      "needs": "Python 3, and RBIScript for its desktop window (rbihub install rbiscript)"
+    },
+    "freebsd/any": {
+      "file": "edx-health-{version}.tar.gz",
+      "kind": "archive",
+      "run": "bin/edx-health",
+      "bins": {
+        "edx-health": "bin/edx-health"
+      },
+      "window": false,
+      "needs": "Python 3, and RBIScript for its desktop window (rbihub install rbiscript)"
+    },
+    "windows/any": {
+      "file": "edx-health-{version}.zip",
+      "kind": "archive",
+      "run": "bin/edx-health.ps1",
+      "bins": {
+        "edx-health": "bin/edx-health.ps1"
+      },
+      "window": false,
+      "needs": "Python 3, and RBIScript for its desktop window (rbihub install rbiscript)"
+    }
+  },
+  "shot": "health.webp"
+}

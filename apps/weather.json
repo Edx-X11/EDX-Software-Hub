@@ -1,0 +1,40 @@
+{
+  "id": "xyz.etworks.Weather",
+  "alias": "weather",
+  "name": "EDX Live Weather",
+  "shelf": "Everyday",
+  "summary": "The weather where you are and around the world, in E_DX Rose",
+  "about": [
+    "Today and the next three days",
+    "Switches between °C and °F",
+    "On Linux it lives in the terminal"
+  ],
+  "words": [
+    "forecast",
+    "rain",
+    "temperature"
+  ],
+  "homepage": "https://weather.etworks.xyz/",
+  "repo": "Edx-X11/E_DX-s-weather-script",
+  "tag": "weatherboard-{version}",
+  "licence": "GPL-3.0",
+  "builds": {
+    "linux/any": {
+      "file": "edx-weather-linux.tar.gz",
+      "kind": "archive",
+      "run": "edx-weather/edx-weather",
+      "bins": {
+        "edx-weather": "edx-weather/edx-weather"
+      },
+      "window": false,
+      "needs": "Python 3"
+    },
+    "windows/amd64": {
+      "file": "EDX-Live-Weather_{version}_x64_portable.exe",
+      "kind": "program",
+      "run": "EDX Live Weather.exe",
+      "window": true
+    }
+  },
+  "shot": "weather.webp"
+}

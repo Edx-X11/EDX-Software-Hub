@@ -1,0 +1,82 @@
+{
+  "id": "xyz.etworks.ScreenTerminal",
+  "alias": "screen-terminal",
+  "name": "EDX Screen Terminal Plus",
+  "shelf": "Games and Minecraft",
+  "summary": "Run your Minecraft server from a browser, on any device",
+  "about": [
+    "Console, players, files, backups and plugins",
+    "Start it in your server's own folder",
+    "Share it with friends who help you run things"
+  ],
+  "words": [
+    "minecraft",
+    "server",
+    "panel",
+    "paper"
+  ],
+  "homepage": "https://mc.etworks.xyz/",
+  "repo": "Edx-X11/EDX-Screen-Terminal-Plus",
+  "licence": "See its repository",
+  "builds": {
+    "linux/amd64": {
+      "file": "EDX-Screen-Terminal-Plus-{version}-linux-x64.tar.gz",
+      "kind": "archive",
+      "run": "EDX-Screen-Terminal-Plus-{version}-linux-x64/edx-screen-terminal.sh",
+      "bins": {
+        "edx-screen-terminal": "EDX-Screen-Terminal-Plus-{version}-linux-x64/edx-screen-terminal.sh"
+      },
+      "window": false
+    },
+    "windows/amd64": {
+      "file": "EDX-Screen-Terminal-Plus-{version}-windows.zip",
+      "kind": "archive",
+      "run": "EDX-Screen-Terminal-Plus-{version}-windows/EDX Screen Terminal Plus.cmd",
+      "bins": {
+        "edx-screen-terminal": "EDX-Screen-Terminal-Plus-{version}-windows/EDX Screen Terminal Plus.cmd"
+      },
+      "window": true
+    },
+    "linux/any": {
+      "file": "EDX-Screen-Terminal-Plus-{version}-any-os.tar.gz",
+      "kind": "archive",
+      "run": "EDX-Screen-Terminal-Plus-{version}-any-os/edx-screen-terminal.sh",
+      "bins": {
+        "edx-screen-terminal": "EDX-Screen-Terminal-Plus-{version}-any-os/edx-screen-terminal.sh"
+      },
+      "window": false,
+      "needs": "Node.js 12 or newer"
+    },
+    "darwin/any": {
+      "file": "EDX-Screen-Terminal-Plus-{version}-any-os.tar.gz",
+      "kind": "archive",
+      "run": "EDX-Screen-Terminal-Plus-{version}-any-os/edx-screen-terminal.sh",
+      "bins": {
+        "edx-screen-terminal": "EDX-Screen-Terminal-Plus-{version}-any-os/edx-screen-terminal.sh"
+      },
+      "window": false,
+      "needs": "Node.js 12 or newer"
+    },
+    "freebsd/any": {
+      "file": "EDX-Screen-Terminal-Plus-{version}-any-os.tar.gz",
+      "kind": "archive",
+      "run": "EDX-Screen-Terminal-Plus-{version}-any-os/edx-screen-terminal.sh",
+      "bins": {
+        "edx-screen-terminal": "EDX-Screen-Terminal-Plus-{version}-any-os/edx-screen-terminal.sh"
+      },
+      "window": false,
+      "needs": "Node.js 12 or newer"
+    },
+    "openbsd/any": {
+      "file": "EDX-Screen-Terminal-Plus-{version}-any-os.tar.gz",
+      "kind": "archive",
+      "run": "EDX-Screen-Terminal-Plus-{version}-any-os/edx-screen-terminal.sh",
+      "bins": {
+        "edx-screen-terminal": "EDX-Screen-Terminal-Plus-{version}-any-os/edx-screen-terminal.sh"
+      },
+      "window": false,
+      "needs": "Node.js 12 or newer"
+    }
+  },
+  "shot": "screen-terminal.webp"
+}

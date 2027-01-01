@@ -2,7 +2,7 @@
   "id": "xyz.etworks.Quill",
   "alias": "quill",
   "name": "EDX Quill",
-  "shelf": "Write and read",
+  "shelf": "Everyday",
   "summary": "A document editor that opens Word files, OpenDocument and Google Docs",
   "about": [
     "Opens and saves .docx and .odt, with pictures, footnotes, comments and spell check",
@@ -20,7 +20,7 @@
   "homepage": "https://quill.etworks.xyz/",
   "repo": "Edx-X11/EDX-Quill",
   "licence": "MIT",
-  "shot": "quill.png",
+  "shot": "quill.webp",
   "data": {
     "linux": [
       "{config}/edx-quill"

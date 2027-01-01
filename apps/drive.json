@@ -2,7 +2,7 @@
   "id": "xyz.etworks.Drive",
   "alias": "drive",
   "name": "EDX Drive",
-  "shelf": "Files and folders",
+  "shelf": "Files",
   "summary": "Your files on all your devices, straight from your own computer",
   "about": [
     "A file manager, storage manager and personal cloud in one",
@@ -19,7 +19,7 @@
   "homepage": "https://github.com/Edx-X11/edx-cloud",
   "repo": "Edx-X11/edx-cloud",
   "licence": "MIT",
-  "shot": "drive.jpg",
+  "shot": "drive.webp",
   "data": {
     "linux": [
       "{config}/edx-drive"

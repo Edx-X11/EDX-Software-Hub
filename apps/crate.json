@@ -2,7 +2,7 @@
   "id": "xyz.etworks.Crate",
   "alias": "crate",
   "name": "RBI Crate",
-  "shelf": "Files and folders",
+  "shelf": "Files",
   "summary": "Open, pack and compare .rbicrate archives that check themselves",
   "about": [
     "Every file inside is checked as the crate opens",
@@ -19,7 +19,7 @@
   "homepage": "https://rbicrate.etworks.xyz/",
   "repo": "Edx-X11/rbicrate",
   "licence": "MIT",
-  "shot": "crate.png",
+  "shot": "crate.webp",
   "builds": {
     "linux/amd64": {
       "file": "RBI-Crate-{version}-linux-x86_64.tar.gz",

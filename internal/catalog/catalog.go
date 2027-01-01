@@ -60,7 +60,7 @@ type Build struct {
 	Platform string `json:"platform"` // linux/amd64, windows/arm64, darwin/any …
 	Name     string `json:"name"`     // the file's own name
 	File
-	Kind    string            `json:"kind"`              // archive, dmg or program
+	Kind    string            `json:"kind"`              // archive, dmg, program or jar
 	Run     string            `json:"run,omitempty"`     // the program inside, for the menu and for "run"
 	Bins    map[string]string `json:"bins,omitempty"`    // command name → program inside
 	Window  bool              `json:"window"`            // has a window, so it gets a menu entry
@@ -147,6 +147,9 @@ func (c *Catalogue) Check() error {
 				}
 			}
 		}
+		if len(a.Builds) == 0 {
+			return bad("nothing to install")
+		}
 		plats := map[string]bool{}
 		for _, b := range a.Builds {
 			if !platRe.MatchString(b.Platform) || plats[b.Platform] {
@@ -160,7 +163,7 @@ func (c *Catalogue) Check() error {
 				return bad("%v", err)
 			}
 			switch b.Kind {
-			case "archive", "program":
+			case "archive", "program", "jar":
 				if !CleanPath(b.Run) {
 					return bad("bad program path %q", b.Run)
 				}
@@ -194,9 +197,9 @@ func DataPath(p string) bool {
 
 // Build finds the download for a computer, if there is one.
 func (a *App) Build(system, arch string) *Build {
-	try := []string{system + "/" + arch, system + "/any"}
+	try := []string{system + "/" + arch, system + "/any", "any/any"}
 	if arch == "arm" {
-		try = append(try, system+"/armv7")
+		try = append([]string{system + "/armv7"}, try...)
 	}
 	for _, t := range try {
 		for i := range a.Builds {

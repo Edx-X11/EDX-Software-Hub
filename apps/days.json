@@ -1,0 +1,51 @@
+{
+  "id": "xyz.etworks.Days",
+  "alias": "days",
+  "name": "EDX Days",
+  "shelf": "Everyday",
+  "summary": "Type a date the way you'd say it and count the days around it",
+  "about": [
+    "Reads \"next Friday\", \"the 5th of May twenty twenty\" or \"Burns Night\"",
+    "Countdowns, and the days between any two dates",
+    "Works without the internet"
+  ],
+  "words": [
+    "date",
+    "calendar",
+    "countdown"
+  ],
+  "homepage": "https://days.etworks.xyz/",
+  "repo": "Edx-X11/EDX-Days",
+  "sums": "SHA256SUMS-apps.txt",
+  "licence": "MIT",
+  "builds": {
+    "linux/amd64": {
+      "file": "EDX-Days-{version}-linux-x86_64.tar.gz",
+      "kind": "archive",
+      "run": "EDX-Days/edx-days",
+      "bins": {
+        "edx-days": "EDX-Days/edx-days"
+      },
+      "window": true,
+      "needs": "WebKitGTK 4.1, from your system's packages (webkit2gtk-4.1 on Arch, libwebkit2gtk-4.1-0 on Ubuntu)",
+      "desktop": {
+        "Categories": "Utility;"
+      }
+    },
+    "windows/amd64": {
+      "file": "EDX-Days-{version}-windows-x64-portable.zip",
+      "kind": "archive",
+      "run": "EDX-Days/EDX-Days.exe",
+      "bins": {
+        "edx-days": "EDX-Days/EDX-Days.exe"
+      },
+      "window": true
+    },
+    "darwin/any": {
+      "file": "EDX-Days-{version}-macos-universal.dmg",
+      "kind": "dmg",
+      "window": true
+    }
+  },
+  "shot": "days.webp"
+}

@@ -7,6 +7,8 @@ import (
 	"io/fs"
 	"os"
 	"path/filepath"
+	"slices"
+	"sort"
 	"strings"
 
 	"github.com/Edx-X11/rbi-software-hub/internal/catalog"
@@ -49,12 +51,17 @@ func pages(c *catalog.Catalogue, pub ed25519.PublicKey, from, to, url string) er
 			}
 			return strings.Join(o, " ")
 		},
-		// The cloth on the shelf is the Linux PC one, or the first there is. The app's page has all of them.
-		"first": func(a catalog.App) string {
-			if b := a.Build("linux", "amd64"); b != nil {
-				return b.SHA256
+		"words": func(a catalog.App) string {
+			return strings.ToLower(a.Name + " " + a.Summary + " " + a.Shelf + " " + strings.Join(a.Words, " "))
+		},
+		"shot": func(a any) string {
+			switch a := a.(type) {
+			case catalog.App:
+				return strings.TrimPrefix(a.Shot, url)
+			case *catalog.App:
+				return strings.TrimPrefix(a.Shot, url)
 			}
-			return a.Builds[0].SHA256
+			return ""
 		},
 	}).ParseGlob(filepath.Join(from, "*.html"))
 	if err != nil {
@@ -76,10 +83,30 @@ func pages(c *catalog.Catalogue, pub ed25519.PublicKey, from, to, url string) er
 	}
 	for _, p := range []string{"windows/amd64", "windows/arm64", "darwin/arm64", "darwin/amd64", "linux/amd64", "linux/arm64", "linux/armv7", "freebsd/amd64", "freebsd/arm64"} {
 		s, _, _ := strings.Cut(p, "/")
-		if sys[p] || sys[s+"/any"] {
+		if sys[p] || sys[s+"/any"] || sys["any/any"] {
 			v.Systems = append(v.Systems, p)
 		}
 	}
+	// The shelves people look for first come first. Any new one goes before the last.
+	order := []string{"Everyday", "Files", "Games and Minecraft", "Terminal and code"}
+	place := func(n string) int {
+		if i := slices.Index(order, n); i >= 0 {
+			return i * 2
+		}
+		return len(order)*2 - 3
+	}
+	// Within a shelf the best known come first, then the alphabet.
+	known := []string{"quill", "thistle", "drive", "rb-term"}
+	front := func(a catalog.App) int {
+		if i := slices.Index(known, a.Alias); i >= 0 {
+			return i
+		}
+		return len(known)
+	}
+	for _, s := range v.Shelves {
+		sort.SliceStable(s.Apps, func(i, j int) bool { return front(s.Apps[i]) < front(s.Apps[j]) })
+	}
+	sort.SliceStable(v.Shelves, func(i, j int) bool { return place(v.Shelves[i].Name) < place(v.Shelves[j].Name) })
 	write := func(name, tpl string, v view) error {
 		p := filepath.Join(to, name)
 		if err := os.MkdirAll(filepath.Dir(p), 0o755); err != nil {

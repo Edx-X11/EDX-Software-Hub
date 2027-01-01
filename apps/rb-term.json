@@ -2,7 +2,7 @@
   "id": "xyz.etworks.RBTerm",
   "alias": "rb-term",
   "name": "RB-Term",
-  "shelf": "Make things",
+  "shelf": "Terminal and code",
   "summary": "A terminal with tabs, splits, glass and a drop-down mode",
   "about": [
     "True colour and 16 Rose colours",
@@ -18,7 +18,7 @@
   "homepage": "https://github.com/Edx-X11/-RB-Term",
   "repo": "Edx-X11/-RB-Term",
   "licence": "MIT",
-  "shot": "rb-term.png",
+  "shot": "rb-term.webp",
   "builds": {
     "linux/amd64": {
       "file": "rb-term-{version}-linux-x86_64.tar.gz",

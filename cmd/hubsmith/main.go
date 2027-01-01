@@ -16,6 +16,7 @@ import (
 	"io"
 	"net/http"
 	"os"
+	"os/exec"
 	"path/filepath"
 	"regexp"
 	"sort"
@@ -159,37 +160,43 @@ func release(ctx context.Context, m *Manifest, prev *catalog.App, accept bool) (
 		return nil, fmt.Errorf("bad repo %q", m.Repo)
 	}
 	base := github + "/" + m.Repo + "/releases/"
-	raw, err := read(ctx, base+"latest/download/"+m.Sums, 1<<20)
+	versions, err := tags(ctx, m)
 	if err != nil {
 		return nil, err
 	}
-	sums := map[string]string{}
-	for s := bufio.NewScanner(strings.NewReader(string(raw))); s.Scan(); {
-		if h, n, ok := strings.Cut(s.Text(), " "); ok && len(h) == 64 {
-			sums[strings.TrimPrefix(strings.TrimLeft(n, " *"), "./")] = strings.ToLower(h)
+	// The newest version that has a release with something in it for the store. A tag can be there before its files are.
+	version, sums := "", map[string]string{}
+	for i, v := range versions {
+		if i == 5 {
+			break
 		}
-	}
-	version := ""
-	for _, b := range m.Builds {
-		pre, post, ok := strings.Cut(b.File, "{version}")
-		if !ok {
-			return nil, fmt.Errorf("%s has no {version} in it", b.File)
+		if m.Sums == "-" { // no checksums of its own: the store makes them from what it downloads
+			version = v
+			break
 		}
-		for n := range sums {
-			if strings.HasPrefix(n, pre) && strings.HasSuffix(n, post) && len(n) > len(pre)+len(post) {
-				v := n[len(pre) : len(n)-len(post)]
-				if v[0] < '0' || v[0] > '9' { // thistle-legacy-0.1.7 isn't a version of thistle
-					continue
-				}
-				if version != "" && version != v {
-					return nil, fmt.Errorf("the release mixes versions %s and %s", version, v)
-				}
+		raw, err := read(ctx, base+"download/"+strings.ReplaceAll(m.Tag, "{version}", v)+"/"+m.Sums, 1<<20)
+		if err != nil {
+			if strings.Contains(err.Error(), "404") {
+				continue
+			}
+			return nil, err
+		}
+		for s := bufio.NewScanner(strings.NewReader(string(raw))); s.Scan(); {
+			if h, n, ok := strings.Cut(s.Text(), " "); ok && len(h) == 64 {
+				sums[strings.TrimPrefix(strings.TrimLeft(n, " *"), "./")] = strings.ToLower(h)
+			}
+		}
+		for _, b := range m.Builds {
+			if sums[strings.ReplaceAll(b.File, "{version}", v)] != "" {
 				version = v
 			}
 		}
+		if version != "" {
+			break
+		}
 	}
 	if version == "" {
-		return nil, errors.New("the latest release has none of the files the store looks for")
+		return nil, errors.New("no release has the files the store looks for")
 	}
 	put := func(s string) string { return strings.ReplaceAll(s, "{version}", version) }
 	a := &catalog.App{ID: m.ID, Alias: m.Alias, Name: m.Name, Summary: m.Summary, About: m.About, Words: m.Words, Shelf: m.Shelf, Homepage: m.Homepage,
@@ -203,7 +210,9 @@ func release(ctx context.Context, m *Manifest, prev *catalog.App, accept bool) (
 			a.Listed = prev.Listed
 		}
 		for _, b := range prev.Builds {
-			old[b.Name] = b
+			if prev.Version == version {
+				old[b.Name] = b
+			}
 		}
 	}
 	var plats []string
@@ -215,7 +224,10 @@ func release(ctx context.Context, m *Manifest, prev *catalog.App, accept bool) (
 		b := m.Builds[p]
 		name := put(b.File)
 		sum := sums[name]
-		if sum == "" {
+		if was, ok := old[name]; ok && m.Sums == "-" {
+			sum = was.SHA256
+		}
+		if sum == "" && m.Sums != "-" {
 			fmt.Printf("  ! %s has no %s this time, so it's left out for %s\n", m.Name, name, p)
 			continue
 		}
@@ -234,11 +246,11 @@ func release(ctx context.Context, m *Manifest, prev *catalog.App, accept bool) (
 			if ok && !accept { // the same version with different insides is how a break-in would look
 				return nil, fmt.Errorf("%s was changed after the store sealed it. If you did that on purpose, run again with -accept %s", name, m.Alias)
 			}
-			n, err := weigh(ctx, o.URL, sum)
+			n, got, err := weigh(ctx, o.URL, sum)
 			if err != nil {
 				return nil, err
 			}
-			o.Size = n
+			o.Size, o.SHA256 = n, got
 			fmt.Printf("  ✓ %s\n", name)
 		}
 		a.Builds = append(a.Builds, o)
@@ -246,23 +258,52 @@ func release(ctx context.Context, m *Manifest, prev *catalog.App, accept bool) (
 	return a, nil
 }
 
-// weigh downloads a file, checks it's what the release says it is, and gives its size.
-func weigh(ctx context.Context, url, sum string) (int64, error) {
+// weigh downloads a file, checks it's what the release says it is, and gives its size and checksum.
+func weigh(ctx context.Context, url, sum string) (int64, string, error) {
 	res, err := get(ctx, url)
 	if err != nil {
-		return 0, err
+		return 0, "", err
 	}
 	defer res.Body.Close()
 	h := sha256.New()
 	n, err := io.Copy(h, res.Body)
 	if err != nil {
-		return 0, err
+		return 0, "", err
 	}
-	if got := hex.EncodeToString(h.Sum(nil)); got != sum {
-		return 0, fmt.Errorf("%s doesn't match its release's own checksum", url)
+	got := hex.EncodeToString(h.Sum(nil))
+	if sum != "" && got != sum {
+		return 0, "", fmt.Errorf("%s doesn't match its release's own checksum", url)
 	}
-	return n, nil
+	return n, got, nil
 }
+
+// tags lists an app's versions from its repository's tags, newest first. Only plain numbers count, so test builds are left out.
+func tags(ctx context.Context, m *Manifest) ([]string, error) {
+	pre, post, ok := strings.Cut(m.Tag, "{version}")
+	if !ok {
+		return nil, errors.New("tag has no {version} in it")
+	}
+	out, err := exec.CommandContext(ctx, "git", "ls-remote", "--tags", "--refs", github+"/"+m.Repo).Output()
+	if err != nil {
+		return nil, fmt.Errorf("couldn't read %s's tags: %w", m.Repo, err)
+	}
+	var vs []string
+	for _, l := range strings.Split(string(out), "\n") {
+		_, t, _ := strings.Cut(l, "refs/tags/")
+		if v, ok := strings.CutPrefix(t, pre); ok {
+			if v, ok = strings.CutSuffix(v, post); ok && plain.MatchString(v) {
+				vs = append(vs, v)
+			}
+		}
+	}
+	sort.Slice(vs, func(i, j int) bool { return catalog.Newer(vs[i], vs[j]) })
+	if len(vs) == 0 {
+		return nil, errors.New("it hasn't got a release yet")
+	}
+	return vs, nil
+}
+
+var plain = regexp.MustCompile(`^[0-9]+(\.[0-9]+)*$`)
 
 func build(args []string) error {
 	fs := flag.NewFlagSet("build", flag.ExitOnError)

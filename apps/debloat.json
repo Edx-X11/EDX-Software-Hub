@@ -1,0 +1,42 @@
+{
+  "id": "xyz.etworks.Debloat",
+  "alias": "debloat",
+  "name": "RBI Window Debloat Kit",
+  "shelf": "Everyday",
+  "summary": "Clear the clutter out of Windows 10 and 11, with a way back",
+  "about": [
+    "Every change is backed up first and can be undone",
+    "Privacy, gaming and repair tools in one window",
+    "Puts on your favourite apps as well"
+  ],
+  "words": [
+    "windows",
+    "privacy",
+    "clean",
+    "winutil"
+  ],
+  "homepage": "https://edx-x11.github.io/RBI-WINDOW-DEBLOAT-KIT/",
+  "repo": "Edx-X11/RBI-WINDOW-DEBLOAT-KIT",
+  "licence": "MIT",
+  "shot": "debloat.webp",
+  "builds": {
+    "windows/amd64": {
+      "file": "rbi-debloat.ps1",
+      "kind": "program",
+      "run": "rbi-debloat.ps1",
+      "bins": {
+        "rbi-debloat": "rbi-debloat.ps1"
+      },
+      "window": true
+    },
+    "windows/arm64": {
+      "file": "rbi-debloat.ps1",
+      "kind": "program",
+      "run": "rbi-debloat.ps1",
+      "bins": {
+        "rbi-debloat": "rbi-debloat.ps1"
+      },
+      "window": true
+    }
+  }
+}

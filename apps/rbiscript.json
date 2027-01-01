@@ -1,0 +1,35 @@
+{
+  "id": "xyz.etworks.RBIScript",
+  "alias": "rbiscript",
+  "name": "RBIScript",
+  "shelf": "Terminal and code",
+  "summary": "A scripting language with Python's ease, made for installers and system tools",
+  "about": [
+    "Runs shell commands and stops if one fails",
+    "An interactive prompt to try things in",
+    "Has RBI crates, weather and colours built in"
+  ],
+  "words": [
+    "language",
+    "script",
+    "code",
+    "programming",
+    "rbis"
+  ],
+  "homepage": "https://script.etworks.xyz/",
+  "repo": "Edx-X11/RBIScript",
+  "licence": "MIT",
+  "builds": {
+    "any/any": {
+      "file": "rbis.jar",
+      "kind": "jar",
+      "run": "rbis.jar",
+      "bins": {
+        "rbis": "rbis.jar"
+      },
+      "window": false,
+      "needs": "Java 21 or newer"
+    }
+  },
+  "shot": "rbiscript.webp"
+}

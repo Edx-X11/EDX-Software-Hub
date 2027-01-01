@@ -50,6 +50,23 @@
         "StartupWMClass": "io-github-edxx11-quill-Main"
       }
     },
+    "linux/arm64": {
+      "file": "EDX-Quill-{version}-linux-aarch64.tar.gz",
+      "kind": "archive",
+      "run": "edx-quill/bin/edx-quill",
+      "bins": {
+        "edx-quill": "edx-quill/bin/edx-quill"
+      },
+      "window": true,
+      "desktop": {
+        "Args": "%F",
+        "GenericName": "Document editor",
+        "Categories": "Office;WordProcessor;",
+        "Keywords": "word;document;docx;writer;",
+        "MimeType": "application/vnd.oasis.opendocument.text;application/vnd.openxmlformats-officedocument.wordprocessingml.document;application/msword;application/rtf;",
+        "StartupWMClass": "io-github-edxx11-quill-Main"
+      }
+    },
     "windows/amd64": {
       "file": "EDX-Quill-{version}-windows-x64-portable.zip",
       "kind": "archive",

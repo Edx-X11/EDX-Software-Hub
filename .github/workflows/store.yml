@@ -66,3 +66,14 @@ jobs:
     steps:
       - id: deploy
         uses: actions/deploy-pages@v4
+  awake:
+    # GitHub switches a timetable off after 60 days without a commit, and then the store's signature would run out. Switching
+    # it on again while it's still on starts the 60 days afresh.
+    if: github.event_name == 'schedule'
+    runs-on: ubuntu-latest
+    permissions:
+      actions: write
+    steps:
+      - env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh api -X PUT "repos/$GITHUB_REPOSITORY/actions/workflows/store.yml/enable"

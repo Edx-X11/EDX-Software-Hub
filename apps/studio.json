@@ -37,6 +37,16 @@
       "file": "EDX-Studio-{version}.dmg",
       "kind": "dmg",
       "window": true
+    },
+    "windows/amd64": {
+      "file": "EDX-Studio-portable-{version}.zip",
+      "kind": "archive",
+      "run": "bin/edx-studio.bat",
+      "bins": {
+        "edx-studio": "bin/edx-studio.bat"
+      },
+      "window": true,
+      "needs": "Java 21 or newer"
     }
   },
   "shot": "studio.webp",

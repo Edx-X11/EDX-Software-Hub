@@ -1,0 +1,114 @@
+{
+  "id": "xyz.etworks.ThistleLearn",
+  "alias": "learn",
+  "name": "Thistle Learn",
+  "shelf": "Everyday",
+  "summary": "Workbooks for languages and programming: German from zero to B2, and RBIScript",
+  "about": [
+    "Do the whole page first, then compare it with the answers",
+    "What you missed comes back in a later chapter",
+    "Everything you write goes in your own folder with its date"
+  ],
+  "words": [
+    "german",
+    "deutsch",
+    "language",
+    "study",
+    "school",
+    "rbiscript",
+    "course"
+  ],
+  "homepage": "https://edx-x11.github.io/Thistle-Learn/",
+  "repo": "Edx-X11/Thistle-Learn",
+  "licence": "MPL-2.0",
+  "shot": "learn.webp",
+  "data": {
+    "linux": [
+      "{config}/Thistle Learn"
+    ],
+    "freebsd": [
+      "{config}/Thistle Learn"
+    ],
+    "windows": [
+      "{config}/Thistle Learn"
+    ],
+    "darwin": [
+      "{config}/Thistle Learn"
+    ]
+  },
+  "builds": {
+    "linux/amd64": {
+      "file": "Thistle-Learn-{version}-linux-amd64.tar.gz",
+      "kind": "archive",
+      "run": "thistle-learn",
+      "bins": {
+        "thistle-learn": "thistle-learn"
+      },
+      "window": true,
+      "desktop": {
+        "GenericName": "Workbooks",
+        "Categories": "Education;Languages;",
+        "Keywords": "german;language;learn;programming;"
+      },
+      "needs": "A web browser"
+    },
+    "linux/arm64": {
+      "file": "Thistle-Learn-{version}-linux-arm64.tar.gz",
+      "kind": "archive",
+      "run": "thistle-learn",
+      "bins": {
+        "thistle-learn": "thistle-learn"
+      },
+      "window": true,
+      "desktop": {
+        "GenericName": "Workbooks",
+        "Categories": "Education;Languages;",
+        "Keywords": "german;language;learn;programming;"
+      },
+      "needs": "A web browser"
+    },
+    "freebsd/amd64": {
+      "file": "Thistle-Learn-{version}-freebsd-amd64.tar.gz",
+      "kind": "archive",
+      "run": "thistle-learn",
+      "bins": {
+        "thistle-learn": "thistle-learn"
+      },
+      "window": true,
+      "desktop": {
+        "GenericName": "Workbooks",
+        "Categories": "Education;Languages;",
+        "Keywords": "german;language;learn;programming;"
+      },
+      "needs": "A web browser"
+    },
+    "windows/amd64": {
+      "file": "Thistle-Learn-{version}-windows-amd64.zip",
+      "kind": "archive",
+      "run": "Thistle Learn.exe",
+      "bins": {
+        "thistle-learn": "Thistle Learn.exe"
+      },
+      "window": true
+    },
+    "windows/arm64": {
+      "file": "Thistle-Learn-{version}-windows-arm64.zip",
+      "kind": "archive",
+      "run": "Thistle Learn.exe",
+      "bins": {
+        "thistle-learn": "Thistle Learn.exe"
+      },
+      "window": true
+    },
+    "darwin/arm64": {
+      "file": "Thistle-Learn-{version}-mac-arm64.zip",
+      "kind": "app",
+      "window": true
+    },
+    "darwin/amd64": {
+      "file": "Thistle-Learn-{version}-mac-amd64.zip",
+      "kind": "app",
+      "window": true
+    }
+  }
+}

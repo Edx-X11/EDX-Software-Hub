@@ -1,0 +1,212 @@
+{
+  "id": "xyz.etworks.ThistleMail",
+  "alias": "mail",
+  "name": "Thistle Mail",
+  "shelf": "Everyday",
+  "summary": "All your mail in one place, with no server in between",
+  "about": [
+    "Gmail, Outlook, iCloud, Proton and dozens more, straight from your device",
+    "Takes out hidden trackers and leaves pictures off until you ask",
+    "Rules and buttons you can write in RBIScript"
+  ],
+  "words": [
+    "email",
+    "gmail",
+    "outlook",
+    "imap",
+    "inbox",
+    "feeds",
+    "proton"
+  ],
+  "homepage": "https://edx-x11.github.io/Thistle-Mail/",
+  "repo": "Edx-X11/Thistle-Mail",
+  "licence": "MPL-2.0",
+  "shot": "mail.webp",
+  "data": {
+    "linux": [
+      "{config}/Thistle Mail"
+    ],
+    "freebsd": [
+      "{config}/Thistle Mail"
+    ],
+    "openbsd": [
+      "{config}/Thistle Mail"
+    ],
+    "netbsd": [
+      "{config}/Thistle Mail"
+    ],
+    "windows": [
+      "{config}/Thistle Mail"
+    ],
+    "darwin": [
+      "{config}/Thistle Mail"
+    ]
+  },
+  "builds": {
+    "linux/amd64": {
+      "file": "thistle-mail-{version}-linux-amd64.tar.gz",
+      "kind": "archive",
+      "run": "thistle-mail-{version}-linux-amd64/thistle-mail",
+      "bins": {
+        "thistle-mail": "thistle-mail-{version}-linux-amd64/thistle-mail"
+      },
+      "window": true,
+      "desktop": {
+        "Args": "%u",
+        "GenericName": "Email",
+        "Categories": "Network;Email;",
+        "Keywords": "mail;email;gmail;outlook;imap;chat;",
+        "MimeType": "x-scheme-handler/mailto;",
+        "StartupWMClass": "xyz.etworks.thistle.mail"
+      }
+    },
+    "linux/arm64": {
+      "file": "thistle-mail-{version}-linux-arm64.tar.gz",
+      "kind": "archive",
+      "run": "thistle-mail-{version}-linux-arm64/thistle-mail",
+      "bins": {
+        "thistle-mail": "thistle-mail-{version}-linux-arm64/thistle-mail"
+      },
+      "window": true,
+      "desktop": {
+        "Args": "%u",
+        "GenericName": "Email",
+        "Categories": "Network;Email;",
+        "Keywords": "mail;email;gmail;outlook;imap;chat;",
+        "MimeType": "x-scheme-handler/mailto;",
+        "StartupWMClass": "xyz.etworks.thistle.mail"
+      }
+    },
+    "freebsd/amd64": {
+      "file": "thistle-mail-{version}-freebsd-amd64.tar.gz",
+      "kind": "archive",
+      "run": "thistle-mail-{version}-freebsd-amd64/thistle-mail",
+      "bins": {
+        "thistle-mail": "thistle-mail-{version}-freebsd-amd64/thistle-mail"
+      },
+      "window": true,
+      "desktop": {
+        "Args": "%u",
+        "GenericName": "Email",
+        "Categories": "Network;Email;",
+        "Keywords": "mail;email;gmail;outlook;imap;chat;",
+        "MimeType": "x-scheme-handler/mailto;",
+        "StartupWMClass": "xyz.etworks.thistle.mail"
+      },
+      "needs": "A web browser"
+    },
+    "freebsd/arm64": {
+      "file": "thistle-mail-{version}-freebsd-arm64.tar.gz",
+      "kind": "archive",
+      "run": "thistle-mail-{version}-freebsd-arm64/thistle-mail",
+      "bins": {
+        "thistle-mail": "thistle-mail-{version}-freebsd-arm64/thistle-mail"
+      },
+      "window": true,
+      "desktop": {
+        "Args": "%u",
+        "GenericName": "Email",
+        "Categories": "Network;Email;",
+        "Keywords": "mail;email;gmail;outlook;imap;chat;",
+        "MimeType": "x-scheme-handler/mailto;",
+        "StartupWMClass": "xyz.etworks.thistle.mail"
+      },
+      "needs": "A web browser"
+    },
+    "openbsd/amd64": {
+      "file": "thistle-mail-{version}-openbsd-amd64.tar.gz",
+      "kind": "archive",
+      "run": "thistle-mail-{version}-openbsd-amd64/thistle-mail",
+      "bins": {
+        "thistle-mail": "thistle-mail-{version}-openbsd-amd64/thistle-mail"
+      },
+      "window": true,
+      "desktop": {
+        "Args": "%u",
+        "GenericName": "Email",
+        "Categories": "Network;Email;",
+        "Keywords": "mail;email;gmail;outlook;imap;chat;",
+        "MimeType": "x-scheme-handler/mailto;",
+        "StartupWMClass": "xyz.etworks.thistle.mail"
+      },
+      "needs": "A web browser"
+    },
+    "openbsd/arm64": {
+      "file": "thistle-mail-{version}-openbsd-arm64.tar.gz",
+      "kind": "archive",
+      "run": "thistle-mail-{version}-openbsd-arm64/thistle-mail",
+      "bins": {
+        "thistle-mail": "thistle-mail-{version}-openbsd-arm64/thistle-mail"
+      },
+      "window": true,
+      "desktop": {
+        "Args": "%u",
+        "GenericName": "Email",
+        "Categories": "Network;Email;",
+        "Keywords": "mail;email;gmail;outlook;imap;chat;",
+        "MimeType": "x-scheme-handler/mailto;",
+        "StartupWMClass": "xyz.etworks.thistle.mail"
+      },
+      "needs": "A web browser"
+    },
+    "netbsd/amd64": {
+      "file": "thistle-mail-{version}-netbsd-amd64.tar.gz",
+      "kind": "archive",
+      "run": "thistle-mail-{version}-netbsd-amd64/thistle-mail",
+      "bins": {
+        "thistle-mail": "thistle-mail-{version}-netbsd-amd64/thistle-mail"
+      },
+      "window": true,
+      "desktop": {
+        "Args": "%u",
+        "GenericName": "Email",
+        "Categories": "Network;Email;",
+        "Keywords": "mail;email;gmail;outlook;imap;chat;",
+        "MimeType": "x-scheme-handler/mailto;",
+        "StartupWMClass": "xyz.etworks.thistle.mail"
+      },
+      "needs": "A web browser"
+    },
+    "netbsd/arm64": {
+      "file": "thistle-mail-{version}-netbsd-arm64.tar.gz",
+      "kind": "archive",
+      "run": "thistle-mail-{version}-netbsd-arm64/thistle-mail",
+      "bins": {
+        "thistle-mail": "thistle-mail-{version}-netbsd-arm64/thistle-mail"
+      },
+      "window": true,
+      "desktop": {
+        "Args": "%u",
+        "GenericName": "Email",
+        "Categories": "Network;Email;",
+        "Keywords": "mail;email;gmail;outlook;imap;chat;",
+        "MimeType": "x-scheme-handler/mailto;",
+        "StartupWMClass": "xyz.etworks.thistle.mail"
+      },
+      "needs": "A web browser"
+    },
+    "windows/amd64": {
+      "file": "thistle-mail-{version}-windows-x64.zip",
+      "kind": "archive",
+      "run": "Thistle Mail/Thistle Mail.exe",
+      "bins": {
+        "thistle-mail": "Thistle Mail/thistle-mail.exe"
+      },
+      "window": true
+    },
+    "windows/arm64": {
+      "file": "thistle-mail-{version}-windows-arm64.zip",
+      "kind": "archive",
+      "run": "Thistle Mail/Thistle Mail.exe",
+      "bins": {
+        "thistle-mail": "Thistle Mail/thistle-mail.exe"
+      },
+      "window": true
+    },
+    "darwin/any": {
+      "file": "thistle-mail-{version}-macos.dmg",
+      "kind": "dmg",
+      "window": true
+    }
+  }
+}

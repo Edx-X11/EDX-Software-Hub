@@ -37,7 +37,7 @@ jobs:
           "$python" -m http.server 8911 --bind 127.0.0.1 -d _site > /dev/null 2>&1 &
           for _ in $(seq 1 60); do curl -fsS -m 2 -o /dev/null http://127.0.0.1:8911/catalogue.json && break; sleep 1; done
           ./edxhub.exe store add test http://127.0.0.1:8911 "$(grep -v '#' pub.tmp)"
-          ./edxhub.exe install drive crate rb-files player thistledown
+          ./edxhub.exe install drive crate rb-files player thistledown learn studio
           ./edxhub.exe list
           if [ "$RUNNER_OS" = macOS ]; then
             for a in "EDX Player" Thistledown; do codesign --verify --deep "$EDXHUB_HOME/Applications/$a.app"; done
@@ -49,7 +49,7 @@ jobs:
           for _ in $(seq 1 30); do [ -s address.txt ] && break; sleep 1; done
           "$python" tests/window.py "$(tr -d '\r\n' < address.txt)"
           ./edxhub.exe install --again drive
-          ./edxhub.exe uninstall drive crate rb-files player thistledown
+          ./edxhub.exe uninstall drive crate rb-files player thistledown learn studio
           test -z "$(./edxhub.exe list --json | tr -d '[] \r\n')"
       - name: The Windows program has its picture
         if: runner.os == 'Windows'

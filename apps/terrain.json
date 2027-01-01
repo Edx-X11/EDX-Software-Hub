@@ -1,0 +1,102 @@
+{
+  "id": "xyz.etworks.Terrain",
+  "alias": "terrain",
+  "name": "RBI Terrain",
+  "shelf": "Games and Minecraft",
+  "summary": "Shape real and made-up places for Minecraft, Unity and 3D printers",
+  "about": [
+    "Get a real place from the map, or make up highlands, islands and deserts",
+    "Raise hills, let the rain wash gullies, fill a loch",
+    "Exports to Minecraft, Unity, Unreal, Godot, Blender and 3D printers"
+  ],
+  "words": [
+    "map",
+    "landscape",
+    "heightmap",
+    "minecraft",
+    "world",
+    "sculpt",
+    "3d",
+    "stl",
+    "unity"
+  ],
+  "homepage": "https://terrain.etworks.xyz/",
+  "repo": "Edx-X11/RBI-Terrain",
+  "licence": "MIT",
+  "shot": "terrain.webp",
+  "builds": {
+    "linux/amd64": {
+      "file": "RBI-Terrain-{version}-linux-x64.tar.gz",
+      "kind": "archive",
+      "run": "rbi-terrain-{version}/rbi-terrain",
+      "bins": {
+        "rbi-terrain": "rbi-terrain-{version}/rbi-terrain"
+      },
+      "window": true,
+      "desktop": {
+        "Args": "%f",
+        "GenericName": "Terrain editor",
+        "Categories": "Graphics;3DGraphics;",
+        "Keywords": "terrain;minecraft;map;heightmap;",
+        "StartupWMClass": "xyz-etworks-rbiterrain-app-App"
+      }
+    },
+    "linux/any": {
+      "file": "RBI-Terrain-{version}-linux-freebsd-any.tar.gz",
+      "kind": "archive",
+      "run": "rbi-terrain-{version}/rbi-terrain",
+      "bins": {
+        "rbi-terrain": "rbi-terrain-{version}/rbi-terrain"
+      },
+      "window": true,
+      "desktop": {
+        "Args": "%f",
+        "GenericName": "Terrain editor",
+        "Categories": "Graphics;3DGraphics;",
+        "Keywords": "terrain;minecraft;map;heightmap;",
+        "StartupWMClass": "xyz-etworks-rbiterrain-app-App"
+      },
+      "needs": "Java 8 or newer"
+    },
+    "freebsd/any": {
+      "file": "RBI-Terrain-{version}-linux-freebsd-any.tar.gz",
+      "kind": "archive",
+      "run": "rbi-terrain-{version}/rbi-terrain",
+      "bins": {
+        "rbi-terrain": "rbi-terrain-{version}/rbi-terrain"
+      },
+      "window": true,
+      "desktop": {
+        "Args": "%f",
+        "GenericName": "Terrain editor",
+        "Categories": "Graphics;3DGraphics;",
+        "Keywords": "terrain;minecraft;map;heightmap;",
+        "StartupWMClass": "xyz-etworks-rbiterrain-app-App"
+      },
+      "needs": "Java 8 or newer"
+    },
+    "windows/amd64": {
+      "file": "RBI-Terrain-{version}-windows-x64.zip",
+      "kind": "archive",
+      "run": "RBI Terrain/RBI Terrain.exe",
+      "window": true
+    },
+    "windows/386": {
+      "file": "RBI-Terrain-{version}-windows-32bit.zip",
+      "kind": "archive",
+      "run": "RBI Terrain/RBI Terrain.exe",
+      "window": true
+    },
+    "darwin/arm64": {
+      "file": "RBI-Terrain-{version}-mac-apple-silicon.dmg",
+      "kind": "dmg",
+      "window": true
+    },
+    "darwin/amd64": {
+      "file": "RBI-Terrain-{version}-mac-intel.dmg",
+      "kind": "dmg",
+      "window": true
+    }
+  },
+  "sums": "SHA256SUMS.txt"
+}

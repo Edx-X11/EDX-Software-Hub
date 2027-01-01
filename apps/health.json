@@ -28,7 +28,7 @@
         "edx-health": "bin/edx-health"
       },
       "window": false,
-      "needs": "Python 3, and RBIScript for its desktop window (rbihub install rbiscript)"
+      "needs": "Python 3, and RBIScript for its desktop window (edxhub install rbiscript)"
     },
     "darwin/any": {
       "file": "edx-health-{version}.tar.gz",
@@ -38,7 +38,7 @@
         "edx-health": "bin/edx-health"
       },
       "window": false,
-      "needs": "Python 3, and RBIScript for its desktop window (rbihub install rbiscript)"
+      "needs": "Python 3, and RBIScript for its desktop window (edxhub install rbiscript)"
     },
     "freebsd/any": {
       "file": "edx-health-{version}.tar.gz",
@@ -48,7 +48,7 @@
         "edx-health": "bin/edx-health"
       },
       "window": false,
-      "needs": "Python 3, and RBIScript for its desktop window (rbihub install rbiscript)"
+      "needs": "Python 3, and RBIScript for its desktop window (edxhub install rbiscript)"
     },
     "windows/any": {
       "file": "edx-health-{version}.zip",
@@ -58,7 +58,7 @@
         "edx-health": "bin/edx-health.ps1"
       },
       "window": false,
-      "needs": "Python 3, and RBIScript for its desktop window (rbihub install rbiscript)"
+      "needs": "Python 3, and RBIScript for its desktop window (edxhub install rbiscript)"
     }
   },
   "shot": "health.webp"

@@ -62,7 +62,7 @@ func targz(t *testing.T, es ...tar.Header) []byte {
 }
 
 func open4shop(t *testing.T) *shop {
-	t.Setenv("RBIHUB_HOME", t.TempDir())
+	t.Setenv("EDXHUB_HOME", t.TempDir())
 	_, priv, _ := ed25519.GenerateKey(nil)
 	s := &shop{t: t, files: map[string][]byte{}, priv: priv}
 	s.srv = httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {

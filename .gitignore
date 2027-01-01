@@ -5,3 +5,4 @@
 key.tmp
 pub.tmp
 *.exe
+/build/

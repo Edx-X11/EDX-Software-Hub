@@ -1,0 +1,188 @@
+{
+  "id": "xyz.etworks.HubApp",
+  "alias": "hub",
+  "name": "EDX Hub",
+  "shelf": "Everyday",
+  "summary": "This store as an app, with one button to get, update or remove anything",
+  "about": [
+    "Shows what fits your computer, and what has an update",
+    "Checks every download against the store's seal before opening it",
+    "Shares everything with the edxhub command, so use either"
+  ],
+  "words": [
+    "store",
+    "apps",
+    "install",
+    "update",
+    "software"
+  ],
+  "homepage": "https://store.etworks.xyz/",
+  "repo": "Edx-X11/EDX-Software-Hub",
+  "licence": "MIT",
+  "shot": "hub.webp",
+  "builds": {
+    "linux/amd64": {
+      "file": "EDX-Hub-{version}-linux-amd64.tar.gz",
+      "kind": "archive",
+      "run": "edx-hub",
+      "bins": {
+        "edx-hub": "edx-hub"
+      },
+      "window": true,
+      "desktop": {
+        "GenericName": "App store",
+        "Categories": "System;PackageManager;",
+        "Keywords": "store;apps;install;update;"
+      },
+      "needs": "A web browser"
+    },
+    "linux/arm64": {
+      "file": "EDX-Hub-{version}-linux-arm64.tar.gz",
+      "kind": "archive",
+      "run": "edx-hub",
+      "bins": {
+        "edx-hub": "edx-hub"
+      },
+      "window": true,
+      "desktop": {
+        "GenericName": "App store",
+        "Categories": "System;PackageManager;",
+        "Keywords": "store;apps;install;update;"
+      },
+      "needs": "A web browser"
+    },
+    "linux/arm": {
+      "file": "EDX-Hub-{version}-linux-arm.tar.gz",
+      "kind": "archive",
+      "run": "edx-hub",
+      "bins": {
+        "edx-hub": "edx-hub"
+      },
+      "window": true,
+      "desktop": {
+        "GenericName": "App store",
+        "Categories": "System;PackageManager;",
+        "Keywords": "store;apps;install;update;"
+      },
+      "needs": "A web browser"
+    },
+    "linux/386": {
+      "file": "EDX-Hub-{version}-linux-386.tar.gz",
+      "kind": "archive",
+      "run": "edx-hub",
+      "bins": {
+        "edx-hub": "edx-hub"
+      },
+      "window": true,
+      "desktop": {
+        "GenericName": "App store",
+        "Categories": "System;PackageManager;",
+        "Keywords": "store;apps;install;update;"
+      },
+      "needs": "A web browser"
+    },
+    "linux/riscv64": {
+      "file": "EDX-Hub-{version}-linux-riscv64.tar.gz",
+      "kind": "archive",
+      "run": "edx-hub",
+      "bins": {
+        "edx-hub": "edx-hub"
+      },
+      "window": true,
+      "desktop": {
+        "GenericName": "App store",
+        "Categories": "System;PackageManager;",
+        "Keywords": "store;apps;install;update;"
+      },
+      "needs": "A web browser"
+    },
+    "freebsd/amd64": {
+      "file": "EDX-Hub-{version}-freebsd-amd64.tar.gz",
+      "kind": "archive",
+      "run": "edx-hub",
+      "bins": {
+        "edx-hub": "edx-hub"
+      },
+      "window": true,
+      "desktop": {
+        "GenericName": "App store",
+        "Categories": "System;PackageManager;",
+        "Keywords": "store;apps;install;update;"
+      },
+      "needs": "A web browser"
+    },
+    "freebsd/arm64": {
+      "file": "EDX-Hub-{version}-freebsd-arm64.tar.gz",
+      "kind": "archive",
+      "run": "edx-hub",
+      "bins": {
+        "edx-hub": "edx-hub"
+      },
+      "window": true,
+      "desktop": {
+        "GenericName": "App store",
+        "Categories": "System;PackageManager;",
+        "Keywords": "store;apps;install;update;"
+      },
+      "needs": "A web browser"
+    },
+    "openbsd/amd64": {
+      "file": "EDX-Hub-{version}-openbsd-amd64.tar.gz",
+      "kind": "archive",
+      "run": "edx-hub",
+      "bins": {
+        "edx-hub": "edx-hub"
+      },
+      "window": true,
+      "desktop": {
+        "GenericName": "App store",
+        "Categories": "System;PackageManager;",
+        "Keywords": "store;apps;install;update;"
+      },
+      "needs": "A web browser"
+    },
+    "openbsd/arm64": {
+      "file": "EDX-Hub-{version}-openbsd-arm64.tar.gz",
+      "kind": "archive",
+      "run": "edx-hub",
+      "bins": {
+        "edx-hub": "edx-hub"
+      },
+      "window": true,
+      "desktop": {
+        "GenericName": "App store",
+        "Categories": "System;PackageManager;",
+        "Keywords": "store;apps;install;update;"
+      },
+      "needs": "A web browser"
+    },
+    "windows/amd64": {
+      "file": "EDX-Hub-{version}-windows-amd64.zip",
+      "kind": "archive",
+      "run": "EDX Hub.exe",
+      "window": true
+    },
+    "windows/arm64": {
+      "file": "EDX-Hub-{version}-windows-arm64.zip",
+      "kind": "archive",
+      "run": "EDX Hub.exe",
+      "window": true
+    },
+    "windows/386": {
+      "file": "EDX-Hub-{version}-windows-386.zip",
+      "kind": "archive",
+      "run": "EDX Hub.exe",
+      "window": true
+    },
+    "darwin/arm64": {
+      "file": "EDX-Hub-{version}-mac-arm64.zip",
+      "kind": "app",
+      "window": true
+    },
+    "darwin/amd64": {
+      "file": "EDX-Hub-{version}-mac-amd64.zip",
+      "kind": "app",
+      "window": true
+    }
+  }
+}

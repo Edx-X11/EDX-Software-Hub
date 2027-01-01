@@ -1,5 +1,5 @@
 name: Release
-# Put a tag like v0.1.0 on main and this builds rbihub for every system and publishes it. The store then picks it up by itself.
+# Put a tag like v0.1.0 on main and this builds edxhub for every system and publishes it. The store then picks it up by itself.
 on:
   push:
     tags: ['v*']
@@ -23,5 +23,5 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          gh release create "$GITHUB_REF_NAME" dist/* --verify-tag --title "rbihub ${GITHUB_REF_NAME#v}" --generate-notes
+          gh release create "$GITHUB_REF_NAME" dist/* --verify-tag --title "edxhub ${GITHUB_REF_NAME#v}" --generate-notes
           gh workflow run store.yml --ref main -f first=false || echo "::notice::The store will pick this up within the hour"

@@ -93,7 +93,7 @@ func (h *Hub) link(ctx context.Context, a *catalog.App, b *catalog.Build, r *Rec
 
 // swapLink changes a link in one step, so the command never goes missing in between.
 func swapLink(target, p string) error {
-	t := p + ".rbihub-new"
+	t := p + ".edxhub-new"
 	os.Remove(t)
 	if err := os.Symlink(target, t); err != nil {
 		return err
@@ -119,7 +119,7 @@ func menuEntry(a *catalog.App, b *catalog.Build, run, icon string) []byte {
 			fmt.Fprintf(&o, "%s=%s\n", k, v)
 		}
 	}
-	o.WriteString("X-RBI-Hub=" + a.ID + "\n")
+	o.WriteString("X-EDX-Hub=" + a.ID + "\n")
 	return o.Bytes()
 }
 
@@ -136,8 +136,8 @@ func (h *Hub) shortcut(ctx context.Context, lnk, target, about string) error {
 	}
 	// The values travel as environment variables, so nothing in a name can be taken for a command.
 	c := exec.CommandContext(ctx, "powershell", "-NoProfile", "-NonInteractive", "-Command",
-		`$s=(New-Object -ComObject WScript.Shell).CreateShortcut($env:RBIHUB_LNK);$s.TargetPath=$env:RBIHUB_TARGET;$s.Arguments=$env:RBIHUB_ARGS;$s.WorkingDirectory=$env:RBIHUB_DIR;$s.Description=$env:RBIHUB_ABOUT;$s.Save()`)
-	c.Env = append(os.Environ(), "RBIHUB_LNK="+lnk, "RBIHUB_TARGET="+start, "RBIHUB_ARGS="+strings.Join(args, " "), "RBIHUB_DIR="+filepath.Dir(target), "RBIHUB_ABOUT="+about)
+		`$s=(New-Object -ComObject WScript.Shell).CreateShortcut($env:EDXHUB_LNK);$s.TargetPath=$env:EDXHUB_TARGET;$s.Arguments=$env:EDXHUB_ARGS;$s.WorkingDirectory=$env:EDXHUB_DIR;$s.Description=$env:EDXHUB_ABOUT;$s.Save()`)
+	c.Env = append(os.Environ(), "EDXHUB_LNK="+lnk, "EDXHUB_TARGET="+start, "EDXHUB_ARGS="+strings.Join(args, " "), "EDXHUB_DIR="+filepath.Dir(target), "EDXHUB_ABOUT="+about)
 	out, err := c.CombinedOutput()
 	if err != nil {
 		return fmt.Errorf("%w: %s", err, bytes.TrimSpace(out))
@@ -147,7 +147,7 @@ func (h *Hub) shortcut(ctx context.Context, lnk, target, about string) error {
 }
 
 func (h *Hub) refreshMenus(ctx context.Context) {
-	if h.System == "windows" || h.System == "darwin" || os.Getenv("RBIHUB_HOME") != "" {
+	if h.System == "windows" || h.System == "darwin" || os.Getenv("EDXHUB_HOME") != "" {
 		return
 	}
 	ctx, stop := context.WithTimeout(ctx, 20*time.Second)
@@ -247,7 +247,7 @@ func (h *Hub) installMac(ctx context.Context, st *State, old, r *Receipt, a *cat
 	if there && (old == nil || old.Dir != to) {
 		return nil, fmt.Errorf("there's already a %s that the hub didn't install. Move it to the Bin and try again", to)
 	}
-	fresh := filepath.Join(h.MacApps, ".rbihub-"+a.Alias+".app")
+	fresh := filepath.Join(h.MacApps, ".edxhub-"+a.Alias+".app")
 	removeAll(fresh)
 	defer removeAll(fresh)
 	if out, err := exec.CommandContext(ctx, "ditto", app, fresh).CombinedOutput(); err != nil {
@@ -257,7 +257,7 @@ func (h *Hub) installMac(ctx context.Context, st *State, old, r *Receipt, a *cat
 	if err := signed(ctx, a, fresh); err != nil {
 		return nil, err
 	}
-	aside := filepath.Join(h.MacApps, ".rbihub-old-"+a.Alias+".app")
+	aside := filepath.Join(h.MacApps, ".edxhub-old-"+a.Alias+".app")
 	removeAll(aside)
 	if there {
 		if err := os.Rename(to, aside); err != nil {

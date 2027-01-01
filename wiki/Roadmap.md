@@ -2,13 +2,13 @@
 
 ## Here now
 
+- The store as an app, with a button for everything
 - The store on the web, with downloads for each computer
-- `rbihub` for Linux, Windows, macOS, FreeBSD, OpenBSD, NetBSD and illumos
+- `edxhub` for Linux, Windows, macOS, FreeBSD, OpenBSD, NetBSD and illumos
 - Automatic checking and signing, and other people's stores
 
-## Next: a window
+## Next
 
-- The store as an app, on the same engine as the command, with one button for each thing
 - Install buttons on the website that open it
 - It becomes the RBI OS Software Hub, and looks after Flatpak, Snap and AUR apps there too
 

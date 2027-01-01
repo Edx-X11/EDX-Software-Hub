@@ -2,7 +2,7 @@
 <html lang="en-GB">
 <head>
 {{template "head" .}}
-<title>EDX Software Hub: free apps for Windows, Mac, Linux and FreeBSD</title>
+<title>EDX Hub: free apps for Windows, Mac, Linux and FreeBSD</title>
 <meta name="description" content="Free apps by E_DX for Windows, macOS, Linux and FreeBSD. Every release is checked and signed, and has a tartan of its own.">
 <link rel="canonical" href="{{.URL}}/">
 </head>
@@ -10,7 +10,7 @@
 {{template "load"}}{{template "theme"}}
 <a class="skip" href="#apps">Skip to the apps</a>
 <header class="front">
-  <h1>EDX Software Hub</h1>
+  <h1>EDX Hub</h1>
   <p class="lede">Free apps from Glasgow for the computer you've already got.</p>
   <div class="pick">
     <label class="find"><span>Find an app</span><input id="find" type="search" autocomplete="off" spellcheck="false" placeholder="browser, minecraft, notes…"></label>
@@ -35,23 +35,25 @@
   </section>
   {{end}}
   <p id="none" class="none" hidden>Nothing here matches that. Try another word, or show everything.</p>
-  <section class="tool" id="rbihub">
-    <h2>Or do it all from a terminal</h2>
-    <p>With <code>rbihub</code>, one line puts an app on and another keeps everything up to date. It never asks for an administrator's password, and taking an app off takes all of it off.</p>
+  <section class="tool" id="edxhub">
+    <h2>Keep everything up to date</h2>
+    <p><a href="/app/hub/">EDX Hub</a> is this store as an app, with one button to get, update or remove anything. If you like a terminal better, <code>edxhub</code> does the same by typing, and they share what you have.</p>
+    <p>With <code>edxhub</code>, one line puts an app on and another keeps everything up to date. It never asks for an administrator's password, and taking an app off takes all of it off.</p>
     <div class="cmds">
-      <div><h3>Put rbihub on</h3>
+      <div><h3>Put edxhub on</h3>
         <div class="cmd" data-sys="linux darwin freebsd openbsd netbsd illumos"><code>curl -fsSL {{.URL}}/install.sh | sh</code></div>
         <div class="cmd" data-sys="windows"><code>irm {{.URL}}/install.ps1 | iex</code></div></div>
       <div><h3>Then</h3>
-        <div class="cmd"><code>rbihub install quill</code></div>
-        <div class="cmd"><code>rbihub update</code></div>
-        <div class="cmd"><code>rbihub uninstall quill</code></div></div>
+        <div class="cmd"><code>edxhub install quill</code></div>
+        <div class="cmd"><code>edxhub install hub</code></div>
+        <div class="cmd"><code>edxhub update</code></div>
+        <div class="cmd"><code>edxhub uninstall quill</code></div></div>
     </div>
   </section>
   <section class="how" id="seals">
     <h2>How you know it's the real thing</h2>
     <p>When an app puts out a new version, the store downloads it, checks it and signs it. Each download gets a seal: a little tartan and four Scots words, both worked out from that exact file. Change one letter inside and the seal comes out different.</p>
-    <p>You don't have to compare them yourself. <code>rbihub</code> checks the whole file before it opens it. To check something you downloaded by hand, type <code>rbihub verify</code> and the file's name.</p>
+    <p>You don't have to compare them yourself. <code>edxhub</code> checks the whole file before it opens it. To check something you downloaded by hand, type <code>edxhub verify</code> and the file's name.</p>
   </section>
 </main>
 {{template "foot" .}}

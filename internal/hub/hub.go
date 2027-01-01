@@ -31,10 +31,10 @@ type Hub struct {
 	Progress            func(name string, done, total int64)
 }
 
-// New finds the right folders for this computer. RBIHUB_HOME puts all of them in one place, for trying things out.
+// New finds the right folders for this computer. EDXHUB_HOME puts all of them in one place, for trying things out.
 func New() (*Hub, error) {
 	h := &Hub{System: runtime.GOOS, Arch: runtime.GOARCH, Say: func(string, ...any) {}, Progress: func(string, int64, int64) {}}
-	if d := os.Getenv("RBIHUB_HOME"); d != "" {
+	if d := os.Getenv("EDXHUB_HOME"); d != "" {
 		d, err := filepath.Abs(d)
 		if err != nil {
 			return nil, err
@@ -56,16 +56,16 @@ func New() (*Hub, error) {
 	switch h.System {
 	case "windows":
 		local, roam := env("LOCALAPPDATA", filepath.Join(home, "AppData", "Local")), env("APPDATA", filepath.Join(home, "AppData", "Roaming"))
-		h.Root, h.Config, h.Data, h.Cache = filepath.Join(local, "EDX Software Hub"), roam, local, local
+		h.Root, h.Config, h.Data, h.Cache = filepath.Join(local, "EDX Hub"), roam, local, local
 		h.Bin = filepath.Join(h.Root, "bin")
-		h.Menu = filepath.Join(roam, "Microsoft", "Windows", "Start Menu", "Programs", "EDX Software Hub")
+		h.Menu = filepath.Join(roam, "Microsoft", "Windows", "Start Menu", "Programs", "EDX Hub")
 	case "darwin":
 		lib := filepath.Join(home, "Library")
 		h.Config, h.Data, h.Cache = filepath.Join(lib, "Application Support"), filepath.Join(lib, "Application Support"), filepath.Join(lib, "Caches")
-		h.Root, h.Bin, h.MacApps = filepath.Join(h.Config, "EDX Software Hub"), filepath.Join(home, ".local", "bin"), filepath.Join(home, "Applications")
+		h.Root, h.Bin, h.MacApps = filepath.Join(h.Config, "EDX Hub"), filepath.Join(home, ".local", "bin"), filepath.Join(home, "Applications")
 	default:
 		h.Config, h.Data, h.Cache = env("XDG_CONFIG_HOME", filepath.Join(home, ".config")), env("XDG_DATA_HOME", filepath.Join(home, ".local", "share")), env("XDG_CACHE_HOME", filepath.Join(home, ".cache"))
-		h.Root, h.Bin = filepath.Join(h.Data, "rbihub"), filepath.Join(home, ".local", "bin")
+		h.Root, h.Bin = filepath.Join(h.Data, "edxhub"), filepath.Join(home, ".local", "bin")
 		h.Menu, h.Icons = filepath.Join(h.Data, "applications"), filepath.Join(h.Data, "icons", "hicolor", "256x256", "apps")
 	}
 	return h, nil
@@ -113,7 +113,7 @@ func writeJSON(p string, v any) error {
 
 // writeWhole never leaves half a file behind.
 func writeWhole(p string, b []byte, mode os.FileMode) error {
-	f, err := os.CreateTemp(filepath.Dir(p), ".rbihub-*")
+	f, err := os.CreateTemp(filepath.Dir(p), ".edxhub-*")
 	if err != nil {
 		return err
 	}
@@ -206,7 +206,7 @@ func (h *Hub) Lock() (func(), error) {
 		}
 		i, err := os.Stat(p)
 		if err == nil && time.Since(i.ModTime()) < 10*time.Minute {
-			return nil, errors.New("another rbihub is busy installing or removing something. Try again when it's done")
+			return nil, errors.New("another edxhub is busy installing or removing something. Try again when it's done")
 		}
 		os.Remove(p)
 	}
@@ -218,7 +218,7 @@ func (h *Hub) Lock() (func(), error) {
 func (h *Hub) Stores() ([]Store, error) {
 	var out []Store
 	if k := trust.Key(); k != "" {
-		out = append(out, Store{"rbi", trust.URL, k})
+		out = append(out, Store{"edx", trust.URL, k})
 	}
 	b, err := os.ReadFile(filepath.Join(h.Root, "stores.json"))
 	if errors.Is(err, os.ErrNotExist) {
@@ -232,8 +232,8 @@ func (h *Hub) Stores() ([]Store, error) {
 }
 
 func (h *Hub) AddStore(s Store) error {
-	if !filterName(s.Name) || s.Name == "rbi" && trust.Key() != "" {
-		return errors.New("give the store a short name in small letters, and not rbi")
+	if !filterName(s.Name) || s.Name == "edx" && trust.Key() != "" {
+		return errors.New("give the store a short name in small letters, and not edx")
 	}
 	if err := allowed(s.URL); err != nil {
 		return err
@@ -250,7 +250,7 @@ func (h *Hub) AddStore(s Store) error {
 		if o.Name == s.Name {
 			return fmt.Errorf("there's already a store called %s", s.Name)
 		}
-		if o.Name != "rbi" || trust.Key() == "" {
+		if o.Name != "edx" || trust.Key() == "" {
 			mine = append(mine, o)
 		}
 	}
@@ -266,7 +266,7 @@ func (h *Hub) RemoveStore(name string) error {
 	mine, found := []Store{}, false
 	for _, o := range all {
 		switch {
-		case o.Name == "rbi" && trust.Key() != "":
+		case o.Name == "edx" && trust.Key() != "":
 		case o.Name == name:
 			found = true
 		default:
@@ -317,7 +317,7 @@ func (h *Hub) Lists(ctx context.Context, fresh bool) ([]Shelf, error) {
 		return nil, err
 	}
 	if len(stores) == 0 {
-		return nil, errors.New("this copy of rbihub has no store in it yet. Add one with: rbihub store add NAME ADDRESS KEY")
+		return nil, errors.New("this copy of edxhub has no store in it yet. Add one with: edxhub store add NAME ADDRESS KEY")
 	}
 	st, err := h.State()
 	if err != nil {
@@ -597,7 +597,7 @@ func (h *Hub) forget(old, now *Receipt) {
 	if now == nil || old.Dir != now.Dir {
 		if h.inside(old.Dir) {
 			if err := removeAll(old.Dir); err != nil {
-				h.Say("! %s is probably still open, so its old files stay until the next rbihub doctor --fix", old.Name)
+				h.Say("! %s is probably still open, so its old files stay until the next edxhub doctor --fix", old.Name)
 			}
 			os.Remove(filepath.Dir(old.Dir)) // only goes if it's empty
 		}
@@ -735,12 +735,12 @@ func (h *Hub) Doctor() ([]Problem, error) {
 	for _, r := range st.List() {
 		used[r.Dir] = true
 		if _, err := os.Stat(r.Run); err != nil {
-			out = append(out, Problem{What: fmt.Sprintf("%s's program is gone. Put it back with: rbihub install --again %s", r.Name, r.Alias)})
+			out = append(out, Problem{What: fmt.Sprintf("%s's program is gone. Put it back with: edxhub install --again %s", r.Name, r.Alias)})
 			continue
 		}
 		for _, f := range r.Files {
 			if _, err := os.Stat(f); err != nil { // follows links, so a dangling one counts
-				out = append(out, Problem{What: fmt.Sprintf("%s has lost %s. Put it back with: rbihub install --again %s", r.Name, f, r.Alias)})
+				out = append(out, Problem{What: fmt.Sprintf("%s has lost %s. Put it back with: edxhub install --again %s", r.Name, f, r.Alias)})
 			}
 		}
 	}

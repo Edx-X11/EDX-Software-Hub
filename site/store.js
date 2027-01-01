@@ -10,7 +10,7 @@
     if (/Linux|X11|CrOS|Chrome OS/.test(pf + ua)) return /aarch64|arm64/.test(pf + ua) ? "linux/arm64" : /armv/.test(pf + ua) ? "linux/armv7" : "linux/amd64";
     return "";
   }
-  var KEY = "rbihub-os", pick = document.getElementById("system"), tabs = document.getElementById("tabs"), mine = guess(), os = null;
+  var KEY = "edxhub-os", pick = document.getElementById("system"), tabs = document.getElementById("tabs"), mine = guess(), os = null;
   try { os = localStorage.getItem(KEY); } catch (e) {}
   if (os === null) os = mine.split("/")[0];
   function set(s) {

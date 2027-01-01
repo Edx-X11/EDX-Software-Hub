@@ -2,8 +2,8 @@
 <html lang="en-GB">
 <head>
 {{template "head" .}}{{with .App}}
-<title>{{.Name}}: EDX Software Hub</title>
-<meta name="description" content="{{.Summary}}. Free from the EDX Software Hub.">
+<title>{{.Name}}: EDX Hub</title>
+<meta name="description" content="{{.Summary}}. Free from the EDX Hub.">
 <link rel="canonical" href="{{$.URL}}/app/{{.Alias}}/">{{end}}
 </head>
 <body class="one">
@@ -21,8 +21,8 @@
       {{range $i, $b := .Builds}}<div class="build" data-build="{{.Platform}}"{{if $i}} hidden{{end}}>
         <a class="btn wide" href="{{.URL}}">Download, {{size .Size}}</a>
         {{with .Needs}}<p class="note">It needs {{.}}.</p>{{end}}
-        <p class="with">Or with <a href="/#rbihub">rbihub</a>:</p>
-        <div class="cmd"><code>rbihub install {{$.App.Alias}}</code></div>
+        <p class="with">Or with <a href="/#edxhub">edxhub</a>:</p>
+        <div class="cmd"><code>edxhub install {{$.App.Alias}}</code></div>
         <div class="swatch">{{cloth (printf "c%d" $i) .SHA256 336 48 1}}</div>
         <dl class="seal"><dt>Its seal</dt><dd>{{seal .SHA256}}</dd><dt>Full checksum</dt><dd><code>{{.SHA256}}</code></dd></dl>
       </div>{{end}}

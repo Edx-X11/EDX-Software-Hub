@@ -21,32 +21,45 @@ jobs:
           cache: false
       - run: go vet ./...
       - run: go test ./...
-      - name: Install, update and uninstall rbihub with its own script
+      - name: Install, update and uninstall edxhub with its own script
         if: runner.os != 'Windows'
         run: sh tests/end_to_end.sh
       - name: A store of the real apps, signed with a throwaway key
         shell: bash
         env:
-          RBIHUB_HOME: ${{ runner.temp }}/home
+          EDXHUB_HOME: ${{ runner.temp }}/home
         run: |
           go build -o hubsmith.exe ./cmd/hubsmith
-          go build -o rbihub.exe ./cmd/rbihub
+          go build -o edxhub.exe ./cmd/edxhub
           ./hubsmith.exe keygen -out key.tmp -pub pub.tmp
           ./hubsmith.exe build -key key.tmp -url http://127.0.0.1:8911 -out _site
           python=$(command -v python3 || command -v python)
           "$python" -m http.server 8911 --bind 127.0.0.1 -d _site > /dev/null 2>&1 &
           for _ in $(seq 1 60); do curl -fsS -m 2 -o /dev/null http://127.0.0.1:8911/catalogue.json && break; sleep 1; done
-          ./rbihub.exe store add test http://127.0.0.1:8911 "$(grep -v '#' pub.tmp)"
-          ./rbihub.exe install drive crate rb-files player thistledown
-          ./rbihub.exe list
+          ./edxhub.exe store add test http://127.0.0.1:8911 "$(grep -v '#' pub.tmp)"
+          ./edxhub.exe install drive crate rb-files player thistledown
+          ./edxhub.exe list
           if [ "$RUNNER_OS" = macOS ]; then
-            for a in "EDX Player" Thistledown; do codesign --verify --deep "$RBIHUB_HOME/Applications/$a.app"; done
-            "$RBIHUB_HOME/Applications/Thistledown.app/Contents/MacOS/thistledown" --version
+            for a in "EDX Player" Thistledown; do codesign --verify --deep "$EDXHUB_HOME/Applications/$a.app"; done
+            "$EDXHUB_HOME/Applications/Thistledown.app/Contents/MacOS/thistledown" --version
           fi
-          ./rbihub.exe doctor
-          ./rbihub.exe install --again drive
-          ./rbihub.exe uninstall drive crate rb-files player thistledown
-          test -z "$(./rbihub.exe list --json | tr -d '[] \r\n')"
+          ./edxhub.exe doctor
+          go build -o edx-hub.exe ./cmd/edx-hub
+          ./edx-hub.exe --print > address.txt &
+          for _ in $(seq 1 30); do [ -s address.txt ] && break; sleep 1; done
+          "$python" tests/window.py "$(tr -d '\r\n' < address.txt)"
+          ./edxhub.exe install --again drive
+          ./edxhub.exe uninstall drive crate rb-files player thistledown
+          test -z "$(./edxhub.exe list --json | tr -d '[] \r\n')"
+      - name: The Windows program has its picture
+        if: runner.os == 'Windows'
+        shell: pwsh
+        run: |
+          go build -ldflags "-H windowsgui" -o window.exe ./cmd/edx-hub
+          Add-Type -AssemblyName System.Drawing
+          $b = [System.Drawing.Icon]::ExtractAssociatedIcon("$pwd\window.exe").ToBitmap()
+          $c = $b.GetPixel(16, 5); "$c"
+          if ($c.R -lt 120 -or $c.R -lt $c.G + 30) { throw "that isn't our icon" }
   builds:
     runs-on: ubuntu-latest
     steps:

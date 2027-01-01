@@ -1,8 +1,8 @@
-# EDX Software Hub
+# EDX Hub
 
 An app store for the web and the terminal.
 
-- [[Using rbihub|Using-rbihub]]
+- [[Using edxhub|Using-edxhub]]
 - [[Adding an app|Adding-an-App]]
 - [[How signing works|Signing]]
 - [[Roadmap]]

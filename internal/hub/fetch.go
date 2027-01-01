@@ -15,7 +15,7 @@ import (
 	"github.com/Edx-X11/EDX-Software-Hub/internal/catalog"
 )
 
-// Version is set when rbihub is released.
+// Version is set when edxhub is released.
 var Version = "dev"
 
 func allowed(raw string) error {
@@ -53,7 +53,7 @@ func open(ctx context.Context, u string) (*http.Response, error) {
 	if err != nil {
 		return nil, gone{err}
 	}
-	r.Header.Set("User-Agent", "rbihub/"+Version)
+	r.Header.Set("User-Agent", "edxhub/"+Version)
 	res, err := client.Do(r)
 	if err != nil {
 		return nil, err
@@ -169,3 +169,6 @@ func (h *Hub) download(ctx context.Context, name string, f catalog.File, to stri
 	}
 	return nil
 }
+
+// Picture fetches an app's picture or screenshot.
+func Picture(ctx context.Context, u string) ([]byte, error) { return small(ctx, u, 8<<20) }

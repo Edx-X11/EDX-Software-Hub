@@ -117,7 +117,7 @@ var desktopKeys = map[string]bool{"Categories": true, "GenericName": true, "Keyw
 // Check holds a catalogue to the rules, whoever signed it.
 func (c *Catalogue) Check() error {
 	if c.Format != Format {
-		return fmt.Errorf("the store speaks format %d and this rbihub only knows %d, so it needs updating", c.Format, Format)
+		return fmt.Errorf("the store speaks format %d and this edxhub only knows %d, so it needs updating", c.Format, Format)
 	}
 	if !oneLine(c.Store) {
 		return errors.New("the store's name has odd characters")

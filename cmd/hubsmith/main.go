@@ -71,7 +71,7 @@ func keygen(args []string) error {
 		return err
 	}
 	k := base64.StdEncoding.EncodeToString(pub)
-	if err := os.WriteFile(*pubTo, []byte("# The EDX Software Hub's public key. It's meant to be seen: it checks signatures and can't make them.\n"+k+"\n"), 0o644); err != nil {
+	if err := os.WriteFile(*pubTo, []byte("# The EDX Hub's public key. It's meant to be seen: it checks signatures and can't make them.\n"+k+"\n"), 0o644); err != nil {
 		return err
 	}
 	fmt.Printf("Private key: %s  Keep it secret. Save what's in it as the GitHub secret RBIHUB_KEY, back it up somewhere safe, then delete the file.\nPublic key:  %s  Commit this one.\nKey name:    %s\n", *to, *pubTo, catalog.KeyID(pub))
@@ -335,7 +335,7 @@ func build(args []string) error {
 	priv := ed25519.NewKeyFromSeed(seed)
 	pub := priv.Public().(ed25519.PublicKey)
 	if t := trust.Key(); t != "" && t != base64.StdEncoding.EncodeToString(pub) && *keyFile == "" {
-		return errors.New("RBIHUB_KEY doesn't go with trust/store.pub, so every rbihub would turn this list down")
+		return errors.New("RBIHUB_KEY doesn't go with trust/store.pub, so every edxhub would turn this list down")
 	}
 
 	prev := &catalog.Catalogue{}
@@ -351,7 +351,7 @@ func build(args []string) error {
 	}
 	files, _ := filepath.Glob(filepath.Join(*apps, "*.json"))
 	now := time.Now().UTC().Truncate(time.Second)
-	c := &catalog.Catalogue{Format: catalog.Format, Store: "EDX Software Hub", Serial: max(now.Unix(), prev.Serial+1), Made: now, Expires: now.AddDate(0, 0, *days)}
+	c := &catalog.Catalogue{Format: catalog.Format, Store: "EDX Hub", Serial: max(now.Unix(), prev.Serial+1), Made: now, Expires: now.AddDate(0, 0, *days)}
 	if err := os.MkdirAll(filepath.Join(*to, "icons"), 0o755); err != nil {
 		return err
 	}
@@ -420,7 +420,7 @@ func build(args []string) error {
 	}
 	data = append(data, '\n')
 	sig := catalog.Sign(data, priv)
-	if _, err := catalog.Open(data, sig, pub); err != nil { // read it back the way rbihub will
+	if _, err := catalog.Open(data, sig, pub); err != nil { // read it back the way edxhub will
 		return err
 	}
 	for n, b := range map[string][]byte{"catalogue.json": data, "catalogue.json.sig": sig, "store.pub": []byte(base64.StdEncoding.EncodeToString(pub) + "\n")} {

@@ -1,4 +1,4 @@
-// rbihub is the EDX Software Hub's command line.
+// edxhub is the EDX Hub's command line.
 package main
 
 import (
@@ -20,23 +20,25 @@ import (
 
 	"github.com/Edx-X11/EDX-Software-Hub/internal/catalog"
 	"github.com/Edx-X11/EDX-Software-Hub/internal/hub"
+	"github.com/Edx-X11/EDX-Software-Hub/internal/window"
 )
 
-const help = `EDX Software Hub
+const help = `EDX Hub
 
-  rbihub install quill       put an app on (several at once is fine)
-  rbihub update              bring everything up to date
-  rbihub uninstall quill     take it off and keep your settings
-  rbihub run quill           start it
+  edxhub install quill       put an app on (several at once is fine)
+  edxhub update              bring everything up to date
+  edxhub uninstall quill     take it off and keep your settings
+  edxhub run quill           start it
+  edxhub window              open the store in a window
 
-  rbihub search [words]      look through the store
-  rbihub info quill          all about one app
-  rbihub list                what you have
+  edxhub search [words]      look through the store
+  edxhub info quill          all about one app
+  edxhub list                what you have
 
-  rbihub verify FILE         is this download one the store sealed?
-  rbihub doctor [--fix]      find and mend anything broken
-  rbihub hold quill          stop updating it (rbihub unhold quill to undo)
-  rbihub store               see, add or remove stores
+  edxhub verify FILE         is this download one the store sealed?
+  edxhub doctor [--fix]      find and mend anything broken
+  edxhub hold quill          stop updating it (edxhub unhold quill to undo)
+  edxhub store               see, add or remove stores
 
 Options
   -y, --yes     don't ask first          --purge   uninstall the settings too
@@ -88,7 +90,7 @@ func main() {
 			n = long
 		}
 		if !slices.Contains(known, n) {
-			fmt.Fprintf(os.Stderr, "rbihub doesn't know %s. See: rbihub help\n", a)
+			fmt.Fprintf(os.Stderr, "edxhub doesn't know %s. See: edxhub help\n", a)
 			os.Exit(2)
 		}
 		opt[n] = true
@@ -129,7 +131,7 @@ func run(ctx context.Context, args, pass []string) (err error) {
 	cmd, rest := strings.ToLower(args[0]), args[1:]
 	need := func(n int, how string) error {
 		if len(rest) < n {
-			return errors.New("which one? For example: rbihub " + how)
+			return errors.New("which one? For example: edxhub " + how)
 		}
 		return nil
 	}
@@ -137,7 +139,7 @@ func run(ctx context.Context, args, pass []string) (err error) {
 	case "help":
 		fmt.Print(help)
 	case "version":
-		fmt.Printf("rbihub %s for %s\n", hub.Version, hub.Friendly(h.System+"/"+h.Arch))
+		fmt.Printf("edxhub %s for %s\n", hub.Version, hub.Friendly(h.System+"/"+h.Arch))
 	case "install", "add", "get":
 		if err := need(1, "install quill"); err != nil {
 			return err
@@ -168,6 +170,8 @@ func run(ctx context.Context, args, pass []string) (err error) {
 			return err
 		}
 		return h.Run(r, append(rest[1:], pass...))
+	case "window", "gui":
+		return window.Open(ctx, h, window.Show)
 	case "verify", "check":
 		if err := need(1, "verify EDX-Quill.dmg"); err != nil {
 			return err
@@ -195,11 +199,11 @@ func run(ctx context.Context, args, pass []string) (err error) {
 	case "store", "stores", "remote":
 		return stores(ctx, rest)
 	default:
-		all := []string{"install", "uninstall", "update", "search", "info", "list", "run", "verify", "doctor", "hold", "unhold", "store", "help"}
+		all := []string{"install", "uninstall", "update", "search", "info", "list", "run", "window", "verify", "doctor", "hold", "unhold", "store", "help"}
 		if g := nearest(cmd, all); g != "" {
-			return fmt.Errorf("rbihub doesn't know %q. Did you mean: rbihub %s", cmd, g)
+			return fmt.Errorf("edxhub doesn't know %q. Did you mean: edxhub %s", cmd, g)
 		}
-		return fmt.Errorf("rbihub doesn't know %q. See: rbihub help", cmd)
+		return fmt.Errorf("edxhub doesn't know %q. See: edxhub help", cmd)
 	}
 	return nil
 }
@@ -343,7 +347,7 @@ func installed(name string) (*hub.Receipt, error) {
 	if g := nearest(strings.ToLower(name), names); g != "" {
 		return nil, fmt.Errorf("%s isn't installed. Did you mean %s?", name, g)
 	}
-	return nil, fmt.Errorf("%s isn't installed. To see what is: rbihub list", name)
+	return nil, fmt.Errorf("%s isn't installed. To see what is: edxhub list", name)
 }
 
 // pick finds an app in the stores. store/app asks one store only.
@@ -367,7 +371,7 @@ func pick(ls []hub.Shelf, name string) (*hub.Shelf, *catalog.App, error) {
 	if g := nearest(strings.ToLower(app), names); g != "" {
 		return nil, nil, fmt.Errorf("the store has no %s. Did you mean %s?", name, g)
 	}
-	return nil, nil, fmt.Errorf("the store has no %s. To look around: rbihub search", name)
+	return nil, nil, fmt.Errorf("the store has no %s. To look around: edxhub search", name)
 }
 
 func lists(ctx context.Context, fresh bool) ([]hub.Shelf, error) {
@@ -387,7 +391,7 @@ func home(ctx context.Context) error {
 	if err != nil {
 		return err
 	}
-	fmt.Printf("\n  %s\n\n", rose("❀ ")+bright("EDX Software Hub"))
+	fmt.Printf("\n  %s\n\n", rose("❀ ")+bright("EDX Hub"))
 	ls, err := lists(ctx, false)
 	if err != nil {
 		fmt.Printf("  %s\n\n", wrap(err.Error(), 70, "  "))
@@ -397,7 +401,7 @@ func home(ctx context.Context) error {
 			fmt.Printf("  Nothing installed yet. Here's what fits this computer:\n\n")
 			shelves(ls, "", false)
 		}
-		fmt.Printf("  Put one on with %s\n\n", rose("rbihub install NAME"))
+		fmt.Printf("  Put one on with %s\n\n", rose("edxhub install NAME"))
 		return nil
 	}
 	new := newer(st, ls)
@@ -412,9 +416,9 @@ func home(ctx context.Context) error {
 		fmt.Printf("  %s %s %s\n", bright(pad(r.Name, 20)), dim(pad(r.Version, 10)), note)
 	}
 	if len(new) > 0 {
-		fmt.Printf("\n  Update with %s\n", rose("rbihub update"))
+		fmt.Printf("\n  Update with %s\n", rose("edxhub update"))
 	}
-	fmt.Printf("\n  %s\n\n", dim("More: rbihub search · rbihub help"))
+	fmt.Printf("\n  %s\n\n", dim("More: edxhub search · edxhub help"))
 	return nil
 }
 
@@ -488,7 +492,7 @@ func search(ctx context.Context, words string) error {
 	}
 	fmt.Println()
 	if shelves(ls, words, opt["all"]) == 0 {
-		fmt.Printf("  Nothing for %q on this computer. To see everything: rbihub search --all\n\n", words)
+		fmt.Printf("  Nothing for %q on this computer. To see everything: edxhub search --all\n\n", words)
 	}
 	return nil
 }
@@ -527,7 +531,7 @@ func info(ctx context.Context, name string) error {
 	row("Licence", a.Licence)
 	row("Website", a.Homepage)
 	row("Source", a.Source)
-	if sh.Store.Name != "rbi" {
+	if sh.Store.Name != "edx" {
 		row("Store", sh.Store.Name)
 	}
 	var on []string
@@ -540,7 +544,7 @@ func info(ctx context.Context, name string) error {
 	case st != nil && st.Apps[a.ID] != nil:
 		fmt.Printf("\n  %s\n\n", clear("You have "+st.Apps[a.ID].Version))
 	case b != nil:
-		fmt.Printf("\n  %s\n\n", rose("rbihub install "+a.Alias))
+		fmt.Printf("\n  %s\n\n", rose("edxhub install "+a.Alias))
 	default:
 		fmt.Printf("\n  %s\n\n", dim("Not for this computer yet"))
 	}
@@ -588,7 +592,7 @@ func install(ctx context.Context, names []string) error {
 		cloth(r.SHA256)
 		fmt.Printf("  %s %s\n", dim("Sealed"), rose(seal(r.SHA256)))
 		b := j.a.Build(h.System, h.Arch)
-		where := "Start it with rbihub run " + r.Alias
+		where := "Start it with edxhub run " + r.Alias
 		for n := range b.Bins {
 			if !b.Window {
 				where = "Type " + n + " to use it"
@@ -599,7 +603,7 @@ func install(ctx context.Context, names []string) error {
 			if where == "" {
 				where = "It's in your apps menu"
 			}
-			where += ", or type rbihub run " + r.Alias
+			where += ", or type edxhub run " + r.Alias
 		}
 		fmt.Printf("  %s\n", dim(where))
 	}
@@ -615,7 +619,7 @@ func update(ctx context.Context, names []string) error {
 		return err
 	}
 	if len(st.Apps) == 0 {
-		fmt.Println("Nothing is installed yet. To look around: rbihub search")
+		fmt.Println("Nothing is installed yet. To look around: edxhub search")
 		return nil
 	}
 	want := map[string]bool{}
@@ -625,7 +629,7 @@ func update(ctx context.Context, names []string) error {
 			return err
 		}
 		if r.Held {
-			return fmt.Errorf("%s is held. Let it update with: rbihub unhold %s", r.Name, r.Alias)
+			return fmt.Errorf("%s is held. Let it update with: edxhub unhold %s", r.Name, r.Alias)
 		}
 		want[r.ID] = true
 	}
@@ -722,7 +726,7 @@ func list() error {
 		return out(l)
 	}
 	if len(st.Apps) == 0 {
-		fmt.Println("Nothing is installed yet. To look around: rbihub search")
+		fmt.Println("Nothing is installed yet. To look around: edxhub search")
 		return nil
 	}
 	for _, r := range st.List() {
@@ -788,7 +792,7 @@ func doctor() error {
 		}
 		fmt.Println(rose("• ") + p.What)
 		if p.Fix != nil && !opt["fix"] {
-			fmt.Println(dim("  rbihub doctor --fix clears it"))
+			fmt.Println(dim("  edxhub doctor --fix clears it"))
 		}
 	}
 	return nil
@@ -801,7 +805,7 @@ func stores(ctx context.Context, a []string) error {
 			return err
 		}
 		if len(all) == 0 {
-			fmt.Println("No stores yet. Add one with: rbihub store add NAME ADDRESS KEY")
+			fmt.Println("No stores yet. Add one with: edxhub store add NAME ADDRESS KEY")
 		}
 		for _, s := range all {
 			k, _ := catalog.ParseKey(s.Key)
@@ -826,7 +830,7 @@ func stores(ctx context.Context, a []string) error {
 		}
 		fmt.Printf("%s Removed %s. Apps you got from it stay, but won't be updated\n", clear("✓"), a[1])
 	default:
-		return errors.New("rbihub store add NAME ADDRESS KEY, or rbihub store remove NAME")
+		return errors.New("edxhub store add NAME ADDRESS KEY, or edxhub store remove NAME")
 	}
 	return nil
 }

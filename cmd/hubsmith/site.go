@@ -102,7 +102,7 @@ func pages(c *catalog.Catalogue, pub ed25519.PublicKey, from, to, url string) er
 		return len(order)*2 - 3
 	}
 	// Within a shelf the best known come first, then the alphabet.
-	known := []string{"quill", "thistle", "drive", "rb-term"}
+	known := []string{"quill", "thistle", "drive", "player", "thistledown", "hub", "rb-term"}
 	front := func(a catalog.App) int {
 		if i := slices.Index(known, a.Alias); i >= 0 {
 			return i
@@ -155,7 +155,7 @@ func pages(c *catalog.Catalogue, pub ed25519.PublicKey, from, to, url string) er
 		return err
 	}
 	return filepath.WalkDir(from, func(p string, d fs.DirEntry, err error) error {
-		if err != nil || d.IsDir() || strings.HasSuffix(p, ".html") {
+		if err != nil || d.IsDir() || strings.HasSuffix(p, ".html") || strings.HasSuffix(p, ".go") {
 			return err
 		}
 		rel, _ := filepath.Rel(from, p)

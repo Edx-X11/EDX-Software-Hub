@@ -1,0 +1,46 @@
+/* The store in a window. Colours and type come from store.css; this is only what a window needs besides. */
+.away { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.win { min-height: 100vh; }
+.bar { position: sticky; top: 0; z-index: 5; display: flex; flex-wrap: wrap; align-items: center; gap: 0.7rem 1.2rem; padding: 0.7rem var(--edge); background: var(--page); border-bottom: 1px solid var(--line); }
+.bar h1 img { clip-path: circle(39.5%); scale: 1.2; }
+.bar h1 { display: flex; align-items: center; gap: 0.65rem; font-size: 1.35rem; margin-right: auto; white-space: nowrap; }
+.bar .find { flex: 0 1 17rem; min-width: 9rem; } .bar input { min-height: 44px; padding: 0.5rem 0.8rem; }
+.bar .tabs button { min-height: 42px; } #waiting { display: inline-block; margin-left: 0.5rem; padding: 0.15rem 0.5rem; border-radius: 1rem; background: var(--go); color: var(--on-go); font-size: 0.85rem; } [aria-pressed="true"] #waiting { background: var(--on-go); color: var(--go); }
+.bar .theme-toggle { position: static; }
+.win main { max-width: 88rem; padding-bottom: 3rem; outline: 0; } .win .shelf { padding-top: 1.9rem; }
+button { touch-action: manipulation; }
+.card { display: grid; grid-template-rows: auto 1fr; }
+.card .see { display: block; width: 100%; padding: 0; border: 0; background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; }
+.card .shot { width: 100%; height: auto; aspect-ratio: 16 / 10; object-fit: cover; object-position: top left; border: 1px solid var(--line); background: var(--raise); } .card .see:hover .shot { border-color: var(--go); }
+.card .what { grid-template-columns: 48px minmax(0, 1fr) auto; } .card .what > div > span { display: block; color: var(--dim); line-height: 1.45; }
+.card .see strong { font: 700 1.25rem/1.25 var(--serif); color: var(--bright); } .card .see:hover strong { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.2em; }
+button.btn, .plain { font: 700 1rem/1.2 var(--sans); min-height: 44px; padding: 0.55rem 1.15rem; flex: none; white-space: nowrap; border-radius: 4px; border: 1px solid transparent; cursor: pointer; }
+.plain { font-weight: 600; background: var(--raise); color: var(--bright); border-color: var(--line); } .plain:hover { border-color: var(--go); }
+.acts { display: flex; flex-wrap: wrap; gap: 0.6rem; align-items: center; }
+
+/* While something's on its way its own cloth is woven across the button's place. */
+.loom { flex: 1 1 11rem; min-width: 9rem; } .card .loom { grid-column: 1 / -1; }
+.weave { position: relative; height: 22px; overflow: hidden; background: var(--raise); border: 1px solid var(--line); border-radius: 3px; }
+.weave i { position: absolute; inset: 0 auto 0 0; width: 0; background-size: 320px 32px; background-repeat: repeat; transition: width 0.15s linear; border-right: 2px solid var(--bright); }
+.loom p { display: flex; justify-content: space-between; align-items: center; gap: 0.8rem; color: var(--dim); font-size: 0.98rem; margin-top: 0.2rem; font-variant-numeric: tabular-nums; }
+.loom button, .wrong button { font: 600 0.98rem var(--sans); color: var(--link); background: none; border: 0; padding: 0.4rem 0; min-height: 32px; cursor: pointer; text-decoration: underline; text-underline-offset: 0.2em; }
+.wrong { color: var(--bright); border-left: 3px solid var(--go); padding-left: 0.8rem; margin-top: 0.6rem; grid-column: 1 / -1; overflow-wrap: anywhere; }
+
+.top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.8rem; padding: 1.9rem 0 0.6rem; } .top h2 { font-size: 1.65rem; }
+.rows { list-style: none; margin: 0; padding: 0; } .rows li { display: grid; grid-template-columns: 48px minmax(0, 1fr) auto; gap: 0.5rem 1rem; align-items: center; padding: 0.9rem 0; border-top: 1px solid var(--line); }
+.rows .see { background: none; border: 0; padding: 0; font: 700 1.2rem/1.25 var(--serif); color: var(--bright); cursor: pointer; text-align: left; } .rows .see:hover { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.2em; }
+.rows p { color: var(--dim); } .rows .new { color: var(--link); font-weight: 600; } .rows .loom { min-width: 15rem; }
+.more { display: block; margin-top: 2.6rem; }
+
+.win .title { padding: 0.8rem 0 1.6rem; grid-template-columns: 80px minmax(0, 1fr) auto; } .win .title h2 { font-size: clamp(1.9rem, 1.5rem + 1.6vw, 2.8rem); letter-spacing: -0.015em; } .back button { background: none; border: 0; font: inherit; color: var(--link); padding: 0.4rem 0; cursor: pointer; text-decoration: underline; text-underline-offset: 0.2em; }
+.win .cols { grid-template-columns: minmax(0, 1fr) minmax(0, 19rem); } .win .title .acts { justify-content: end; max-width: 24rem; }
+.side .strip { display: block; width: 100%; height: 48px; object-fit: cover; } .side dl { margin: 1rem 0 0; } .side dt { color: var(--dim); } .side dd { margin: 0 0 0.75rem; color: var(--bright); overflow-wrap: anywhere; } .side .words { font: 700 1.15rem/1.3 var(--serif); }
+#notes p { display: flex; align-items: center; gap: 1rem; justify-content: space-between; background: var(--raise); border-bottom: 1px solid var(--line); padding: 0.7rem var(--edge); overflow-wrap: anywhere; }
+dialog { max-width: 30rem; width: calc(100% - 2rem); background: var(--page); color: var(--ink); border: 1px solid var(--line); border-radius: 6px; padding: 1.6rem; } dialog::backdrop { background: #0a0408b3; }
+dialog h2 { font-size: 1.5rem; } dialog p { margin-top: 0.6rem; } .ends { display: flex; justify-content: end; gap: 0.7rem; margin-top: 1.4rem; }
+.tick { display: grid; grid-template-columns: 22px minmax(0, 1fr); gap: 0.7rem; margin-top: 1rem; align-items: start; } .tick input { width: 20px; min-height: 20px; height: 20px; margin: 0.2rem 0 0; accent-color: var(--go); } .tick small { display: block; color: var(--dim); font-size: 0.95rem; overflow-wrap: anywhere; }
+@media (max-width: 760px) {
+  .win .cols, .win .title { grid-template-columns: minmax(0, 1fr); } .win .title .acts { justify-content: start; max-width: none; } .bar .find { flex: 1 0 100%; order: 9; } .bar h1 { flex: 1; } .bar .theme-toggle { order: 1; } .bar .tabs { order: 2; }
+  .rows li { grid-template-columns: 48px minmax(0, 1fr); } .rows li > .acts, .rows .loom { grid-column: 1 / -1; }
+}
+@media (prefers-reduced-motion: reduce) { .weave i { transition: none; } }

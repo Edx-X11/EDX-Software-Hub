@@ -12,6 +12,7 @@ import (
 	"path/filepath"
 	"runtime"
 	"sort"
+	"strconv"
 	"strings"
 	"time"
 
@@ -90,8 +91,7 @@ type Receipt struct {
 }
 
 type State struct {
-	Apps    map[string]*Receipt `json:"apps"`
-	Serials map[string]int64    `json:"serials"` // the newest list seen from each store
+	Apps map[string]*Receipt `json:"apps"`
 }
 
 type Store struct {
@@ -148,10 +148,36 @@ func (h *Hub) State() (*State, error) {
 	if s.Apps == nil {
 		s.Apps = map[string]*Receipt{}
 	}
-	if s.Serials == nil {
-		s.Serials = map[string]int64{}
-	}
 	return s, nil
+}
+
+func (h *Hub) newest(store string) string { return filepath.Join(h.Root, "newest", store) }
+
+// seen is the newest list had from each store. It has a file of its own, because lists are fetched while apps are being
+// installed, and neither may undo what the other has just written down.
+func (h *Hub) seen(store string) (n int64, err error) {
+	b, err := os.ReadFile(h.newest(store))
+	if errors.Is(err, os.ErrNotExist) {
+		return 0, nil
+	}
+	if err == nil {
+		n, err = strconv.ParseInt(strings.TrimSpace(string(b)), 10, 64)
+	}
+	if err != nil {
+		err = fmt.Errorf("can't tell which list was the newest one: %w", err)
+	}
+	return n, err
+}
+
+func (h *Hub) see(store string, n int64) error {
+	if had, err := h.seen(store); err != nil || had >= n {
+		return err
+	}
+	p := h.newest(store)
+	if err := os.MkdirAll(filepath.Dir(p), 0o755); err != nil {
+		return err
+	}
+	return writeWhole(p, []byte(strconv.FormatInt(n, 10)+"\n"), 0o600)
 }
 
 func (h *Hub) save(s *State) error { return writeJSON(filepath.Join(h.Root, "installed.json"), s) }
@@ -278,14 +304,7 @@ func (h *Hub) RemoveStore(name string) error {
 	}
 	os.Remove(h.cached(name))
 	os.Remove(h.cached(name) + ".sig")
-	s, err := h.State()
-	if err != nil {
-		return err
-	}
-	delete(s.Serials, name)
-	if err := h.save(s); err != nil {
-		return err
-	}
+	os.Remove(h.newest(name))
 	return writeJSON(filepath.Join(h.Root, "stores.json"), mine)
 }
 
@@ -319,14 +338,10 @@ func (h *Hub) Lists(ctx context.Context, fresh bool) ([]Shelf, error) {
 	if len(stores) == 0 {
 		return nil, errors.New("this copy of edxhub has no store in it yet. Add one with: edxhub store add NAME ADDRESS KEY")
 	}
-	st, err := h.State()
-	if err != nil {
-		return nil, err
-	}
 	var out []Shelf
 	var bad []string
 	for _, s := range stores {
-		sh, err := h.list(ctx, s, st, fresh)
+		sh, err := h.list(ctx, s, fresh)
 		if err != nil {
 			bad = append(bad, fmt.Sprintf("%s: %v", s.Name, err))
 			continue
@@ -342,7 +357,7 @@ func (h *Hub) Lists(ctx context.Context, fresh bool) ([]Shelf, error) {
 	return out, nil
 }
 
-func (h *Hub) list(ctx context.Context, s Store, st *State, fresh bool) (*Shelf, error) {
+func (h *Hub) list(ctx context.Context, s Store, fresh bool) (*Shelf, error) {
 	key, err := catalog.ParseKey(s.Key)
 	if err != nil {
 		return nil, err
@@ -375,7 +390,11 @@ func (h *Hub) list(ctx context.Context, s Store, st *State, fresh bool) (*Shelf,
 	if err != nil {
 		return nil, err
 	}
-	if c.Serial < st.Serials[s.Name] {
+	newest, err := h.seen(s.Name)
+	if err != nil {
+		return nil, err
+	}
+	if c.Serial < newest {
 		return nil, errors.New("the store sent an older list than one you've already had, so it's been turned down")
 	}
 	if err := os.MkdirAll(filepath.Dir(p), 0o755); err != nil {
@@ -384,11 +403,9 @@ func (h *Hub) list(ctx context.Context, s Store, st *State, fresh bool) (*Shelf,
 	if err := errors.Join(writeWhole(p+".sig", sig, 0o644), writeWhole(p, data, 0o644)); err != nil {
 		return nil, err
 	}
-	if c.Serial > st.Serials[s.Name] {
-		st.Serials[s.Name] = c.Serial
-		if now, err := h.State(); err == nil { // read again, in case something was installed meanwhile
-			now.Serials[s.Name] = c.Serial
-			h.save(now)
+	if c.Serial > newest {
+		if err := h.see(s.Name, c.Serial); err != nil {
+			return nil, err
 		}
 	}
 	return &Shelf{Store: s, Catalogue: c}, nil
@@ -744,9 +761,11 @@ func (h *Hub) Doctor() ([]Problem, error) {
 			}
 		}
 	}
-	apps, _ := filepath.Glob(filepath.Join(h.Root, "apps", "*", "*"))
-	tmps, _ := filepath.Glob(filepath.Join(h.Root, "tmp", "*"))
-	for _, p := range append(apps, tmps...) {
+	left := inFolder(filepath.Join(h.Root, "tmp"))
+	for _, d := range inFolder(filepath.Join(h.Root, "apps")) {
+		left = append(left, inFolder(d)...)
+	}
+	for _, p := range left {
 		if !used[p] {
 			out = append(out, Problem{"leftover files from before: " + p, func() error { return removeAll(p) }})
 		}
@@ -755,6 +774,15 @@ func (h *Hub) Doctor() ([]Problem, error) {
 		out = append(out, Problem{What: h.PathHelp()})
 	}
 	return out, nil
+}
+
+// inFolder is what's in a folder. Glob would trip over folders with [ or * in their names.
+func inFolder(d string) (out []string) {
+	es, _ := os.ReadDir(d)
+	for _, e := range es {
+		out = append(out, filepath.Join(d, e.Name()))
+	}
+	return
 }
 
 func (h *Hub) OnPath() bool {

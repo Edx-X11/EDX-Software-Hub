@@ -6,16 +6,33 @@ import (
 	"os/exec"
 	"path/filepath"
 	"runtime"
+	"time"
 )
 
 // Show opens the address in a window of its own, in a browser that can do that, or else as an ordinary tab.
 func Show(u string) error {
 	for _, b := range browsers() {
-		if exec.Command(b, "--app="+u, "--window-size=1240,860").Start() == nil {
+		if opens(exec.Command(b, "--app="+u, "--window-size=1240,860")) {
 			return nil
 		}
 	}
 	return Tab(u)
+}
+
+// opens starts a browser and says whether it took. One that hands the address to a copy that's already running comes straight
+// back without an error. One that's broken comes straight back with one, and then the next browser gets a go.
+func opens(c *exec.Cmd) bool {
+	if c.Start() != nil {
+		return false
+	}
+	over := make(chan error, 1)
+	go func() { over <- c.Wait() }()
+	select {
+	case err := <-over:
+		return err == nil
+	case <-time.After(1500 * time.Millisecond):
+		return true
+	}
 }
 
 // Tab opens the address in the usual browser.

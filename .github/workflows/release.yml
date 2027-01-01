@@ -1,0 +1,27 @@
+name: Release
+# Put a tag like v0.1.0 on main and this builds rbihub for every system and publishes it. The store then picks it up by itself.
+on:
+  push:
+    tags: ['v*']
+permissions:
+  contents: write
+  actions: write
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version: stable
+          cache: false
+      - name: The store's key is in place
+        run: grep -qv -e '^#' -e '^$' trust/store.pub || { echo "::error::trust/store.pub has no key yet. See wiki/Signing.md"; exit 1; }
+      - run: go test ./...
+      - run: tools/build.sh "${GITHUB_REF_NAME#v}"
+      - name: Publish
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create "$GITHUB_REF_NAME" dist/* --verify-tag --title "rbihub ${GITHUB_REF_NAME#v}" --generate-notes
+          gh workflow run store.yml --ref main -f first=false || echo "::notice::The store will pick this up within the hour"

@@ -1,0 +1,1 @@
+# The RBI Software Hub's public key goes on the next line. Make one with: go run ./cmd/hubsmith keygen

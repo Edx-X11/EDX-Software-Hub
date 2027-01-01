@@ -1,0 +1,55 @@
+name: CI
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  test:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version: stable
+          cache: false
+      - run: go vet ./...
+      - run: go test ./...
+      - name: Install, update and uninstall rbihub with its own script
+        if: runner.os != 'Windows'
+        run: sh tests/end_to_end.sh
+      - name: A store of the real apps, signed with a throwaway key
+        shell: bash
+        env:
+          RBIHUB_HOME: ${{ runner.temp }}/home
+        run: |
+          go build -o hubsmith.exe ./cmd/hubsmith
+          go build -o rbihub.exe ./cmd/rbihub
+          ./hubsmith.exe keygen -out key.tmp -pub pub.tmp
+          ./hubsmith.exe build -key key.tmp -url http://127.0.0.1:8911 -out _site
+          python=$(command -v python3 || command -v python)
+          "$python" -m http.server 8911 --bind 127.0.0.1 -d _site > /dev/null 2>&1 &
+          sleep 3
+          ./rbihub.exe store add test http://127.0.0.1:8911 "$(grep -v '#' pub.tmp)"
+          ./rbihub.exe install drive crate rb-files
+          ./rbihub.exe list
+          ./rbihub.exe doctor
+          ./rbihub.exe install --again drive
+          ./rbihub.exe uninstall drive crate rb-files
+          test -z "$(./rbihub.exe list --json | tr -d '[] \r\n')"
+  builds:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version: stable
+          cache: false
+      - name: Every system builds
+        run: tools/build.sh 0.0.0

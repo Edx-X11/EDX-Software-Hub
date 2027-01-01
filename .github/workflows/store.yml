@@ -1,0 +1,68 @@
+name: Store
+# Looks at every app's latest release each hour, checks and signs anything new, and publishes store.etworks.xyz.
+on:
+  schedule:
+    - cron: '41 * * * *'
+  push:
+    branches: [main]
+    paths: ['apps/**', 'site/**', 'cmd/hubsmith/**', 'internal/catalog/**', 'trust/**']
+  workflow_dispatch:
+    inputs:
+      first:
+        description: The very first build, with no store up yet
+        type: boolean
+        default: false
+      accept:
+        description: Apps whose files you changed under the same version on purpose (short names, commas between)
+        default: ''
+permissions:
+  contents: read
+concurrency:
+  group: store
+  cancel-in-progress: false
+jobs:
+  ready:
+    runs-on: ubuntu-latest
+    outputs:
+      go: ${{ steps.key.outputs.go }}
+    steps:
+      - id: key
+        env:
+          KEY: ${{ secrets.RBIHUB_KEY }}
+        run: |
+          if [ -n "$KEY" ]; then echo go=yes >> "$GITHUB_OUTPUT"; else echo "::notice::No RBIHUB_KEY secret yet, so there's nothing to sign with. See wiki/Signing.md"; fi
+  build:
+    needs: ready
+    if: needs.ready.outputs.go == 'yes'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version: stable
+          cache: false
+      - run: go test ./internal/catalog
+      - name: Check, sign and build
+        env:
+          RBIHUB_KEY: ${{ secrets.RBIHUB_KEY }}
+          FIRST: ${{ inputs.first }}
+          ACCEPT: ${{ inputs.accept }}
+        run: |
+          prev=https://store.etworks.xyz
+          [ "$FIRST" = true ] && prev=
+          go run ./cmd/hubsmith build -out _site -prev "$prev" -accept "$ACCEPT"
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+  publish:
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - id: deploy
+        uses: actions/deploy-pages@v4

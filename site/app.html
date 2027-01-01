@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+{{template "head" .}}{{with .App}}
+<title>{{.Name}}: RBI Software Hub</title>
+<meta name="description" content="{{.Summary}}. Free from the RBI Software Hub.">
+<link rel="canonical" href="{{$.URL}}/app/{{.Alias}}/">{{end}}
+</head>
+<body class="one">
+{{template "load"}}{{template "theme"}}
+{{with .App}}
+<div class="banner">{{range $i, $b := .Builds}}<div data-build="{{.Platform}}"{{if $i}} hidden{{end}}>{{cloth (printf "c%d" $i) .SHA256 1600 220 4.6}}</div>{{end}}</div>
+<main>
+  <p class="back"><a href="/">All apps</a></p>
+  <header class="title"><img src="/icons/{{.Alias}}.png" width="96" height="96" alt=""><div><h1>{{.Name}}</h1><p>{{.Summary}}</p></div></header>
+  <div class="cols">
+    <section class="get" aria-labelledby="get">
+      <h2 id="get">Get {{.Name}} {{.Version}}</h2>
+      <label for="system">Your computer</label>
+      <select id="system" data-app>{{range .Builds}}<option value="{{.Platform}}">{{friendly .Platform}}</option>{{end}}</select>
+      <p id="missing" class="note" hidden></p>
+      {{range $i, $b := .Builds}}<div class="build" data-build="{{.Platform}}"{{if $i}} hidden{{end}}>
+        <a class="btn wide" href="{{.URL}}">Download, {{size .Size}}</a>
+        {{with .Needs}}<p class="note">It needs {{.}}.</p>{{end}}
+        <p class="with">Or with <a href="/#rbihub">rbihub</a>:</p>
+        <div class="cmd"><code>rbihub install {{$.App.Alias}}</code></div>
+        <dl class="seal"><dt>Its seal</dt><dd>{{seal .SHA256}}</dd><dt>Full checksum</dt><dd><code>{{.SHA256}}</code></dd></dl>
+      </div>{{end}}
+    </section>
+    <div class="about">
+      {{if .Shot}}<img class="shot" src="/shots/{{slice .Shot (len (printf "%s/shots/" $.URL))}}" alt="{{.Name}} on screen">{{end}}
+      <ul>{{range .About}}<li>{{.}}</li>{{end}}</ul>
+      <p class="facts">{{with .Homepage}}<a href="{{.}}">Website</a> {{end}}<a href="{{.Source}}">Source code</a> <span>{{.Licence}} licence</span> <span>This version joined on {{.Listed.Format "2 January 2006"}}</span></p>
+    </div>
+  </div>
+</main>{{end}}
+{{template "foot" .}}
+</body>
+</html>

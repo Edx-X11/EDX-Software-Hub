@@ -1,0 +1,124 @@
+{
+  "id": "xyz.etworks.Drive",
+  "alias": "drive",
+  "name": "EDX Drive",
+  "shelf": "Files and folders",
+  "summary": "Your files on all your devices, straight from your own computer",
+  "about": [
+    "A file manager, storage manager and personal cloud in one",
+    "Shares folders with your other devices over your own network",
+    "One small program with nothing else to install"
+  ],
+  "words": [
+    "cloud",
+    "sync",
+    "share",
+    "files",
+    "backup"
+  ],
+  "homepage": "https://github.com/Edx-X11/edx-cloud",
+  "repo": "Edx-X11/edx-cloud",
+  "licence": "MIT",
+  "shot": "drive.jpg",
+  "data": {
+    "linux": [
+      "{config}/edx-drive"
+    ],
+    "windows": [
+      "{config}/EDX Drive"
+    ],
+    "darwin": [
+      "{config}/EDX Drive"
+    ]
+  },
+  "builds": {
+    "linux/amd64": {
+      "file": "EDX-Drive-{version}-linux-x86_64.tar.gz",
+      "kind": "archive",
+      "run": "edx-drive/edx-drive",
+      "bins": {
+        "edx-drive": "edx-drive/edx-drive"
+      },
+      "window": true,
+      "desktop": {
+        "Categories": "Network;FileTransfer;Utility;",
+        "Keywords": "files;cloud;share;sync;"
+      }
+    },
+    "linux/arm64": {
+      "file": "EDX-Drive-{version}-linux-arm64.tar.gz",
+      "kind": "archive",
+      "run": "edx-drive/edx-drive",
+      "bins": {
+        "edx-drive": "edx-drive/edx-drive"
+      },
+      "window": true,
+      "desktop": {
+        "Categories": "Network;FileTransfer;Utility;",
+        "Keywords": "files;cloud;share;sync;"
+      }
+    },
+    "linux/armv7": {
+      "file": "EDX-Drive-{version}-linux-armv7.tar.gz",
+      "kind": "archive",
+      "run": "edx-drive/edx-drive",
+      "bins": {
+        "edx-drive": "edx-drive/edx-drive"
+      },
+      "window": true,
+      "desktop": {
+        "Categories": "Network;FileTransfer;Utility;",
+        "Keywords": "files;cloud;share;sync;"
+      }
+    },
+    "freebsd/amd64": {
+      "file": "EDX-Drive-{version}-freebsd-x86_64.tar.gz",
+      "kind": "archive",
+      "run": "edx-drive/edx-drive",
+      "bins": {
+        "edx-drive": "edx-drive/edx-drive"
+      },
+      "window": true,
+      "desktop": {
+        "Categories": "Network;FileTransfer;Utility;",
+        "Keywords": "files;cloud;share;sync;"
+      }
+    },
+    "freebsd/arm64": {
+      "file": "EDX-Drive-{version}-freebsd-arm64.tar.gz",
+      "kind": "archive",
+      "run": "edx-drive/edx-drive",
+      "bins": {
+        "edx-drive": "edx-drive/edx-drive"
+      },
+      "window": true,
+      "desktop": {
+        "Categories": "Network;FileTransfer;Utility;",
+        "Keywords": "files;cloud;share;sync;"
+      }
+    },
+    "windows/amd64": {
+      "file": "EDX-Drive-{version}-windows-x64.zip",
+      "kind": "archive",
+      "run": "EDX Drive/EDX Drive.exe",
+      "bins": {
+        "edx-drive": "EDX Drive/edx-drive-cli.exe"
+      },
+      "window": true
+    },
+    "windows/arm64": {
+      "file": "EDX-Drive-{version}-windows-arm64.zip",
+      "kind": "archive",
+      "run": "EDX Drive/EDX Drive.exe",
+      "bins": {
+        "edx-drive": "EDX Drive/edx-drive-cli.exe"
+      },
+      "window": true
+    },
+    "darwin/any": {
+      "file": "EDX-Drive-{version}-mac.dmg",
+      "kind": "dmg",
+      "window": true
+    }
+  }
+}

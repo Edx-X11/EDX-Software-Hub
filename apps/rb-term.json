@@ -1,0 +1,49 @@
+{
+  "id": "xyz.etworks.RBTerm",
+  "alias": "rb-term",
+  "name": "RB-Term",
+  "shelf": "Make things",
+  "summary": "A terminal with tabs, splits, glass and a drop-down mode",
+  "about": [
+    "True colour and 16 Rose colours",
+    "Drops down from the top of the screen",
+    "Talks to the RBI Kernel over a serial line"
+  ],
+  "words": [
+    "terminal",
+    "shell",
+    "console",
+    "command"
+  ],
+  "homepage": "https://github.com/Edx-X11/-RB-Term",
+  "repo": "Edx-X11/-RB-Term",
+  "licence": "MIT",
+  "shot": "rb-term.png",
+  "builds": {
+    "linux/amd64": {
+      "file": "rb-term-{version}-linux-x86_64.tar.gz",
+      "kind": "archive",
+      "run": "rb-term-{version}-linux-x86_64/usr/bin/rb-term",
+      "bins": {
+        "rb-term": "rb-term-{version}-linux-x86_64/usr/bin/rb-term"
+      },
+      "window": true,
+      "needs": "Qt 6, from your system's packages (qt6-base and qt6-svg on Arch)",
+      "desktop": {
+        "GenericName": "Terminal",
+        "Categories": "System;TerminalEmulator;Qt;",
+        "Keywords": "terminal;shell;console;",
+        "StartupWMClass": "rb-term"
+      }
+    },
+    "windows/amd64": {
+      "file": "rb-term-{version}-windows-x64.zip",
+      "kind": "archive",
+      "run": "rb-term-{version}-windows-x64/rb-term.exe",
+      "bins": {
+        "rb-term": "rb-term-{version}-windows-x64/rb-term.exe"
+      },
+      "window": true
+    }
+  }
+}

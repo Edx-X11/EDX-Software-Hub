@@ -1,0 +1,73 @@
+{
+  "id": "xyz.etworks.Quill",
+  "alias": "quill",
+  "name": "EDX Quill",
+  "shelf": "Write and read",
+  "summary": "A document editor that opens Word files, OpenDocument and Google Docs",
+  "about": [
+    "Opens and saves .docx and .odt, with pictures, footnotes, comments and spell check",
+    "Exports PDF, HTML, Markdown and RBI crates",
+    "Keeps a recovered draft if something goes wrong"
+  ],
+  "words": [
+    "word",
+    "docx",
+    "writer",
+    "office",
+    "pdf",
+    "editor"
+  ],
+  "homepage": "https://quill.etworks.xyz/",
+  "repo": "Edx-X11/EDX-Quill",
+  "licence": "MIT",
+  "shot": "quill.png",
+  "data": {
+    "linux": [
+      "{config}/edx-quill"
+    ],
+    "windows": [
+      "{config}/EDX Quill"
+    ],
+    "darwin": [
+      "{config}/EDX Quill"
+    ]
+  },
+  "builds": {
+    "linux/amd64": {
+      "file": "EDX-Quill-{version}-linux-x86_64.tar.gz",
+      "kind": "archive",
+      "run": "edx-quill/bin/edx-quill",
+      "bins": {
+        "edx-quill": "edx-quill/bin/edx-quill"
+      },
+      "window": true,
+      "desktop": {
+        "Args": "%F",
+        "GenericName": "Document editor",
+        "Categories": "Office;WordProcessor;",
+        "Keywords": "word;document;docx;writer;",
+        "MimeType": "application/vnd.oasis.opendocument.text;application/vnd.openxmlformats-officedocument.wordprocessingml.document;application/msword;application/rtf;",
+        "StartupWMClass": "io-github-edxx11-quill-Main"
+      }
+    },
+    "windows/amd64": {
+      "file": "EDX-Quill-{version}-windows-x64-portable.zip",
+      "kind": "archive",
+      "run": "EDX Quill/EDX Quill.exe",
+      "bins": {
+        "edx-quill": "EDX Quill/EDX Quill.exe"
+      },
+      "window": true
+    },
+    "darwin/arm64": {
+      "file": "EDX-Quill-{version}-mac-apple-silicon.dmg",
+      "kind": "dmg",
+      "window": true
+    },
+    "darwin/amd64": {
+      "file": "EDX-Quill-{version}-mac-intel.dmg",
+      "kind": "dmg",
+      "window": true
+    }
+  }
+}

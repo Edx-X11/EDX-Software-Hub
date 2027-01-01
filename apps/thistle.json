@@ -1,0 +1,60 @@
+{
+  "id": "xyz.etworks.Thistle",
+  "alias": "thistle",
+  "name": "Thistle",
+  "shelf": "Online",
+  "summary": "The browser you define: script any page, chat browser to browser, pick a mood",
+  "about": [
+    "Moods change its look, picture and sound",
+    "Runs Firefox extensions, and most of Chrome's",
+    "Tracking protection and uBlock Origin from the start"
+  ],
+  "words": [
+    "browser",
+    "web",
+    "internet",
+    "firefox"
+  ],
+  "homepage": "https://edx-x11.github.io/Thistle/",
+  "repo": "Edx-X11/Thistle",
+  "licence": "MPL-2.0",
+  "shot": "thistle.png",
+  "builds": {
+    "linux/amd64": {
+      "file": "thistle-{version}-linux-x86_64.tar.xz",
+      "kind": "archive",
+      "run": "thistle/thistle",
+      "bins": {
+        "thistle": "thistle/thistle"
+      },
+      "window": true,
+      "desktop": {
+        "Args": "%u",
+        "GenericName": "Web browser",
+        "Categories": "Network;WebBrowser;",
+        "Keywords": "internet;web;browser;",
+        "MimeType": "text/html;application/xhtml+xml;x-scheme-handler/http;x-scheme-handler/https;",
+        "StartupWMClass": "thistle"
+      }
+    },
+    "windows/amd64": {
+      "file": "thistle-{version}-windows-x64.zip",
+      "kind": "archive",
+      "run": "thistle/thistle.exe",
+      "bins": {
+        "thistle": "thistle/thistle.exe"
+      },
+      "window": true
+    },
+    "darwin/arm64": {
+      "file": "thistle-{version}-macos-arm64.dmg",
+      "kind": "dmg",
+      "window": true
+    },
+    "darwin/amd64": {
+      "file": "thistle-{version}-macos-x64.dmg",
+      "kind": "dmg",
+      "window": true
+    }
+  }
+}

@@ -1,0 +1,42 @@
+<h1 align="center">RBI Software Hub</h1>
+
+<p align="center"><b>Free apps for the computer you've already got.</b><br>
+An app store on the web and in the terminal. Every release is checked, signed and given a tartan of its own.</p>
+
+<p align="center"><img src="docs/store.png" alt="The store: a length of tartan for each app" width="860"></p>
+
+```
+rbihub install quill       put an app on
+rbihub update              bring everything up to date
+rbihub uninstall quill     take it off
+```
+
+## What's in it
+
+- **Signed by itself.** Each hour the store looks for new releases, downloads them, checks them and signs the list. Nobody has to press anything.
+- **A tartan for every release.** The cloth and four Scots words come from the file's own checksum, on the website and in the terminal alike.
+- **No administrator needed.** Apps go in your own folders, and taking one off takes off everything it put on.
+- **Updates that can't leave you stuck.** A new version is complete and checked before the old one goes.
+- **Other stores too.** Anyone can run their own with the same tools, and you can add it: `rbihub store add`.
+
+## Where rbihub runs
+
+| System | Processors |
+|---|---|
+| Linux, with Steam Deck, Raspberry Pi and Chromebook's Linux | 64-bit and 32-bit PC, ARM64, 32-bit ARM, RISC-V |
+| Windows 10 and 11 | 64-bit and 32-bit PC, ARM64 |
+| macOS | Apple silicon and Intel |
+| FreeBSD, OpenBSD, NetBSD | 64-bit PC, ARM64 |
+| illumos | 64-bit PC |
+
+Each app says which of these it comes for, and rbihub only shows you the ones that fit. Android and iOS are on the [roadmap](wiki/Roadmap.md).
+
+## Find out more
+
+[Using rbihub](wiki/Using-rbihub.md) · [Adding an app](wiki/Adding-an-App.md) · [How signing works](wiki/Signing.md) · [Roadmap](wiki/Roadmap.md)
+
+## Work on it
+
+It's Go with nothing else to install. `go test ./...` runs the tests, and `sh tests/end_to_end.sh` builds a whole store on your computer, installs from it, tampers with it and cleans up.
+
+MIT licence. Themed with [E_DX Rose](https://github.com/Edx-X11/E_DX-Rose).

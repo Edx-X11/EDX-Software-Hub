@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+{{template "head" .}}
+<title>RBI Software Hub: free apps for Windows, Mac, Linux and FreeBSD</title>
+<meta name="description" content="Free apps by E_DX for Windows, macOS, Linux and FreeBSD. Every release is checked and signed, and has a tartan of its own.">
+<link rel="canonical" href="{{.URL}}/">
+</head>
+<body>
+{{template "load"}}{{template "theme"}}
+<a class="skip" href="#apps">Skip to the apps</a>
+<header class="front">
+  <h1>RBI Software Hub</h1>
+  <p class="lede">Free apps from Glasgow for the computer you've already got. Each release is checked, sealed and given a tartan of its own.</p>
+  <nav class="rail" aria-label="Apps">
+    {{range .Apps}}<a class="bolt" href="/app/{{.Alias}}/" data-fits="{{plats .}}">{{cloth (printf "b-%s" .Alias) (first .) 200 340 3.4}}<span class="tag"><img src="/icons/{{.Alias}}.png" width="44" height="44" alt=""><span>{{.Name}}</span></span></a>
+    {{end}}
+  </nav>
+</header>
+<main id="apps">
+  <div class="pick">
+    <label for="system">Show apps for</label>
+    <select id="system">
+      <option value="">every computer</option>
+      {{range .Systems}}<option value="{{.}}">{{friendly .}}</option>
+      {{end}}
+    </select>
+    <p id="count" aria-live="polite"></p>
+  </div>
+  {{range .Shelves}}<section class="shelf">
+    <h2>{{.Name}}</h2>
+    <ul>
+      {{range .Apps}}<li data-fits="{{plats .}}">
+        <img src="/icons/{{.Alias}}.png" width="56" height="56" alt="">
+        <div><h3><a href="/app/{{.Alias}}/">{{.Name}}</a></h3><p>{{.Summary}}</p></div>
+        <a class="btn" href="/app/{{.Alias}}/" aria-label="Get {{.Name}}">Get</a>
+      </li>
+      {{end}}
+    </ul>
+  </section>
+  {{end}}
+  <section class="tool" id="rbihub">
+    <h2>Or do it all from a terminal</h2>
+    <p>With <code>rbihub</code>, one line puts an app on and another keeps everything up to date. It never asks for an administrator's password, and taking an app off takes all of it off.</p>
+    <div class="cmds">
+      <div><h3>Put rbihub on</h3>
+        <div class="cmd" data-sys="linux darwin freebsd openbsd netbsd illumos"><code>curl -fsSL {{.URL}}/install.sh | sh</code></div>
+        <div class="cmd" data-sys="windows"><code>irm {{.URL}}/install.ps1 | iex</code></div></div>
+      <div><h3>Then</h3>
+        <div class="cmd"><code>rbihub install quill</code></div>
+        <div class="cmd"><code>rbihub update</code></div>
+        <div class="cmd"><code>rbihub uninstall quill</code></div></div>
+    </div>
+  </section>
+  <section class="how" id="seals">
+    <h2>What the tartan tells you</h2>
+    <p>When an app puts out a new version, the store downloads it, checks it against the maker's own checksum and signs it. The tartan and its four Scots words are worked out from that exact file, so a file with even one letter changed would come out a different cloth.</p>
+    <p>You don't have to compare them yourself. <code>rbihub</code> checks the whole file before it opens it, and throws it away if it isn't the one that was sealed. To check something you downloaded by hand, type <code>rbihub verify</code> and the file's name.</p>
+  </section>
+</main>
+{{template "foot" .}}
+</body>
+</html>

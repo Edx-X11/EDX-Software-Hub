@@ -1,0 +1,62 @@
+{
+  "id": "xyz.etworks.Crate",
+  "alias": "crate",
+  "name": "RBI Crate",
+  "shelf": "Files and folders",
+  "summary": "Open, pack and compare .rbicrate archives that check themselves",
+  "about": [
+    "Every file inside is checked as the crate opens",
+    "Spots a crate that's been tampered with",
+    "Packs any folder in a couple of clicks"
+  ],
+  "words": [
+    "archive",
+    "zip",
+    "rbicrate",
+    "pack",
+    "checksum"
+  ],
+  "homepage": "https://rbicrate.etworks.xyz/",
+  "repo": "Edx-X11/rbicrate",
+  "licence": "MIT",
+  "shot": "crate.png",
+  "builds": {
+    "linux/amd64": {
+      "file": "RBI-Crate-{version}-linux-x86_64.tar.gz",
+      "kind": "archive",
+      "run": "rbicrate/bin/rbicrate",
+      "bins": {
+        "rbicrate": "rbicrate/bin/rbicrate"
+      },
+      "window": true,
+      "desktop": {
+        "Args": "%F",
+        "GenericName": "Archive verifier",
+        "Categories": "Utility;Archiving;Compression;",
+        "Keywords": "crate;archive;verify;",
+        "MimeType": "application/x-rbicrate;",
+        "StartupWMClass": "xyz-etworks-rbicrate-app-Main"
+      }
+    },
+    "windows/amd64": {
+      "file": "RBI-Crate-{version}-windows-x64-portable.zip",
+      "kind": "archive",
+      "run": "RBI Crate/RBI Crate.exe",
+      "bins": {
+        "rbicrate": "RBI Crate/rbicrate.exe"
+      },
+      "window": true
+    },
+    "darwin/arm64": {
+      "file": "RBI-Crate-{version}-mac-apple-silicon.dmg",
+      "kind": "dmg",
+      "window": true
+    },
+    "darwin/amd64": {
+      "file": "RBI-Crate-{version}-mac-intel.dmg",
+      "kind": "dmg",
+      "window": true
+    }
+  },
+  "sums": "SHA256SUMS.txt"
+}

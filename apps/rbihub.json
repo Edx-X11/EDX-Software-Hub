@@ -1,0 +1,176 @@
+{
+  "id": "xyz.etworks.Hub",
+  "alias": "rbihub",
+  "name": "rbihub",
+  "shelf": "Make things",
+  "summary": "The store's own command: puts apps on, updates them and takes them off",
+  "about": [
+    "One line to install, one to update everything",
+    "Checks every file against the store's seal before opening it",
+    "Takes off everything it put on"
+  ],
+  "words": [
+    "store",
+    "hub",
+    "install",
+    "command"
+  ],
+  "homepage": "https://store.etworks.xyz/",
+  "repo": "Edx-X11/rbi-software-hub",
+  "licence": "MIT",
+  "builds": {
+    "linux/amd64": {
+      "file": "rbihub-{version}-linux-amd64",
+      "kind": "program",
+      "run": "rbihub",
+      "bins": {
+        "rbihub": "rbihub"
+      },
+      "window": false
+    },
+    "linux/arm64": {
+      "file": "rbihub-{version}-linux-arm64",
+      "kind": "program",
+      "run": "rbihub",
+      "bins": {
+        "rbihub": "rbihub"
+      },
+      "window": false
+    },
+    "linux/arm": {
+      "file": "rbihub-{version}-linux-arm",
+      "kind": "program",
+      "run": "rbihub",
+      "bins": {
+        "rbihub": "rbihub"
+      },
+      "window": false
+    },
+    "linux/386": {
+      "file": "rbihub-{version}-linux-386",
+      "kind": "program",
+      "run": "rbihub",
+      "bins": {
+        "rbihub": "rbihub"
+      },
+      "window": false
+    },
+    "linux/riscv64": {
+      "file": "rbihub-{version}-linux-riscv64",
+      "kind": "program",
+      "run": "rbihub",
+      "bins": {
+        "rbihub": "rbihub"
+      },
+      "window": false
+    },
+    "windows/amd64": {
+      "file": "rbihub-{version}-windows-amd64.exe",
+      "kind": "program",
+      "run": "rbihub.exe",
+      "bins": {
+        "rbihub": "rbihub.exe"
+      },
+      "window": false
+    },
+    "windows/arm64": {
+      "file": "rbihub-{version}-windows-arm64.exe",
+      "kind": "program",
+      "run": "rbihub.exe",
+      "bins": {
+        "rbihub": "rbihub.exe"
+      },
+      "window": false
+    },
+    "windows/386": {
+      "file": "rbihub-{version}-windows-386.exe",
+      "kind": "program",
+      "run": "rbihub.exe",
+      "bins": {
+        "rbihub": "rbihub.exe"
+      },
+      "window": false
+    },
+    "darwin/arm64": {
+      "file": "rbihub-{version}-darwin-arm64",
+      "kind": "program",
+      "run": "rbihub",
+      "bins": {
+        "rbihub": "rbihub"
+      },
+      "window": false
+    },
+    "darwin/amd64": {
+      "file": "rbihub-{version}-darwin-amd64",
+      "kind": "program",
+      "run": "rbihub",
+      "bins": {
+        "rbihub": "rbihub"
+      },
+      "window": false
+    },
+    "freebsd/amd64": {
+      "file": "rbihub-{version}-freebsd-amd64",
+      "kind": "program",
+      "run": "rbihub",
+      "bins": {
+        "rbihub": "rbihub"
+      },
+      "window": false
+    },
+    "freebsd/arm64": {
+      "file": "rbihub-{version}-freebsd-arm64",
+      "kind": "program",
+      "run": "rbihub",
+      "bins": {
+        "rbihub": "rbihub"
+      },
+      "window": false
+    },
+    "openbsd/amd64": {
+      "file": "rbihub-{version}-openbsd-amd64",
+      "kind": "program",
+      "run": "rbihub",
+      "bins": {
+        "rbihub": "rbihub"
+      },
+      "window": false
+    },
+    "openbsd/arm64": {
+      "file": "rbihub-{version}-openbsd-arm64",
+      "kind": "program",
+      "run": "rbihub",
+      "bins": {
+        "rbihub": "rbihub"
+      },
+      "window": false
+    },
+    "netbsd/amd64": {
+      "file": "rbihub-{version}-netbsd-amd64",
+      "kind": "program",
+      "run": "rbihub",
+      "bins": {
+        "rbihub": "rbihub"
+      },
+      "window": false
+    },
+    "netbsd/arm64": {
+      "file": "rbihub-{version}-netbsd-arm64",
+      "kind": "program",
+      "run": "rbihub",
+      "bins": {
+        "rbihub": "rbihub"
+      },
+      "window": false
+    },
+    "illumos/amd64": {
+      "file": "rbihub-{version}-illumos-amd64",
+      "kind": "program",
+      "run": "rbihub",
+      "bins": {
+        "rbihub": "rbihub"
+      },
+      "window": false
+    }
+  }
+}

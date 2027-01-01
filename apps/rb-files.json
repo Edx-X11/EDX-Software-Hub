@@ -1,0 +1,57 @@
+{
+  "id": "xyz.etworks.RBFiles",
+  "alias": "rb-files",
+  "name": "RB-Files",
+  "shelf": "Files and folders",
+  "summary": "A file manager that checks RBI crates the moment you select them",
+  "about": [
+    "Tabs that are still there next time, pinned folders and drives",
+    "Previews pictures and text beside the list",
+    "Opens RB-Term in the folder you're in"
+  ],
+  "words": [
+    "file",
+    "manager",
+    "explorer",
+    "folders",
+    "crate"
+  ],
+  "homepage": "https://github.com/Edx-X11/RB-Files",
+  "repo": "Edx-X11/RB-Files",
+  "licence": "MIT",
+  "shot": "rb-files.png",
+  "builds": {
+    "linux/amd64": {
+      "file": "rb-files-{version}-linux-x86_64.tar.gz",
+      "kind": "archive",
+      "run": "rb-files-{version}-linux-x86_64/usr/bin/rb-files",
+      "bins": {
+        "rb-files": "rb-files-{version}-linux-x86_64/usr/bin/rb-files"
+      },
+      "window": true,
+      "needs": "Qt 6, from your system's packages (qt6-base and qt6-svg on Arch)",
+      "desktop": {
+        "Args": "%U",
+        "GenericName": "File manager",
+        "Categories": "System;FileManager;Utility;Qt;",
+        "Keywords": "files;folders;rbicrate;",
+        "MimeType": "inode/directory;",
+        "StartupWMClass": "rb-files"
+      }
+    },
+    "windows/amd64": {
+      "file": "rb-files-{version}-windows-x64.zip",
+      "kind": "archive",
+      "run": "rb-files-{version}-windows-x64/rb-files.exe",
+      "bins": {
+        "rb-files": "rb-files-{version}-windows-x64/rb-files.exe"
+      },
+      "window": true
+    },
+    "darwin/any": {
+      "file": "rb-files-{version}-macos.dmg",
+      "kind": "dmg",
+      "window": true
+    }
+  }
+}

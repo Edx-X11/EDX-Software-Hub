@@ -1,3 +1,3 @@
-module github.com/Edx-X11/rbi-software-hub
+module github.com/Edx-X11/EDX-Software-Hub
 
 go 1.25

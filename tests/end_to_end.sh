@@ -9,13 +9,13 @@ go build -o "$t/hubsmith" ./cmd/hubsmith
 "$t/hubsmith" keygen -out "$t/key" -pub "$t/pub" >/dev/null
 mkdir -p "$t/apps/icons" "$t/apps/shots" "$t/www"; cp apps/rbihub.json "$t/apps/"; cp apps/icons/rbihub.png "$t/apps/icons/"; cp apps/shots/rbihub.webp "$t/apps/shots/"
 # a bare repository that plain http can serve, for the store to read tags from
-git init -q --bare "$t/www/Edx-X11/rbi-software-hub"
-bare() { git -C "$t/www/Edx-X11/rbi-software-hub" -c user.name=t -c user.email=t@example.org "$@"; }
-rel="$t/www/Edx-X11/rbi-software-hub/releases"
+git init -q --bare "$t/www/Edx-X11/EDX-Software-Hub"
+bare() { git -C "$t/www/Edx-X11/EDX-Software-Hub" -c user.name=t -c user.email=t@example.org "$@"; }
+rel="$t/www/Edx-X11/EDX-Software-Hub/releases"
 os=$(go env GOOS); arch=$(go env GOARCH)
 release() {
   mkdir -p "$rel/download/v$1" "$rel/latest"
-  CGO_ENABLED=0 go build -ldflags "-X github.com/Edx-X11/rbi-software-hub/internal/hub.Version=$1" -o "$rel/download/v$1/rbihub-$1-$os-$arch" ./cmd/rbihub
+  CGO_ENABLED=0 go build -ldflags "-X github.com/Edx-X11/EDX-Software-Hub/internal/hub.Version=$1" -o "$rel/download/v$1/rbihub-$1-$os-$arch" ./cmd/rbihub
   (cd "$rel/download/v$1" && { sha256sum rbihub-* 2>/dev/null || shasum -a 256 rbihub-*; } > SHA256SUMS)
   bare tag "v$1" "$(bare commit-tree -m "$1" "$(bare mktree </dev/null)")"; bare update-server-info
   rm -rf "$rel/latest/download"; cp -R "$rel/download/v$1" "$rel/latest/download"

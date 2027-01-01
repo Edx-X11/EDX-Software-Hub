@@ -15,8 +15,8 @@ import (
 	"strings"
 	"time"
 
-	"github.com/Edx-X11/rbi-software-hub/internal/catalog"
-	"github.com/Edx-X11/rbi-software-hub/trust"
+	"github.com/Edx-X11/EDX-Software-Hub/internal/catalog"
+	"github.com/Edx-X11/EDX-Software-Hub/trust"
 )
 
 // Hub is the folders it works in and what it says while working.
@@ -56,13 +56,13 @@ func New() (*Hub, error) {
 	switch h.System {
 	case "windows":
 		local, roam := env("LOCALAPPDATA", filepath.Join(home, "AppData", "Local")), env("APPDATA", filepath.Join(home, "AppData", "Roaming"))
-		h.Root, h.Config, h.Data, h.Cache = filepath.Join(local, "RBI Software Hub"), roam, local, local
+		h.Root, h.Config, h.Data, h.Cache = filepath.Join(local, "EDX Software Hub"), roam, local, local
 		h.Bin = filepath.Join(h.Root, "bin")
-		h.Menu = filepath.Join(roam, "Microsoft", "Windows", "Start Menu", "Programs", "RBI Software Hub")
+		h.Menu = filepath.Join(roam, "Microsoft", "Windows", "Start Menu", "Programs", "EDX Software Hub")
 	case "darwin":
 		lib := filepath.Join(home, "Library")
 		h.Config, h.Data, h.Cache = filepath.Join(lib, "Application Support"), filepath.Join(lib, "Application Support"), filepath.Join(lib, "Caches")
-		h.Root, h.Bin, h.MacApps = filepath.Join(h.Config, "RBI Software Hub"), filepath.Join(home, ".local", "bin"), filepath.Join(home, "Applications")
+		h.Root, h.Bin, h.MacApps = filepath.Join(h.Config, "EDX Software Hub"), filepath.Join(home, ".local", "bin"), filepath.Join(home, "Applications")
 	default:
 		h.Config, h.Data, h.Cache = env("XDG_CONFIG_HOME", filepath.Join(home, ".config")), env("XDG_DATA_HOME", filepath.Join(home, ".local", "share")), env("XDG_CACHE_HOME", filepath.Join(home, ".cache"))
 		h.Root, h.Bin = filepath.Join(h.Data, "rbihub"), filepath.Join(home, ".local", "bin")

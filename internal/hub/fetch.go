@@ -12,7 +12,7 @@ import (
 	"os"
 	"time"
 
-	"github.com/Edx-X11/rbi-software-hub/internal/catalog"
+	"github.com/Edx-X11/EDX-Software-Hub/internal/catalog"
 )
 
 // Version is set when rbihub is released.

@@ -16,7 +16,7 @@
     "command"
   ],
   "homepage": "https://store.etworks.xyz/",
-  "repo": "Edx-X11/rbi-software-hub",
+  "repo": "Edx-X11/EDX-Software-Hub",
   "licence": "MIT",
   "builds": {
     "linux/amd64": {

@@ -1,4 +1,4 @@
-// rbihub is the RBI Software Hub's command line.
+// rbihub is the EDX Software Hub's command line.
 package main
 
 import (
@@ -18,11 +18,11 @@ import (
 	"time"
 	"unicode/utf8"
 
-	"github.com/Edx-X11/rbi-software-hub/internal/catalog"
-	"github.com/Edx-X11/rbi-software-hub/internal/hub"
+	"github.com/Edx-X11/EDX-Software-Hub/internal/catalog"
+	"github.com/Edx-X11/EDX-Software-Hub/internal/hub"
 )
 
-const help = `RBI Software Hub
+const help = `EDX Software Hub
 
   rbihub install quill       put an app on (several at once is fine)
   rbihub update              bring everything up to date
@@ -387,7 +387,7 @@ func home(ctx context.Context) error {
 	if err != nil {
 		return err
 	}
-	fmt.Printf("\n  %s\n\n", rose("❀ ")+bright("RBI Software Hub"))
+	fmt.Printf("\n  %s\n\n", rose("❀ ")+bright("EDX Software Hub"))
 	ls, err := lists(ctx, false)
 	if err != nil {
 		fmt.Printf("  %s\n\n", wrap(err.Error(), 70, "  "))

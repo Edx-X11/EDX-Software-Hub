@@ -23,8 +23,8 @@ import (
 	"strings"
 	"time"
 
-	"github.com/Edx-X11/rbi-software-hub/internal/catalog"
-	"github.com/Edx-X11/rbi-software-hub/trust"
+	"github.com/Edx-X11/EDX-Software-Hub/internal/catalog"
+	"github.com/Edx-X11/EDX-Software-Hub/trust"
 )
 
 const usage = `hubsmith keygen [-out FILE]           make the store's key pair
@@ -71,7 +71,7 @@ func keygen(args []string) error {
 		return err
 	}
 	k := base64.StdEncoding.EncodeToString(pub)
-	if err := os.WriteFile(*pubTo, []byte("# The RBI Software Hub's public key. It's meant to be seen: it checks signatures and can't make them.\n"+k+"\n"), 0o644); err != nil {
+	if err := os.WriteFile(*pubTo, []byte("# The EDX Software Hub's public key. It's meant to be seen: it checks signatures and can't make them.\n"+k+"\n"), 0o644); err != nil {
 		return err
 	}
 	fmt.Printf("Private key: %s  Keep it secret. Save what's in it as the GitHub secret RBIHUB_KEY, back it up somewhere safe, then delete the file.\nPublic key:  %s  Commit this one.\nKey name:    %s\n", *to, *pubTo, catalog.KeyID(pub))
@@ -351,7 +351,7 @@ func build(args []string) error {
 	}
 	files, _ := filepath.Glob(filepath.Join(*apps, "*.json"))
 	now := time.Now().UTC().Truncate(time.Second)
-	c := &catalog.Catalogue{Format: catalog.Format, Store: "RBI Software Hub", Serial: max(now.Unix(), prev.Serial+1), Made: now, Expires: now.AddDate(0, 0, *days)}
+	c := &catalog.Catalogue{Format: catalog.Format, Store: "EDX Software Hub", Serial: max(now.Unix(), prev.Serial+1), Made: now, Expires: now.AddDate(0, 0, *days)}
 	if err := os.MkdirAll(filepath.Join(*to, "icons"), 0o755); err != nil {
 		return err
 	}

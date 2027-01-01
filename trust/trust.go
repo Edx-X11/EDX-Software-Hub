@@ -9,7 +9,7 @@ import (
 //go:embed store.pub
 var key string
 
-// Key is the store's public key in base64, or empty until one has been made (see docs/SIGNING.md).
+// Key is the store's public key in base64, or empty until one has been made (see wiki/Signing.md).
 func Key() string {
 	for _, l := range strings.Split(key, "\n") {
 		if l = strings.TrimSpace(l); l != "" && !strings.HasPrefix(l, "#") {

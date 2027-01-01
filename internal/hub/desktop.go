@@ -12,7 +12,7 @@ import (
 	"strings"
 	"time"
 
-	"github.com/Edx-X11/rbi-software-hub/internal/catalog"
+	"github.com/Edx-X11/EDX-Software-Hub/internal/catalog"
 )
 
 func (h *Hub) binPath(name string) string {

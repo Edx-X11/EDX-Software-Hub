@@ -21,7 +21,7 @@
 |---|---|---|---|
 | Linux and the BSDs | `~/.local/share/rbihub` | `~/.local/bin` | your apps menu |
 | macOS | `~/Applications` | `~/.local/bin` | Launchpad and Spotlight |
-| Windows | `%LOCALAPPDATA%\RBI Software Hub` | the `bin` folder in there | Start menu |
+| Windows | `%LOCALAPPDATA%\EDX Software Hub` | the `bin` folder in there | Start menu |
 
 On Linux and the BSDs an app's folder is read-only, so an app with its own updater leaves updating to the hub.
 

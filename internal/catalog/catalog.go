@@ -232,7 +232,7 @@ type Signature struct {
 }
 
 // The prefix keeps a signature made for the catalogue from being used for anything else.
-func message(data []byte) []byte { return append([]byte("rbi-software-hub catalogue v1\n"), data...) }
+func message(data []byte) []byte { return append([]byte("edx-software-hub catalogue v1\n"), data...) }
 
 func KeyID(pub ed25519.PublicKey) string { s := sha256.Sum256(pub); return hex.EncodeToString(s[:6]) }
 

@@ -4,7 +4,7 @@
   $ErrorActionPreference = 'Stop'
   $ProgressPreference = 'SilentlyContinue'
   [Net.ServicePointManager]::SecurityProtocol = [Net.ServicePointManager]::SecurityProtocol -bor [Net.SecurityProtocolType]::Tls12
-  $repo = 'https://github.com/Edx-X11/rbi-software-hub/releases/latest/download'
+  $repo = 'https://github.com/Edx-X11/EDX-Software-Hub/releases/latest/download'
   $chip = if ($env:PROCESSOR_ARCHITEW6432) { $env:PROCESSOR_ARCHITEW6432 } else { $env:PROCESSOR_ARCHITECTURE }
   $arch = switch ($chip) { 'AMD64' { 'amd64' } 'ARM64' { 'arm64' } 'x86' { '386' } default { throw "There's no rbihub for $chip yet" } }
   $tmp = Join-Path ([IO.Path]::GetTempPath()) ('rbihub-' + [Guid]::NewGuid())
@@ -19,7 +19,7 @@
     if ((Get-FileHash "$tmp\rbihub.exe" -Algorithm SHA256).Hash -ne $want) { throw "The download isn't the file that was released, so it was thrown away" }
     & "$tmp\rbihub.exe" install rbihub
     if ($LASTEXITCODE) { throw "rbihub couldn't install itself" }
-    $bin = Join-Path $env:LOCALAPPDATA 'RBI Software Hub\bin'
+    $bin = Join-Path $env:LOCALAPPDATA 'EDX Software Hub\bin'
     $path = [Environment]::GetEnvironmentVariable('Path', 'User')
     if (($path -split ';') -notcontains $bin) {
       [Environment]::SetEnvironmentVariable('Path', (@($path, $bin) | Where-Object { $_ }) -join ';', 'User')

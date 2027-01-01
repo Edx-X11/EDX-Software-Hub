@@ -1,4 +1,4 @@
-<h1 align="center">RBI Software Hub</h1>
+<h1 align="center">EDX Software Hub</h1>
 
 <p align="center"><b>Free apps for the computer you've already got.</b><br>
 An app store on the web and in the terminal. Find it, get it, and keep it up to date with one command.</p>

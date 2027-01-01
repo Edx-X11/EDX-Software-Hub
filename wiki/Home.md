@@ -1,4 +1,4 @@
-# RBI Software Hub
+# EDX Software Hub
 
 An app store for the web and the terminal.
 

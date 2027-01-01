@@ -11,8 +11,8 @@ import (
 	"sort"
 	"strings"
 
-	"github.com/Edx-X11/rbi-software-hub/internal/catalog"
-	"github.com/Edx-X11/rbi-software-hub/internal/hub"
+	"github.com/Edx-X11/EDX-Software-Hub/internal/catalog"
+	"github.com/Edx-X11/EDX-Software-Hub/internal/hub"
 )
 
 type view struct {

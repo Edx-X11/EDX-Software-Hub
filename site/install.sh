@@ -3,7 +3,7 @@
 # It downloads rbihub, checks it against the release's checksums, and lets it install itself from the signed store.
 set -eu
 main() {
-  repo=https://github.com/Edx-X11/rbi-software-hub/releases/latest/download
+  repo=https://github.com/Edx-X11/EDX-Software-Hub/releases/latest/download
   die() { echo "rbihub: $*" >&2; exit 1; }
   case "$(uname -s)" in
     Linux) os=linux ;; Darwin) os=darwin ;; FreeBSD) os=freebsd ;; OpenBSD) os=openbsd ;; NetBSD) os=netbsd ;; SunOS) os=illumos ;;

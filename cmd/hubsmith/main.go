@@ -247,6 +247,10 @@ func release(ctx context.Context, m *Manifest, prev *catalog.App, accept bool) (
 				return nil, fmt.Errorf("%s was changed after the store sealed it. If you did that on purpose, run again with -accept %s", name, m.Alias)
 			}
 			n, got, err := weigh(ctx, o.URL, sum)
+			if err != nil && m.Sums == "-" && strings.Contains(err.Error(), "404") {
+				fmt.Printf("  ! %s has no %s this time, so it's left out for %s\n", m.Name, name, p)
+				continue
+			}
 			if err != nil {
 				return nil, err
 			}
@@ -254,6 +258,9 @@ func release(ctx context.Context, m *Manifest, prev *catalog.App, accept bool) (
 			fmt.Printf("  ✓ %s\n", name)
 		}
 		a.Builds = append(a.Builds, o)
+	}
+	if len(a.Builds) == 0 {
+		return nil, errors.New("no release has the files the store looks for")
 	}
 	return a, nil
 }

@@ -38,6 +38,24 @@
         "gromfetch": "gromfetch.exe"
       },
       "window": false
+    },
+    "linux/arm64": {
+      "file": "gromfetch-linux-arm64.tar.gz",
+      "kind": "archive",
+      "run": "gromfetch",
+      "bins": {
+        "gromfetch": "gromfetch"
+      },
+      "window": false
+    },
+    "darwin/any": {
+      "file": "gromfetch-macos.tar.gz",
+      "kind": "archive",
+      "run": "gromfetch",
+      "bins": {
+        "gromfetch": "gromfetch"
+      },
+      "window": false
     }
   },
   "shot": "gromfetch.webp"

@@ -34,6 +34,11 @@
       "kind": "program",
       "run": "EDX Live Weather.exe",
       "window": true
+    },
+    "darwin/any": {
+      "file": "EDX-Live-Weather_{version}_mac.dmg",
+      "kind": "dmg",
+      "window": true
     }
   },
   "shot": "weather.webp"

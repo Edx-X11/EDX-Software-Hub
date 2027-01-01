@@ -44,6 +44,11 @@
         "rb-term": "rb-term-{version}-windows-x64/rb-term.exe"
       },
       "window": true
+    },
+    "darwin/any": {
+      "file": "rb-term-{version}-mac.dmg",
+      "kind": "dmg",
+      "window": true
     }
   }
 }

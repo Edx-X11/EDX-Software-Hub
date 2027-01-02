@@ -1,0 +1,55 @@
+{
+  "id": "xyz.etworks.QuillPad",
+  "alias": "quill-pad",
+  "name": "Quill Pad",
+  "shelf": "Terminal and code",
+  "summary": "A quick text editor that keeps everything you type",
+  "about": [
+    "Unsaved text comes back after you close it or the computer crashes",
+    "Colours and folding for over 40 languages, RBIScript included",
+    "Several cursors, columns, and find and replace with regular expressions"
+  ],
+  "words": [
+    "text",
+    "editor",
+    "notepad",
+    "code",
+    "rbiscript",
+    "scintilla"
+  ],
+  "homepage": "https://edx-x11.github.io/Quill-Pad/",
+  "repo": "Edx-X11/Quill-Pad",
+  "licence": "MIT",
+  "shot": "quill-pad.webp",
+  "builds": {
+    "linux/amd64": {
+      "file": "quill-pad-{version}-linux-x86_64.AppImage",
+      "kind": "program",
+      "run": "quill-pad",
+      "bins": {
+        "quill-pad": "quill-pad"
+      },
+      "window": true,
+      "desktop": {
+        "GenericName": "Text Editor",
+        "Categories": "Utility;TextEditor;Qt;",
+        "Keywords": "text;editor;notepad;code;",
+        "StartupWMClass": "quill-pad"
+      }
+    },
+    "windows/amd64": {
+      "file": "quill-pad-{version}-windows-x64.zip",
+      "kind": "archive",
+      "run": "quill-pad-{version}-windows-x64/quill-pad.exe",
+      "bins": {
+        "quill-pad": "quill-pad-{version}-windows-x64/quill-pad.exe"
+      },
+      "window": true
+    },
+    "darwin/any": {
+      "file": "quill-pad-{version}-mac.dmg",
+      "kind": "dmg",
+      "window": true
+    }
+  }
+}

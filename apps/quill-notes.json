@@ -1,0 +1,99 @@
+{
+  "id": "xyz.etworks.QuillNotes",
+  "alias": "quill-notes",
+  "name": "Quill Notes",
+  "shelf": "Everyday",
+  "summary": "Notes, checklists and pictures, kept as Markdown files of your own",
+  "about": [
+    "Checklists that tick with a click, folders, tags, pins and search",
+    "Every note is a plain file in Documents, with no account",
+    "Deleted notes wait 30 days before they're gone"
+  ],
+  "words": [
+    "notes",
+    "checklist",
+    "todo",
+    "markdown",
+    "memo",
+    "list"
+  ],
+  "homepage": "https://edx-x11.github.io/Quill-Notes/",
+  "repo": "Edx-X11/Quill-Notes",
+  "licence": "MIT",
+  "shot": "quill-notes.webp",
+  "builds": {
+    "linux/amd64": {
+      "file": "Quill-Notes-{version}-linux-amd64.tar.gz",
+      "kind": "archive",
+      "run": "quill-notes",
+      "bins": {
+        "quill-notes": "quill-notes"
+      },
+      "window": true,
+      "desktop": {
+        "GenericName": "Notes",
+        "Categories": "Office;TextTools;",
+        "Keywords": "notes;checklist;markdown;"
+      },
+      "needs": "A web browser"
+    },
+    "linux/arm64": {
+      "file": "Quill-Notes-{version}-linux-arm64.tar.gz",
+      "kind": "archive",
+      "run": "quill-notes",
+      "bins": {
+        "quill-notes": "quill-notes"
+      },
+      "window": true,
+      "desktop": {
+        "GenericName": "Notes",
+        "Categories": "Office;TextTools;",
+        "Keywords": "notes;checklist;markdown;"
+      },
+      "needs": "A web browser"
+    },
+    "freebsd/amd64": {
+      "file": "Quill-Notes-{version}-freebsd-amd64.tar.gz",
+      "kind": "archive",
+      "run": "quill-notes",
+      "bins": {
+        "quill-notes": "quill-notes"
+      },
+      "window": true,
+      "desktop": {
+        "GenericName": "Notes",
+        "Categories": "Office;TextTools;",
+        "Keywords": "notes;checklist;markdown;"
+      },
+      "needs": "A web browser"
+    },
+    "windows/amd64": {
+      "file": "Quill-Notes-{version}-windows-amd64.zip",
+      "kind": "archive",
+      "run": "Quill Notes.exe",
+      "bins": {
+        "quill-notes": "Quill Notes.exe"
+      },
+      "window": true
+    },
+    "windows/arm64": {
+      "file": "Quill-Notes-{version}-windows-arm64.zip",
+      "kind": "archive",
+      "run": "Quill Notes.exe",
+      "bins": {
+        "quill-notes": "Quill Notes.exe"
+      },
+      "window": true
+    },
+    "darwin/arm64": {
+      "file": "Quill-Notes-{version}-mac-arm64.zip",
+      "kind": "app",
+      "window": true
+    },
+    "darwin/amd64": {
+      "file": "Quill-Notes-{version}-mac-amd64.zip",
+      "kind": "app",
+      "window": true
+    }
+  }
+}

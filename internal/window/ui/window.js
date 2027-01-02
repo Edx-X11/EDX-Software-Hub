@@ -39,7 +39,7 @@
     i.addEventListener("error", function () { i.style.visibility = "hidden"; });
     return i;
   }
-  var doing = { install: "Getting it", update: "Updating", uninstall: "Taking it off" };
+  var doing = { install: "Getting it", update: "Updating", uninstall: "Taking it off", hold: "Holding it", unhold: "Letting it update" };
   function loom(a) {
     var j = a.job, i = el("i", { "data-weave": a.id });
     i.style.backgroundImage = 'url("/pic/cloth/' + a.alias + '")';

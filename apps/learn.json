@@ -3,7 +3,7 @@
   "alias": "learn",
   "name": "Thistle Learn",
   "shelf": "Everyday",
-  "summary": "Workbooks for languages and programming: German from zero to B2, and RBIScript",
+  "summary": "Workbooks for German, English, Python, Java and RBIScript",
   "about": [
     "Do the whole page first, then compare it with the answers",
     "What you missed comes back in a later chapter",
@@ -12,6 +12,9 @@
   "words": [
     "german",
     "deutsch",
+    "english",
+    "python",
+    "java",
     "language",
     "study",
     "school",

@@ -3,7 +3,8 @@
   "use strict";
   var ua = navigator.userAgent, pf = (navigator.userAgentData && navigator.userAgentData.platform) || navigator.platform || "";
   function guess() {
-    if (/Android|iPhone|iPad/.test(ua) || (/Mac/.test(pf) && navigator.maxTouchPoints > 1)) return ""; // a phone: show everything
+    if (/Android/.test(ua)) return "android/arm64";
+    if (/iPhone|iPad|iPod/.test(ua) || (/Mac/.test(pf) && navigator.maxTouchPoints > 1)) return "ios/any"; // an iPad says it's a Mac
     if (/Win/.test(pf)) return "windows/amd64";
     if (/Mac|darwin/i.test(pf)) return "darwin/arm64"; // browsers say Intel for every Mac, and most are Apple silicon now
     if (/FreeBSD/.test(pf + ua)) return "freebsd/amd64";
@@ -13,6 +14,7 @@
   var KEY = "edxhub-os", pick = document.getElementById("system"), tabs = document.getElementById("tabs"), mine = guess(), os = null;
   try { os = localStorage.getItem(KEY); } catch (e) {}
   if (os === null) os = mine.split("/")[0];
+  function phone(o) { return o === "android" || o === "ios"; }
   function set(s) {
     for (var i = 0; i < pick.options.length; i++) if (pick.options[i].value === s) { pick.selectedIndex = i; return true; }
     return false;
@@ -23,15 +25,17 @@
   function front() {
     var n = 0, ws = find.value.toLowerCase().split(/\s+/).filter(Boolean);
     all(".app", function (li) {
-      var fits = !os || li.dataset.fits.split(" ").some(function (p) { return p === "any/any" || p.split("/")[0] === os; });
+      var fits = !os || li.dataset.fits.split(" ").some(function (p) { return p === "any/any" && !phone(os) || p.split("/")[0] === os; });
       li.hidden = !fits || !ws.every(function (w) { return li.dataset.words.indexOf(w) > -1; });
       if (!li.hidden) n++;
     });
     all(".shelf", function (x) { x.hidden = !x.querySelector("li:not([hidden])"); });
     all("[data-os]", function (b) { b.setAttribute("aria-pressed", String(b.dataset.os === os)); });
+    var ip = document.getElementById("iphone");
+    if (ip) ip.hidden = os !== "ios";
     document.getElementById("none").hidden = n > 0;
     document.getElementById("count").textContent = n + (n === 1 ? " app" : " apps");
-    all("[data-sys]", function (c) { c.hidden = !!os && c.dataset.sys.split(" ").indexOf(os) < 0; });
+    all("[data-sys]", function (c) { c.hidden = !!os && !phone(os) && c.dataset.sys.split(" ").indexOf(os) < 0; });
   }
   function one() { all("[data-build]", function (b) { b.hidden = b.dataset.build !== pick.value; }); }
 
@@ -40,10 +44,10 @@
       for (var i = 0; i < pick.options.length; i++) if (pick.options[i].value.split("/")[0] === o) { pick.selectedIndex = i; return true; }
       return false;
     };
-    var ok = mine.split("/")[0] === os && set(mine) || os && set(os + "/any") || set("any/any") || set(os === "darwin" ? "darwin/arm64" : os + "/amd64") || os && near(os);
+    var ok = mine.split("/")[0] === os && set(mine) || os && set(os + "/any") || !phone(os) && set("any/any") || set(os === "darwin" ? "darwin/arm64" : os + "/amd64") || os && near(os);
     if (os && !ok) {
       var m = document.getElementById("missing");
-      m.textContent = "It doesn't come for your computer yet. These are the ones it has.";
+      m.textContent = "It doesn't come for your " + (phone(os) ? "phone" : "computer") + " yet. These are the ones it has.";
       m.hidden = false;
     }
     one();

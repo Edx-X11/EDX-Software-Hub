@@ -29,6 +29,7 @@ The app's GitHub release has to carry a `SHA256SUMS` file. The store finds the n
 ```
 
 - `kind` is `archive` (zip, tar.gz, tar.xz, tar.bz2), `dmg`, `app` for a Mac app in a zip, `program` for a single file, or `jar` for a Java one. `any/any` as the platform means every computer.
+- Phones: `apk` for `android/any` (or `android/arm64`), and `ipa` for `ios/any`. They need only `file`, `kind` and `window`. An APK has to be signed with a key of your own that stays the same, because Android won't update an app whose signer changed. An IPA doesn't need a signature: AltStore and SideStore sign it for the phone it's going on, and they refuse one whose version isn't the release's.
 - `run` is the program inside, `bins` the commands it adds, and `window` gives it a menu entry.
 - `data` lists its settings folders for `--purge`, such as `{"linux": ["{config}/wellies"]}`. Leave it out if you aren't sure.
 - `sums` and `tag` are there if yours aren't called `SHA256SUMS` and `v{version}`. If a release has no checksums, set `sums` to `-` and the store makes its own.

@@ -2,8 +2,8 @@
 <html lang="en-GB">
 <head>
 {{template "head" .}}
-<title>EDX Hub: free apps for Windows, Mac, Linux and FreeBSD</title>
-<meta name="description" content="Free apps by E_DX for Windows, macOS, Linux and FreeBSD. Every release is checked{{if .Signed}} and signed{{end}}, and has a tartan of its own.">
+<title>EDX Hub: free apps for computers and phones</title>
+<meta name="description" content="Free apps by E_DX for Windows, macOS, Linux, FreeBSD, Android and iPhone. Every release is checked{{if .Signed}} and signed{{end}}, and has a tartan of its own.">
 <link rel="canonical" href="{{.URL}}/">
 </head>
 <body>
@@ -11,7 +11,7 @@
 <a class="skip" href="#apps">Skip to the apps</a>
 <header class="front">
   <h1>EDX Hub</h1>
-  <p class="lede">Free apps from Glasgow for the computer you've already got.</p>
+  <p class="lede">Free apps from Glasgow for the computer and phone you've already got.</p>
   <div class="pick">
     <label class="find"><span>Find an app</span><input id="find" type="search" autocomplete="off" spellcheck="false" placeholder="browser, minecraft, notes…"></label>
     <div class="tabs" id="tabs" role="group" aria-label="Show apps for" hidden>
@@ -23,6 +23,12 @@
   </div>
 </header>
 <main id="apps">
+  {{if .Phones}}<section class="tool" id="iphone">
+    <h2>Apps for iPhone and iPad</h2>
+    <p>Apple only lets other stores in through an app like <a href="https://altstore.io/">AltStore Classic</a> or <a href="https://sidestore.io/">SideStore</a>. Put one of them on first, then add the EDX Hub to it. All our iPhone apps show up there, with their updates.</p>
+    <p class="row"><a class="btn" href="{{add "altstore"}}">Add to AltStore</a> <a class="btn second" href="{{add "sidestore"}}">Add to SideStore</a></p>
+    <div class="cmd"><code>{{.URL}}/altstore.json</code></div>
+  </section>{{end}}
   {{range .Shelves}}<section class="shelf">
     <h2>{{.Name}}</h2>
     <ul>

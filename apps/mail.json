@@ -207,6 +207,16 @@
       "file": "thistle-mail-{version}-macos.dmg",
       "kind": "dmg",
       "window": true
+    },
+    "android/any": {
+      "file": "thistle-mail-{version}-android.apk",
+      "kind": "apk",
+      "window": true
+    },
+    "ios/any": {
+      "file": "thistle-mail-{version}-ios-unsigned.ipa",
+      "kind": "ipa",
+      "window": true
     }
   }
 }

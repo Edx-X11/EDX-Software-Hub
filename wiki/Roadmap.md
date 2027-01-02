@@ -14,12 +14,13 @@
 
 ## Android
 
-- An app that installs and updates the APKs, and asks before each one
-- Needs: every app's APK signed with a key that stays the same, and Google's developer verification, which applies outside Google Play too
+- Here now: the apps on the website, each checked to be signed with a key that lasts. One signed with a test key waits until it has its own
+- Next: an app that installs and updates them, and asks before each one
+- Google's developer verification, which applies outside Google Play too
 
 ## iOS
 
-- First, an AltStore source made from the same signed list, so the apps can be added to AltStore in one tap
+- Here now: a source for AltStore and SideStore (`altstore.json`), made from the same checked list
 - Later, if it's worth it, notarised apps for the EU through Apple's own programme, which costs money each year
 
 ## Signing for Windows and macOS

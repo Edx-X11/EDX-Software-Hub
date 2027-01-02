@@ -60,13 +60,26 @@ type Build struct {
 	Platform string `json:"platform"` // linux/amd64, windows/arm64, darwin/any …
 	Name     string `json:"name"`     // the file's own name
 	File
-	Kind    string            `json:"kind"`              // archive, dmg, app, program or jar
+	Kind    string            `json:"kind"`              // archive, dmg, app, program or jar, and apk or ipa for phones
 	Run     string            `json:"run,omitempty"`     // the program inside, for the menu and for "run"
 	Bins    map[string]string `json:"bins,omitempty"`    // command name → program inside
 	Window  bool              `json:"window"`            // has a window, so it gets a menu entry
 	Desktop map[string]string `json:"desktop,omitempty"` // extra lines for the Linux menu entry
 	Needs   string            `json:"needs,omitempty"`   // what has to be there already, in words
+	Signer  string            `json:"signer,omitempty"`  // an APK: the checksum of its signer's certificate, which mustn't change
+	IPhone  *IPhone           `json:"iphone,omitempty"`  // an IPA: what it says about itself
 }
+
+// IPhone is what an IPA's Info.plist says, for AltStore's list.
+type IPhone struct {
+	Bundle string            `json:"bundle"`
+	Build  string            `json:"build"`
+	Oldest string            `json:"oldest,omitempty"` // the oldest iOS it runs on
+	Asks   map[string]string `json:"asks,omitempty"`   // what it asks to use, and why
+}
+
+// Phone says whether a build is for a phone or tablet, which edxhub doesn't run on.
+func (b Build) Phone() bool { return b.Kind == "apk" || b.Kind == "ipa" }
 
 var (
 	idRe    = regexp.MustCompile(`^[a-z][a-z0-9]*(\.[A-Za-z][A-Za-z0-9_-]*){2,}$`)
@@ -168,6 +181,10 @@ func (c *Catalogue) Check() error {
 					return bad("bad program path %q", b.Run)
 				}
 			case "dmg", "app":
+			case "apk", "ipa":
+				if sys, _, _ := strings.Cut(b.Platform, "/"); sys != map[string]string{"apk": "android", "ipa": "ios"}[b.Kind] {
+					return bad("a phone app for %q", b.Platform)
+				}
 			default:
 				return bad("unknown kind %q", b.Kind)
 			}
@@ -197,7 +214,10 @@ func DataPath(p string) bool {
 
 // Build finds the download for a computer, if there is one.
 func (a *App) Build(system, arch string) *Build {
-	try := []string{system + "/" + arch, system + "/any", "any/any"}
+	try := []string{system + "/" + arch, system + "/any"}
+	if system != "android" && system != "ios" { // "any" is any computer
+		try = append(try, "any/any")
+	}
 	if arch == "arm" {
 		try = append([]string{system + "/armv7"}, try...)
 	}

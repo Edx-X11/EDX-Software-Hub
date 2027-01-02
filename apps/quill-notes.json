@@ -94,6 +94,16 @@
       "file": "Quill-Notes-{version}-mac-amd64.zip",
       "kind": "app",
       "window": true
+    },
+    "android/any": {
+      "file": "Quill-Notes-{version}-android.apk",
+      "kind": "apk",
+      "window": true
+    },
+    "ios/any": {
+      "file": "Quill-Notes-{version}-ios-unsigned.ipa",
+      "kind": "ipa",
+      "window": true
     }
   }
 }

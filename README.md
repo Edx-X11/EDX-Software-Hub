@@ -32,7 +32,7 @@ edxhub install hub         the store in a window, with buttons
 | FreeBSD, OpenBSD, NetBSD | 64-bit PC, ARM64 |
 | illumos | 64-bit PC |
 
-Each app says which of these it comes for, and edxhub only shows you the ones that fit. Android and iOS are on the [roadmap](wiki/Roadmap.md).
+Each app says which of these it comes for, and edxhub only shows you the ones that fit. The website also has apps for Android, and for iPhone through AltStore or SideStore. An EDX Hub for phones is on the [roadmap](wiki/Roadmap.md).
 
 ## Find out more
 

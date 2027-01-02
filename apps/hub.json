@@ -5,7 +5,7 @@
   "shelf": "Everyday",
   "summary": "This store as an app, with one button to get, update or remove anything",
   "about": [
-    "Shows what fits your computer, and what has an update",
+    "Shows what fits your computer or phone, and what has an update",
     "Checks every download against the store's seal before opening it",
     "Shares everything with the edxhub command, so use either"
   ],
@@ -182,6 +182,11 @@
     "darwin/amd64": {
       "file": "EDX-Hub-{version}-mac-amd64.zip",
       "kind": "app",
+      "window": true
+    },
+    "android/any": {
+      "file": "EDX-Hub-{version}-android.apk",
+      "kind": "apk",
       "window": true
     }
   }

@@ -31,8 +31,7 @@
     });
     all(".shelf", function (x) { x.hidden = !x.querySelector("li:not([hidden])"); });
     all("[data-os]", function (b) { b.setAttribute("aria-pressed", String(b.dataset.os === os)); });
-    var ip = document.getElementById("iphone");
-    if (ip) ip.hidden = os !== "ios";
+    [["iphone", "ios"], ["android", "android"]].forEach(function (x) { var s = document.getElementById(x[0]); if (s) s.hidden = os !== x[1]; });
     document.getElementById("none").hidden = n > 0;
     document.getElementById("count").textContent = n + (n === 1 ? " app" : " apps");
     all("[data-sys]", function (c) { c.hidden = !!os && !phone(os) && c.dataset.sys.split(" ").indexOf(os) < 0; });

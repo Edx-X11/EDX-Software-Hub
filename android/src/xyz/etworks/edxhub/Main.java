@@ -227,6 +227,7 @@ public final class Main extends Activity implements Hub.Watcher {
         }
         if (apps.isEmpty()) {
             if (hub.looking) list.addView(ui.quiet("Getting the list…"), ui.at(Ui.FULL, Ui.WRAP, 0, 28));
+            else if (hub.trouble.isEmpty()) list.addView(ui.quiet("The store has nothing for this phone yet."), ui.at(Ui.FULL, Ui.WRAP, 0, 28));
             else list.addView(ui.button("Try again", true, hub::refresh), ui.at(Ui.WRAP, Ui.WRAP, 0, 18));
             return;
         }

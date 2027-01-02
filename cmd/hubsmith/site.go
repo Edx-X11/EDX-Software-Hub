@@ -20,6 +20,7 @@ type view struct {
 	*catalog.Catalogue
 	URL, KeyID string
 	Signed     bool // false until there's a key: then the pages only promise what's true
+	Pocket     bool // whether EDX Hub itself comes for Android
 	Phones     bool // whether anything comes for an iPhone
 	Tool       bool // whether edxhub itself is out, so the pages can say how to use it
 	App        *catalog.App
@@ -56,7 +57,8 @@ func pages(c *catalog.Catalogue, pub ed25519.PublicKey, from, to, url string) er
 			}
 			return hub.Friendly(o + "/any")
 		},
-		"size": size,
+		"size":  size,
+		"inhub": func(a *catalog.App) template.URL { return template.URL("edxhub://app/" + a.Alias) },
 		"add": func(app string) template.URL { // template doesn't know these two kinds of link, and the address is our own
 			return template.URL(app + "://source?url=" + url + "/altstore.json")
 		},
@@ -109,6 +111,7 @@ func pages(c *catalog.Catalogue, pub ed25519.PublicKey, from, to, url string) er
 			o, _, _ := strings.Cut(b.Platform, "/")
 			sys[o] = true
 			v.Phones = v.Phones || b.IPhone != nil
+			v.Pocket = v.Pocket || a.Alias == "hub" && b.Kind == "apk"
 		}
 	}
 	for _, o := range []string{"windows", "darwin", "linux", "freebsd", "android", "ios"} {

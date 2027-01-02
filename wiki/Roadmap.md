@@ -14,8 +14,8 @@
 
 ## Android
 
-- Here now: the apps on the website, each checked to be signed with a key that lasts. One signed with a test key waits until it has its own
-- Next: an app that installs and updates them, and asks before each one
+- Here now: [an app](Android.md) that installs and updates them, and the same apps on the website. Each is checked to be signed with a key that lasts, and one signed with a test key waits until it has its own
+- Next: other people's stores on the phone too
 - Google's developer verification, which applies outside Google Play too
 
 ## iOS

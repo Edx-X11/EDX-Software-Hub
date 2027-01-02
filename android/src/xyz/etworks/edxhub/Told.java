@@ -31,6 +31,9 @@ public final class Told extends BroadcastReceiver {
                 return;
             }
             case PackageInstaller.STATUS_SUCCESS:
+                h.prefs.edit().putBoolean("some", true).apply();
+                h.jobs.remove(id);
+                break;
             case PackageInstaller.STATUS_FAILURE_ABORTED:   // they said no
                 h.jobs.remove(id);
                 break;

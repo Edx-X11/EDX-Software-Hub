@@ -4,7 +4,10 @@ import android.Manifest;
 import android.app.Activity;
 import android.app.AlertDialog;
 import android.content.ActivityNotFoundException;
+import android.content.BroadcastReceiver;
+import android.content.Context;
 import android.content.Intent;
+import android.content.IntentFilter;
 import android.content.pm.PackageManager;
 import android.net.Uri;
 import android.os.Build;
@@ -63,7 +66,7 @@ public final class Main extends Activity implements Hub.Watcher {
         LinearLayout in = ui.down();
         edges(in);
         in.addView(ui.heading("EDX Hub", 36));
-        in.addView(ui.quiet("Free apps from Glasgow for the phone you've already got."), ui.at(Ui.FULL, Ui.WRAP, 0, 4));
+        in.addView(ui.quiet("Free apps from Glasgow for your phone."), ui.at(Ui.FULL, Ui.WRAP, 0, 4));
         find = new EditText(this);
         find.setHint("Find an app");
         find.setContentDescription("Find an app");
@@ -117,8 +120,33 @@ public final class Main extends Activity implements Hub.Watcher {
         if (open != null) b.putString("open", open.id);
     }
 
-    @Override protected void onStart() { super.onStart(); hub.watcher = this; hub.lookAgain(); }
-    @Override protected void onStop() { if (hub.watcher == this) hub.watcher = null; super.onStop(); }
+    /** Apps come and go by other ways too, such as Android's own settings. */
+    private final BroadcastReceiver comings = new BroadcastReceiver() {
+        @Override public void onReceive(Context c, Intent i) { hub.lookAgain(); }
+    };
+
+    @Override protected void onStart() {
+        super.onStart();
+        hub.watcher = this;
+        IntentFilter f = new IntentFilter(Intent.ACTION_PACKAGE_ADDED);
+        f.addAction(Intent.ACTION_PACKAGE_REPLACED);
+        f.addAction(Intent.ACTION_PACKAGE_REMOVED);
+        f.addDataScheme("package");
+        registerReceiver(comings, f);   // only Android itself can send these
+        hub.lookAgain();
+    }
+
+    @Override protected void onStop() {
+        unregisterReceiver(comings);
+        if (hub.watcher == this) hub.watcher = null;
+        super.onStop();
+    }
+
+    /** Once the first app's on and Android has finished asking about it, there's a reason to ask about notifications. */
+    @Override public void onWindowFocusChanged(boolean on) {
+        super.onWindowFocusChanged(on);
+        if (on && hub.jobs.isEmpty() && hub.prefs.getBoolean("some", false)) mayTell();
+    }
 
     @Override protected void onNewIntent(Intent i) { super.onNewIntent(i); asked(i); draw(); }
 
@@ -145,6 +173,7 @@ public final class Main extends Activity implements Hub.Watcher {
     @Override public void changed() {
         if (wanted != null && hub.find(wanted) != null) { open = hub.find(wanted); wanted = null; }
         draw();
+        if (hasWindowFocus()) onWindowFocusChanged(true);
     }
 
     @Override public void moved(Hub.Job j) {
@@ -207,7 +236,7 @@ public final class Main extends Activity implements Hub.Watcher {
             l.addView(ui.heading(older.size() == 1 ? "1 update" : older.size() + " updates", 22), ui.at(0, Ui.WRAP, 1, 0));
             boolean waiting = false;
             for (App a : older) { Hub.Job j = hub.jobs.get(a.id); if (j == null || j.failed != null) waiting = true; }
-            if (waiting) l.addView(ui.button(older.size() == 1 ? "Update" : "Update all", true, () -> get(last(older))));
+            if (waiting && older.size() > 1) l.addView(ui.button("Update all", true, () -> get(last(older))));
             list.addView(l, ui.at(Ui.FULL, Ui.WRAP, 0, 26));
             for (App a : older) list.addView(card(a, false), ui.at(Ui.FULL, Ui.WRAP, 0, 14));
         }
@@ -409,7 +438,7 @@ public final class Main extends Activity implements Hub.Watcher {
     }
 
     private void get(App... apps) {
-        if (getPackageManager().canRequestPackageInstalls()) { Carrier.fetch(this, apps); mayTell(); return; }
+        if (getPackageManager().canRequestPackageInstalls()) { Carrier.fetch(this, apps); return; }
         after = apps;
         new AlertDialog.Builder(this).setTitle("Let EDX Hub put apps on").setMessage("Android asks once whether an app may install others. On the next screen, switch it on for EDX Hub, then come back.")
                 .setPositiveButton("Next", (d, w) -> {
@@ -425,7 +454,7 @@ public final class Main extends Activity implements Hub.Watcher {
         if (what != MAY_INSTALL || after == null) return;
         App[] a = after;
         after = null;
-        if (getPackageManager().canRequestPackageInstalls()) { Carrier.fetch(this, a); mayTell(); }
+        if (getPackageManager().canRequestPackageInstalls()) Carrier.fetch(this, a);
     }
 
     /** For "there's an update", and how a download is getting on while you're elsewhere. Asked once. */

@@ -726,11 +726,14 @@ func Friendly(p string) string {
 	if p == "any/any" {
 		return "Any computer"
 	}
-	n := map[string]string{"linux": "Linux", "windows": "Windows", "darwin": "macOS", "freebsd": "FreeBSD", "openbsd": "OpenBSD", "netbsd": "NetBSD", "dragonfly": "DragonFly BSD", "illumos": "illumos", "solaris": "Solaris", "android": "Android", "ios": "iOS"}[sys]
+	n := map[string]string{"linux": "Linux", "windows": "Windows", "darwin": "macOS", "freebsd": "FreeBSD", "openbsd": "OpenBSD", "netbsd": "NetBSD", "dragonfly": "DragonFly BSD", "illumos": "illumos", "solaris": "Solaris", "android": "Android", "ios": "iPhone and iPad"}[sys]
 	if n == "" {
 		n = sys
 	}
 	a := map[string]string{"amd64": "64-bit PC", "386": "32-bit PC", "arm64": "ARM64", "arm": "32-bit ARM", "armv7": "32-bit ARM", "riscv64": "RISC-V", "any": ""}
+	if sys == "android" {
+		a["arm64"], a["amd64"] = "nearly every phone and tablet", "Chromebook or emulator"
+	}
 	w, ok := a[arch]
 	if sys == "darwin" {
 		w = map[string]string{"arm64": "Apple silicon", "amd64": "Intel", "any": ""}[arch]

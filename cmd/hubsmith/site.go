@@ -20,6 +20,7 @@ type view struct {
 	*catalog.Catalogue
 	URL, KeyID string
 	Signed     bool // false until there's a key: then the pages only promise what's true
+	Phones     bool // whether anything comes for an iPhone
 	Tool       bool // whether edxhub itself is out, so the pages can say how to use it
 	App        *catalog.App
 	Shelves    []shelf
@@ -47,12 +48,18 @@ func pages(c *catalog.Catalogue, pub ed25519.PublicKey, from, to, url string) er
 		"seal":     func(sum string) string { return strings.Join(catalog.Seal(sum), " ") },
 		"friendly": hub.Friendly,
 		"osname": func(o string) string {
-			if o == "darwin" {
+			switch o {
+			case "darwin":
 				return "Mac"
+			case "ios":
+				return "iPhone"
 			}
 			return hub.Friendly(o + "/any")
 		},
 		"size": size,
+		"add": func(app string) template.URL { // template doesn't know these two kinds of link, and the address is our own
+			return template.URL(app + "://source?url=" + url + "/altstore.json")
+		},
 		"plats": func(a catalog.App) string {
 			var o []string
 			for _, b := range a.Builds {
@@ -101,9 +108,10 @@ func pages(c *catalog.Catalogue, pub ed25519.PublicKey, from, to, url string) er
 		for _, b := range a.Builds {
 			o, _, _ := strings.Cut(b.Platform, "/")
 			sys[o] = true
+			v.Phones = v.Phones || b.IPhone != nil
 		}
 	}
-	for _, o := range []string{"windows", "darwin", "linux", "freebsd"} {
+	for _, o := range []string{"windows", "darwin", "linux", "freebsd", "android", "ios"} {
 		if sys[o] {
 			v.Systems = append(v.Systems, o)
 		}
@@ -144,6 +152,15 @@ func pages(c *catalog.Catalogue, pub ed25519.PublicKey, from, to, url string) er
 	}
 	if err := write("404.html", "404.html", v); err != nil {
 		return err
+	}
+	if v.Phones {
+		b, err := altstore(c, url)
+		if err != nil {
+			return err
+		}
+		if err := os.WriteFile(filepath.Join(to, "altstore.json"), append(b, '\n'), 0o644); err != nil {
+			return err
+		}
 	}
 	links := []string{url + "/"}
 	for i := range c.Apps {

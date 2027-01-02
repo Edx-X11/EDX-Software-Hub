@@ -201,7 +201,7 @@ func release(ctx context.Context, m *Manifest, prev *catalog.App, accept bool) (
 	put := func(s string) string { return strings.ReplaceAll(s, "{version}", version) }
 	a := &catalog.App{ID: m.ID, Alias: m.Alias, Name: m.Name, Summary: m.Summary, About: m.About, Words: m.Words, Shelf: m.Shelf, Homepage: m.Homepage,
 		Source: "https://github.com/" + m.Repo, Licence: m.Licence, Version: version, Listed: time.Now().UTC().Truncate(time.Second), Data: m.Data}
-	old := map[string]catalog.Build{}
+	old, signers := map[string]catalog.Build{}, map[string]string{}
 	if prev != nil {
 		if catalog.Newer(prev.Version, version) {
 			return nil, fmt.Errorf("its latest release went back from %s to %s", prev.Version, version)
@@ -210,6 +210,7 @@ func release(ctx context.Context, m *Manifest, prev *catalog.App, accept bool) (
 			a.Listed = prev.Listed
 		}
 		for _, b := range prev.Builds {
+			signers[b.Platform] = b.Signer
 			if prev.Version == version {
 				old[b.Name] = b
 			}
@@ -241,12 +242,22 @@ func release(ctx context.Context, m *Manifest, prev *catalog.App, accept bool) (
 			}
 		}
 		if was, ok := old[name]; ok && was.SHA256 == sum {
-			o.Size = was.Size // sealed already
+			o.Size, o.Signer, o.IPhone = was.Size, was.Signer, was.IPhone // sealed already
 		} else {
 			if ok && !accept { // the same version with different insides is how a break-in would look
 				return nil, fmt.Errorf("%s was changed after the store sealed it. If you did that on purpose, run again with -accept %s", name, m.Alias)
 			}
-			n, got, err := weigh(ctx, o.URL, sum)
+			keep := ""
+			if o.Phone() {
+				t, err := os.CreateTemp("", "phone")
+				if err != nil {
+					return nil, err
+				}
+				t.Close()
+				keep = t.Name()
+				defer os.Remove(keep)
+			}
+			n, got, err := weigh(ctx, o.URL, sum, keep)
 			if err != nil && m.Sums == "-" && strings.Contains(err.Error(), "404") {
 				fmt.Printf("  ! %s has no %s this time, so it's left out for %s\n", m.Name, name, p)
 				continue
@@ -255,6 +266,13 @@ func release(ctx context.Context, m *Manifest, prev *catalog.App, accept bool) (
 				return nil, err
 			}
 			o.Size, o.SHA256 = n, got
+			if err := phone(&o, keep, version); err != nil {
+				fmt.Printf("  ! %s is left out for %s: %v\n", m.Name, p, err)
+				continue
+			}
+			if was := signers[p]; was != "" && o.Signer != was && !accept {
+				return nil, fmt.Errorf("%s was signed by somebody else this time, so phones that have it couldn't update it. If that's on purpose, run again with -accept %s", name, m.Alias)
+			}
 			fmt.Printf("  ✓ %s\n", name)
 		}
 		a.Builds = append(a.Builds, o)
@@ -265,15 +283,25 @@ func release(ctx context.Context, m *Manifest, prev *catalog.App, accept bool) (
 	return a, nil
 }
 
-// weigh downloads a file, checks it's what the release says it is, and gives its size and checksum.
-func weigh(ctx context.Context, url, sum string) (int64, string, error) {
+// weigh downloads a file, checks it's what the release says it is, and gives its size and checksum. It's kept if there's
+// somewhere to keep it.
+func weigh(ctx context.Context, url, sum, keep string) (int64, string, error) {
 	res, err := get(ctx, url)
 	if err != nil {
 		return 0, "", err
 	}
 	defer res.Body.Close()
 	h := sha256.New()
-	n, err := io.Copy(h, res.Body)
+	var to io.Writer = h
+	if keep != "" {
+		f, err := os.Create(keep)
+		if err != nil {
+			return 0, "", err
+		}
+		defer f.Close()
+		to = io.MultiWriter(h, f)
+	}
+	n, err := io.Copy(to, res.Body)
 	if err != nil {
 		return 0, "", err
 	}

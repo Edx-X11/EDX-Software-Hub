@@ -1,0 +1,34 @@
+{
+  "id": "xyz.etworks.Clock",
+  "alias": "clock",
+  "name": "EDX Clock",
+  "shelf": "Everyday",
+  "summary": "A clock with your day around its rim, and a calendar you can type into",
+  "about": [
+    "Understands \"lunch with Sam every other Friday 12:30\"",
+    "Works with the Google, iCloud and other calendars on your phone",
+    "Alarms, timers, a stopwatch and the time in other cities"
+  ],
+  "words": [
+    "calendar",
+    "alarm",
+    "timer",
+    "events"
+  ],
+  "homepage": "https://edx-x11.github.io/EDX-Clock/",
+  "repo": "Edx-X11/EDX-Clock",
+  "licence": "MPL-2.0",
+  "shot": "clock.webp",
+  "builds": {
+    "android/any": {
+      "file": "EDX-Clock-{version}-android.apk",
+      "kind": "apk",
+      "window": true
+    },
+    "ios/any": {
+      "file": "EDX-Clock-{version}-ios-unsigned.ipa",
+      "kind": "ipa",
+      "window": true
+    }
+  }
+}

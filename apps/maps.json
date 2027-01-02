@@ -1,0 +1,100 @@
+{
+  "id": "xyz.etworks.ThistleMaps",
+  "alias": "maps",
+  "name": "Thistle Maps",
+  "shelf": "Everyday",
+  "summary": "A free map with no account, no adverts and nobody following you",
+  "about": [
+    "Directions on foot, by bike, by car and by public transport",
+    "Live buses, trains, trams and ferries moving on the map",
+    "Thirty-three looks, and maps to take offline"
+  ],
+  "words": [
+    "map",
+    "directions",
+    "places",
+    "transport",
+    "satellite"
+  ],
+  "homepage": "https://edx-x11.github.io/Thistle-Maps/",
+  "repo": "Edx-X11/Thistle-Maps",
+  "licence": "MIT",
+  "shot": "maps.webp",
+  "builds": {
+    "linux/amd64": {
+      "file": "thistle-maps-{version}-linux-amd64.tar.gz",
+      "kind": "archive",
+      "run": "thistle-maps-{version}-linux-amd64/thistle-maps",
+      "bins": {
+        "thistle-maps": "thistle-maps-{version}-linux-amd64/thistle-maps"
+      },
+      "window": true,
+      "desktop": {
+        "GenericName": "Map",
+        "Categories": "Utility;Maps;",
+        "Keywords": "map;directions;places;"
+      }
+    },
+    "linux/arm64": {
+      "file": "thistle-maps-{version}-linux-arm64.tar.gz",
+      "kind": "archive",
+      "run": "thistle-maps-{version}-linux-arm64/thistle-maps",
+      "bins": {
+        "thistle-maps": "thistle-maps-{version}-linux-arm64/thistle-maps"
+      },
+      "window": true,
+      "desktop": {
+        "GenericName": "Map",
+        "Categories": "Utility;Maps;",
+        "Keywords": "map;directions;places;"
+      }
+    },
+    "freebsd/amd64": {
+      "file": "thistle-maps-{version}-freebsd-amd64.tar.gz",
+      "kind": "archive",
+      "run": "thistle-maps-{version}-freebsd-amd64/thistle-maps",
+      "bins": {
+        "thistle-maps": "thistle-maps-{version}-freebsd-amd64/thistle-maps"
+      },
+      "window": true,
+      "desktop": {
+        "GenericName": "Map",
+        "Categories": "Utility;Maps;",
+        "Keywords": "map;directions;places;"
+      }
+    },
+    "windows/amd64": {
+      "file": "thistle-maps-{version}-windows-x64.zip",
+      "kind": "archive",
+      "run": "Thistle Maps/Thistle Maps.exe",
+      "window": true
+    },
+    "windows/arm64": {
+      "file": "thistle-maps-{version}-windows-arm64.zip",
+      "kind": "archive",
+      "run": "Thistle Maps/Thistle Maps.exe",
+      "window": true
+    },
+    "windows/386": {
+      "file": "thistle-maps-{version}-windows-x86.zip",
+      "kind": "archive",
+      "run": "Thistle Maps/Thistle Maps.exe",
+      "window": true
+    },
+    "darwin/any": {
+      "file": "thistle-maps-{version}-macos.dmg",
+      "kind": "dmg",
+      "window": true
+    },
+    "android/any": {
+      "file": "thistle-maps-{version}-android.apk",
+      "kind": "apk",
+      "window": true
+    },
+    "ios/any": {
+      "file": "thistle-maps-{version}-ios-unsigned.ipa",
+      "kind": "ipa",
+      "window": true
+    }
+  }
+}

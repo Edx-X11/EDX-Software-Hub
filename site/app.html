@@ -15,13 +15,18 @@
   <div class="cols">
     <section class="get" aria-labelledby="get">
       <h2 id="get">Get {{.Name}} {{.Version}}</h2>
-      <label for="system">Your computer</label>
+      <label for="system">Your device</label>
       <select id="system" data-app>{{range .Builds}}<option value="{{.Platform}}">{{friendly .Platform}}</option>{{end}}</select>
       <p id="missing" class="note" hidden></p>
       {{range $i, $b := .Builds}}<div class="build" data-build="{{.Platform}}"{{if $i}} hidden{{end}}>
-        <a class="btn wide" href="{{.URL}}">Download, {{size .Size}}</a>
+        {{if .IPhone}}<a class="btn wide" href="{{add "altstore"}}">Add to AltStore</a>
+        <a class="btn wide second" href="{{add "sidestore"}}">Add to SideStore</a>
+        <p class="note">Apple only lets other stores in through an app like <a href="https://altstore.io/">AltStore Classic</a> or <a href="https://sidestore.io/">SideStore</a>. Put one on first, then add the EDX Hub to it and pick {{$.App.Name}}. With a free Apple account you can have three of these apps at a time, and they need refreshing every 7 days.</p>
+        <p class="note">Or <a href="{{.URL}}">get the .ipa</a> ({{size .Size}}) and sign it your own way.{{with .IPhone.Oldest}} It needs iOS {{.}} or newer.{{end}}</p>
+        {{else}}<a class="btn wide" href="{{.URL}}">Download, {{size .Size}}</a>{{end}}
+        {{if .Signer}}<p class="note">Open it once it's downloaded. Android asks whether your browser may install apps: allow it, then press Install. Updates come from here too, so look back now and then.</p>{{end}}
         {{with .Needs}}<p class="note">It needs {{.}}.</p>{{end}}
-        {{if $.Tool}}<p class="with">Or with <a href="/#edxhub">edxhub</a>:</p>
+        {{if and $.Tool (not .Phone)}}<p class="with">Or with <a href="/#edxhub">edxhub</a>:</p>
         <div class="cmd"><code>edxhub install {{$.App.Alias}}</code></div>{{end}}
         <div class="swatch">{{cloth (printf "c%d" $i) .SHA256 336 48 1}}</div>
         <dl class="seal"><dt>Its seal</dt><dd>{{seal .SHA256}}</dd><dt>Full checksum</dt><dd><code>{{.SHA256}}</code></dd></dl>

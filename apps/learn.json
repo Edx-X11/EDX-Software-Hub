@@ -112,6 +112,16 @@
       "file": "Thistle-Learn-{version}-mac-amd64.zip",
       "kind": "app",
       "window": true
+    },
+    "android/any": {
+      "file": "Thistle-Learn-{version}-android.apk",
+      "kind": "apk",
+      "window": true
+    },
+    "ios/any": {
+      "file": "Thistle-Learn-{version}-ios-unsigned.ipa",
+      "kind": "ipa",
+      "window": true
     }
   }
 }

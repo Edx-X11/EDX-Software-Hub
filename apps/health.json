@@ -59,6 +59,11 @@
       },
       "window": false,
       "needs": "Python 3, and RBIScript for its desktop window (edxhub install rbiscript)"
+    },
+    "android/any": {
+      "file": "edx-health-full-{version}.apk",
+      "kind": "apk",
+      "window": true
     }
   },
   "shot": "health.webp"

@@ -120,6 +120,16 @@
       "kind": "app",
       "window": true,
       "needs": "Chrome, Edge or Brave"
+    },
+    "android/any": {
+      "file": "EDX-Player-{version}-android.apk",
+      "kind": "apk",
+      "window": true
+    },
+    "ios/any": {
+      "file": "EDX-Player-{version}-iphone-unsigned.ipa",
+      "kind": "ipa",
+      "window": true
     }
   }
 }

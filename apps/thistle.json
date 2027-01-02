@@ -55,6 +55,21 @@
       "file": "thistle-{version}-macos-x64.dmg",
       "kind": "dmg",
       "window": true
+    },
+    "android/arm64": {
+      "file": "thistle-{version}-android-arm64-v8a.apk",
+      "kind": "apk",
+      "window": true
+    },
+    "android/amd64": {
+      "file": "thistle-{version}-android-x86_64.apk",
+      "kind": "apk",
+      "window": true
+    },
+    "ios/any": {
+      "file": "thistle-{version}-ios-unsigned.ipa",
+      "kind": "ipa",
+      "window": true
     }
   }
 }

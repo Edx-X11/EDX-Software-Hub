@@ -85,6 +85,16 @@
       "file": "EDX-Quill-{version}-mac-intel.dmg",
       "kind": "dmg",
       "window": true
+    },
+    "android/any": {
+      "file": "EDX-Quill-{version}-android.apk",
+      "kind": "apk",
+      "window": true
+    },
+    "ios/any": {
+      "file": "EDX-Quill-{version}-ios-unsigned.ipa",
+      "kind": "ipa",
+      "window": true
     }
   }
 }

@@ -1,0 +1,30 @@
+{
+  "id": "xyz.etworks.ThistleLauncher",
+  "alias": "launcher",
+  "name": "Thistle Launcher",
+  "shelf": "Everyday",
+  "summary": "A home screen for Android with a living Highland scene",
+  "about": [
+    "Six moods that change the scene, colours and icons together",
+    "Cards you can write yourself in RBIScript",
+    "Can't reach the internet, and doesn't ask to"
+  ],
+  "words": [
+    "home",
+    "screen",
+    "android",
+    "icons",
+    "widgets"
+  ],
+  "homepage": "https://edx-x11.github.io/Thistle-Launcher/",
+  "repo": "Edx-X11/Thistle-Launcher",
+  "licence": "MPL-2.0",
+  "shot": "launcher.webp",
+  "builds": {
+    "android/any": {
+      "file": "Thistle-Launcher-{version}.apk",
+      "kind": "apk",
+      "window": true
+    }
+  }
+}

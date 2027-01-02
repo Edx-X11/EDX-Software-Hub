@@ -9,6 +9,10 @@ It also turns down an older list after a newer one, and won't install from a lis
 
 What the signature promises is that a file is exactly the one the store saw in the maker's release. It doesn't promise an app has no bugs, and it isn't Microsoft's or Apple's signature, so a file you download by hand can still set off their warnings.
 
+## Before there's a key
+
+Without the secret, the **Store** workflow still publishes the website, with downloads straight from each app's releases. It has no signed list, and it doesn't mention `edxhub`, which needs one. The first build with a key replaces it with the whole store.
+
 ## Setting it up, once
 
 1. Run `go run ./cmd/hubsmith keygen`. It makes `store.key` and fills in `trust/store.pub`.

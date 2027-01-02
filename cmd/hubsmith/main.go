@@ -322,11 +322,13 @@ func build(args []string) error {
 	prevURL := fs.String("prev", "", "the store that's up now, to compare with (empty for a first build)")
 	accept := fs.String("accept", "", "apps whose files changed under the same version on purpose, with commas between")
 	fs.StringVar(&github, "github", github, "where releases come from (the tests change this)")
+	preview := fs.Bool("preview", false, "only the website, for before there's a key: no signed list, so nothing for edxhub")
 	days := fs.Int("days", 45, "how long the signature lasts")
 	fs.Parse(args)
 	ctx, stop := context.WithTimeout(context.Background(), time.Hour)
 	defer stop()
 
+	*url = strings.TrimSuffix(*url, "/")
 	k := strings.TrimSpace(os.Getenv("RBIHUB_KEY"))
 	if *keyFile != "" {
 		b, err := os.ReadFile(*keyFile)
@@ -335,13 +337,16 @@ func build(args []string) error {
 		}
 		k = strings.TrimSpace(string(b))
 	}
+	if *preview {
+		k = base64.StdEncoding.EncodeToString(make([]byte, ed25519.SeedSize)) // never used: nothing is signed
+	}
 	seed, err := base64.StdEncoding.DecodeString(k)
 	if err != nil || len(seed) != ed25519.SeedSize {
 		return errors.New("there's no private key. Set RBIHUB_KEY, or make one with: hubsmith keygen")
 	}
 	priv := ed25519.NewKeyFromSeed(seed)
 	pub := priv.Public().(ed25519.PublicKey)
-	if t := trust.Key(); t != "" && t != base64.StdEncoding.EncodeToString(pub) && *keyFile == "" {
+	if t := trust.Key(); t != "" && t != base64.StdEncoding.EncodeToString(pub) && *keyFile == "" && !*preview {
 		return errors.New("RBIHUB_KEY doesn't go with trust/store.pub, so every edxhub would turn this list down")
 	}
 
@@ -420,6 +425,13 @@ func build(args []string) error {
 	c.Sort()
 	if err := c.Check(); err != nil {
 		return err
+	}
+	if *preview {
+		if err := pages(c, nil, *site, *to, *url); err != nil {
+			return err
+		}
+		fmt.Printf("Made the website for %d apps, with nothing signed\n", len(c.Apps))
+		return nil
 	}
 	data, err := json.MarshalIndent(c, "", " ")
 	if err != nil {

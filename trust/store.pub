@@ -1,1 +1,2 @@
-# The EDX Hub's public key goes on the next line. Make one with: go run ./cmd/hubsmith keygen
+# The EDX Hub's public key. It's meant to be seen: it checks signatures and can't make them.
+xjXjYRZQlJB+pL0pV8eWFq/2MNi/7TGIBnjeb6oXF5Q=

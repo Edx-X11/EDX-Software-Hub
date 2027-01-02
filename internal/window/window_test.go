@@ -14,6 +14,7 @@ import (
 )
 
 func start(t *testing.T) (*server, *httptest.Server) {
+	t.Setenv("EDXHUB_STORE", "none")
 	t.Setenv("EDXHUB_HOME", t.TempDir())
 	h, err := hub.New()
 	if err != nil {

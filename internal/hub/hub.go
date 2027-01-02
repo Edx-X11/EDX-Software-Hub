@@ -241,9 +241,17 @@ func (h *Hub) Lock() (func(), error) {
 
 // ------------------------------------------------------------------ stores
 
+// ownKey is the built-in store's key. EDXHUB_STORE=none leaves that store out, so tests only ever see their own.
+func ownKey() string {
+	if os.Getenv("EDXHUB_STORE") == "none" {
+		return ""
+	}
+	return trust.Key()
+}
+
 func (h *Hub) Stores() ([]Store, error) {
 	var out []Store
-	if k := trust.Key(); k != "" {
+	if k := ownKey(); k != "" {
 		out = append(out, Store{"edx", trust.URL, k})
 	}
 	b, err := os.ReadFile(filepath.Join(h.Root, "stores.json"))
@@ -258,7 +266,7 @@ func (h *Hub) Stores() ([]Store, error) {
 }
 
 func (h *Hub) AddStore(s Store) error {
-	if !filterName(s.Name) || s.Name == "edx" && trust.Key() != "" {
+	if !filterName(s.Name) || s.Name == "edx" && ownKey() != "" {
 		return errors.New("give the store a short name in small letters, and not edx")
 	}
 	if err := allowed(s.URL); err != nil {
@@ -276,7 +284,7 @@ func (h *Hub) AddStore(s Store) error {
 		if o.Name == s.Name {
 			return fmt.Errorf("there's already a store called %s", s.Name)
 		}
-		if o.Name != "edx" || trust.Key() == "" {
+		if o.Name != "edx" || ownKey() == "" {
 			mine = append(mine, o)
 		}
 	}
@@ -292,7 +300,7 @@ func (h *Hub) RemoveStore(name string) error {
 	mine, found := []Store{}, false
 	for _, o := range all {
 		switch {
-		case o.Name == "edx" && trust.Key() != "":
+		case o.Name == "edx" && ownKey() != "":
 		case o.Name == name:
 			found = true
 		default:

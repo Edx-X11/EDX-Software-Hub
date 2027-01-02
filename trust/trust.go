@@ -19,5 +19,6 @@ func Key() string {
 	return ""
 }
 
-// URL is where the store lives.
-const URL = "https://store.etworks.xyz"
+// URL is where the store lives. If it gets a domain of its own, GitHub sends this address on to it, so older copies of
+// edxhub still find it.
+const URL = "https://edx-x11.github.io/EDX-Software-Hub"

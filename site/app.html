@@ -21,7 +21,7 @@
       {{range $i, $b := .Builds}}<div class="build" data-build="{{.Platform}}"{{if $i}} hidden{{end}}>
         <a class="btn wide" href="{{.URL}}">Download, {{size .Size}}</a>
         {{with .Needs}}<p class="note">It needs {{.}}.</p>{{end}}
-        {{if $.Signed}}<p class="with">Or with <a href="/#edxhub">edxhub</a>:</p>
+        {{if $.Tool}}<p class="with">Or with <a href="/#edxhub">edxhub</a>:</p>
         <div class="cmd"><code>edxhub install {{$.App.Alias}}</code></div>{{end}}
         <div class="swatch">{{cloth (printf "c%d" $i) .SHA256 336 48 1}}</div>
         <dl class="seal"><dt>Its seal</dt><dd>{{seal .SHA256}}</dd><dt>Full checksum</dt><dd><code>{{.SHA256}}</code></dd></dl>

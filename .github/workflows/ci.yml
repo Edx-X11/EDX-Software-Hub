@@ -28,6 +28,7 @@ jobs:
         shell: bash
         env:
           EDXHUB_HOME: ${{ runner.temp }}/home
+          EDXHUB_STORE: none
         run: |
           go build -o hubsmith.exe ./cmd/hubsmith
           go build -o edxhub.exe ./cmd/edxhub
@@ -65,7 +66,11 @@ jobs:
           $c = $b.GetPixel(16, 5); "$c"
           if ($c.R -lt 120 -or $c.R -lt $c.G + 30) { throw "that isn't our icon" }
   builds:
-    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-latest]   # a release is built on a Mac, which signs the Mac app
+    runs-on: ${{ matrix.os }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-go@v5

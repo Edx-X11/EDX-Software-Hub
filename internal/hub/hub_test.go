@@ -62,6 +62,7 @@ func targz(t *testing.T, es ...tar.Header) []byte {
 }
 
 func open4shop(t *testing.T) *shop {
+	t.Setenv("EDXHUB_STORE", "none")
 	t.Setenv("EDXHUB_HOME", t.TempDir())
 	_, priv, _ := ed25519.GenerateKey(nil)
 	s := &shop{t: t, files: map[string][]byte{}, priv: priv}
@@ -381,8 +382,10 @@ func TestListAndInstallAtOnce(t *testing.T) {
 
 func TestOddFolderNames(t *testing.T) {
 	s := open4shop(t)
+	t.Setenv("EDXHUB_STORE", "none")
 	t.Setenv("EDXHUB_HOME", filepath.Join(t.TempDir(), "my [old] *stuff"))
 	if runtime.GOOS == "windows" {
+		t.Setenv("EDXHUB_STORE", "none")
 		t.Setenv("EDXHUB_HOME", filepath.Join(t.TempDir(), "my [old] stuff"))
 	}
 	h, err := New()
@@ -451,4 +454,23 @@ func FuzzUnpack(f *testing.F) {
 			return nil
 		})
 	})
+}
+
+// The app that's released has to know its store, and nobody can take the store's name.
+func TestTheBuiltInStore(t *testing.T) {
+	t.Setenv("EDXHUB_HOME", t.TempDir())
+	h, err := New()
+	if err != nil {
+		t.Fatal(err)
+	}
+	all, err := h.Stores()
+	if err != nil || len(all) != 1 || all[0].Name != "edx" || !strings.HasPrefix(all[0].URL, "https://") {
+		t.Fatal(all, err)
+	}
+	if _, err := catalog.ParseKey(all[0].Key); err != nil {
+		t.Fatal(err)
+	}
+	if h.AddStore(Store{"edx", "https://example.org", all[0].Key}) == nil {
+		t.Error("another store took the name")
+	}
 }

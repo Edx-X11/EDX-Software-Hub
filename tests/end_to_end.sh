@@ -26,7 +26,7 @@ python3 -m http.server "$port" --bind 127.0.0.1 -d "$t/www" >/dev/null 2>&1 & pi
 sleep 1
 smith
 sed "s|https://github.com/|http://127.0.0.1:$port/|; s|--proto '=https'||" "$t/www/install.sh" > "$t/install.sh"
-export EDXHUB_HOME="$t/home"
+export EDXHUB_HOME="$t/home" EDXHUB_STORE=none
 "$rel/latest/download/edxhub-0.1.0-$os-$arch" store add test "http://127.0.0.1:$port" "$(grep -v '#' "$t/pub")"
 sh "$t/install.sh"
 hub="$EDXHUB_HOME/bin/edxhub"

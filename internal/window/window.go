@@ -452,18 +452,8 @@ func (s *server) order(o order) error {
 	switch o.What {
 	case "uninstall":
 		s.add(o.ID, &Job{What: "uninstall", purge: o.Purge})
-	case "hold", "unhold":
-		done, err := s.h.Lock()
-		if err != nil {
-			return err
-		}
-		defer done()
-		if err := s.h.Hold(r.ID, o.What == "hold"); err != nil {
-			return err
-		}
-		s.mu.Lock()
-		s.news()
-		s.mu.Unlock()
+	case "hold", "unhold": // in turn, so it can be pressed while something else is being put in
+		s.add(o.ID, &Job{What: o.What})
 	case "run":
 		if r.App == nil || len(r.App.Builds) != 1 || !r.App.Builds[0].Window {
 			return fmt.Errorf("%s runs in a terminal", r.Name)
@@ -558,6 +548,14 @@ func (s *server) carry(ctx context.Context, id string, j *Job) error {
 		s.note = strings.TrimLeft(fmt.Sprintf(f, v...), "!• ")
 		s.news()
 		s.mu.Unlock()
+	}
+	if j.What == "hold" || j.What == "unhold" {
+		done, err := h.Lock()
+		if err != nil {
+			return err
+		}
+		defer done()
+		return h.Hold(id, j.What == "hold")
 	}
 	if j.What == "uninstall" {
 		st, err := h.State()

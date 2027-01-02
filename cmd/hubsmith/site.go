@@ -5,6 +5,7 @@ import (
 	"fmt"
 	"html/template"
 	"io/fs"
+	neturl "net/url"
 	"os"
 	"path/filepath"
 	"slices"
@@ -18,6 +19,7 @@ import (
 type view struct {
 	*catalog.Catalogue
 	URL, KeyID string
+	Signed     bool // false until there's a key: then the pages only promise what's true
 	App        *catalog.App
 	Shelves    []shelf
 	Systems    []string
@@ -73,7 +75,16 @@ func pages(c *catalog.Catalogue, pub ed25519.PublicKey, from, to, url string) er
 	if err != nil {
 		return err
 	}
-	v := view{Catalogue: c, URL: url, KeyID: catalog.KeyID(pub)}
+	v := view{Catalogue: c, URL: url, Signed: pub != nil}
+	if v.Signed {
+		v.KeyID = catalog.KeyID(pub)
+	}
+	// Pages link to "/app/x/". On an address with a folder in it, such as github.io/EDX-Software-Hub, the folder goes first.
+	folder := ""
+	if u, err := neturl.Parse(url); err == nil {
+		folder = strings.TrimSuffix(u.Path, "/")
+	}
+	rooted := strings.NewReplacer(`href="/`, `href="`+folder+`/`, `src="/`, `src="`+folder+`/`)
 	at, sys := map[string]int{}, map[string]bool{}
 	for _, a := range c.Apps {
 		i, ok := at[a.Shelf]
@@ -118,15 +129,11 @@ func pages(c *catalog.Catalogue, pub ed25519.PublicKey, from, to, url string) er
 		if err := os.MkdirAll(filepath.Dir(p), 0o755); err != nil {
 			return err
 		}
-		f, err := os.Create(p)
-		if err != nil {
+		var b strings.Builder
+		if err := t.ExecuteTemplate(&b, tpl, v); err != nil {
 			return err
 		}
-		if err := t.ExecuteTemplate(f, tpl, v); err != nil {
-			f.Close()
-			return err
-		}
-		return f.Close()
+		return os.WriteFile(p, []byte(rooted.Replace(b.String())), 0o644)
 	}
 	if err := write("index.html", "index.html", v); err != nil {
 		return err
@@ -155,7 +162,7 @@ func pages(c *catalog.Catalogue, pub ed25519.PublicKey, from, to, url string) er
 		return err
 	}
 	return filepath.WalkDir(from, func(p string, d fs.DirEntry, err error) error {
-		if err != nil || d.IsDir() || strings.HasSuffix(p, ".html") || strings.HasSuffix(p, ".go") {
+		if err != nil || d.IsDir() || strings.HasSuffix(p, ".html") || strings.HasSuffix(p, ".go") || !v.Signed && strings.HasPrefix(d.Name(), "install.") {
 			return err
 		}
 		rel, _ := filepath.Rel(from, p)

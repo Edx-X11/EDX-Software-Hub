@@ -31,6 +31,10 @@ jobs:
         run: |
           go build -o hubsmith.exe ./cmd/hubsmith
           go build -o edxhub.exe ./cmd/edxhub
+          ./hubsmith.exe build -preview -url http://127.0.0.1:8911/folder -out _preview
+          test -f _preview/index.html
+          for f in catalogue.json catalogue.json.sig store.pub install.sh; do test ! -e "_preview/$f"; done
+          if grep -rE '(href|src)="/' --include='*.html' _preview | grep -vE '(href|src)="/folder/'; then exit 1; fi
           ./hubsmith.exe keygen -out key.tmp -pub pub.tmp
           ./hubsmith.exe build -key key.tmp -url http://127.0.0.1:8911 -out _site
           python=$(command -v python3 || command -v python)

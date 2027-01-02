@@ -54,8 +54,30 @@ jobs:
       - uses: actions/upload-pages-artifact@v3
         with:
           path: _site
+  preview:
+    # Before there's a key: the website on its own, with downloads straight from each app's releases. Nothing is signed, and
+    # there's no list for edxhub to read.
+    needs: ready
+    if: needs.ready.outputs.go != 'yes'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pages: read
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version: stable
+          cache: false
+      - id: where
+        uses: actions/configure-pages@v5
+      - run: go run ./cmd/hubsmith build -preview -url "${{ steps.where.outputs.base_url }}" -out _site
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
   publish:
-    needs: build
+    needs: [build, preview]
+    if: ${{ !cancelled() && (needs.build.result == 'success' || needs.preview.result == 'success') }}
     runs-on: ubuntu-latest
     permissions:
       pages: write

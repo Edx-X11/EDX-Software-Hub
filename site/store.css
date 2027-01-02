@@ -58,6 +58,7 @@ input { width: 100%; font-weight: 400; } input::placeholder { color: var(--dim);
 
 .tool, .how { padding-top: 3.6rem; }
 .tool .row + .cmd { max-width: 44rem; }
+.tool > .row { margin-top: 1.2rem; }
 .tool > p, .how > p { max-width: 44rem; margin-top: 0.8rem; }
 .cmds { display: grid; grid-template-columns: 1fr 1fr; gap: 1.6rem; margin-top: 1.4rem; }
 .cmds h3 { font-size: 1.1rem; }

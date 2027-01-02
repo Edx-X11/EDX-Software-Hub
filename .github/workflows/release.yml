@@ -8,7 +8,34 @@ permissions:
   contents: write
   actions: write
 jobs:
+  key:
+    # The key the Android app is signed with, made the first time. It has to be the same for ever, or phones turn updates down.
+    runs-on: ubuntu-latest
+    outputs: { go: '${{ steps.k.outputs.go }}', v: '${{ steps.k.outputs.v }}' }
+    steps:
+      - uses: actions/checkout@v4
+        with: { ref: main }
+      - id: k
+        env: { PASS: '${{ secrets.ANDROID_KEY_PASSWORD }}' }
+        run: |
+          echo "v=${GITHUB_REF_NAME#v}" >> "$GITHUB_OUTPUT"
+          [ -n "$PASS" ] || { echo "::warning title=No Android app this time::Add the ANDROID_KEY_PASSWORD secret first (wiki/Android.md). Everything else is released."; exit 0; }
+          [ ${#PASS} -ge 20 ] || { echo "::error::ANDROID_KEY_PASSWORD needs at least 20 characters: the key it protects is kept in public"; exit 1; }
+          echo go=yes >> "$GITHUB_OUTPUT"
+          [ ! -f packaging/android-key.enc ] || exit 0
+          keytool -genkeypair -storetype PKCS12 -keystore "$RUNNER_TEMP/key.p12" -alias hub -storepass:env PASS -keyalg RSA -keysize 4096 -validity 14600 -dname "CN=EDX Hub, O=E_DX"
+          openssl enc -aes-256-cbc -pbkdf2 -iter 600000 -salt -pass env:PASS -in "$RUNNER_TEMP/key.p12" -out packaging/android-key.enc
+          git config user.name "Maddie/Matta"; git config user.email "142403504+Edx-X11@users.noreply.github.com"
+          git add packaging/android-key.enc; git commit -qm "The Android signing key, encrypted [skip ci]"; git push origin HEAD:main
+  android:
+    needs: key
+    if: needs.key.outputs.go == 'yes'
+    uses: ./.github/workflows/android.yml
+    with: { version: '${{ needs.key.outputs.v }}' }
+    secrets: inherit
   release:
+    needs: [key, android]
+    if: ${{ !cancelled() && needs.key.result == 'success' }}   # trouble with the phones doesn't hold up the computers
     runs-on: macos-latest   # only a Mac can sign the Mac app. Everything else builds the same there
     steps:
       - uses: actions/checkout@v4
@@ -20,6 +47,10 @@ jobs:
         run: grep -qv -e '^#' -e '^$' trust/store.pub || { echo "::error::trust/store.pub has no key yet. See wiki/Signing.md"; exit 1; }
       - run: go test ./...
       - run: tools/build.sh "${GITHUB_REF_NAME#v}"
+      - if: needs.android.result == 'success'
+        uses: actions/download-artifact@v4
+        with: { name: android, path: dist }
+      - run: cd dist && rm SHA256SUMS && shasum -a 256 * > ../SUMS && mv ../SUMS SHA256SUMS && cat SHA256SUMS
       - name: Publish
         env:
           GH_TOKEN: ${{ github.token }}

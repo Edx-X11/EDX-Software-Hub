@@ -14,6 +14,7 @@ import (
 	"io"
 	"os"
 	"path"
+	"regexp"
 	"strings"
 	"unicode/utf16"
 
@@ -104,6 +105,109 @@ func signer(file string) (string, error) {
 		return hex.EncodeToString(s[:]), nil
 	}
 	return "", bad
+}
+
+// android reads an APK's package name and version number from its manifest, which is kept in a format of Android's own: a
+// list of all its words, then its tags, which point into the list.
+func android(file string) (name string, code int64, err error) {
+	z, err := zip.OpenReader(file)
+	if err != nil {
+		return "", 0, err
+	}
+	defer z.Close()
+	f, err := z.Open("AndroidManifest.xml")
+	if err != nil {
+		return "", 0, err
+	}
+	defer f.Close()
+	b, err := io.ReadAll(io.LimitReader(f, 4<<20))
+	if err != nil {
+		return "", 0, err
+	}
+	return manifest(b)
+}
+
+var packageRe = regexp.MustCompile(`^[A-Za-z][A-Za-z0-9_]*(\.[A-Za-z][A-Za-z0-9_]*)+$`)
+
+func manifest(b []byte) (name string, code int64, err error) {
+	bad := errors.New("its manifest can't be read")
+	u16 := func(at int) int {
+		if at < 0 || at+2 > len(b) {
+			return -1
+		}
+		return int(binary.LittleEndian.Uint16(b[at:]))
+	}
+	u32 := func(at int) int64 {
+		if at < 0 || at+4 > len(b) {
+			return -1
+		}
+		return int64(binary.LittleEndian.Uint32(b[at:]))
+	}
+	var word func(i int64) string
+	for at := 8; at+8 <= len(b); {
+		kind, size := u16(at), u32(at+4)
+		if size < 8 || size > int64(len(b)-at) {
+			return "", 0, bad
+		}
+		switch kind {
+		case 1: // the words
+			many, flags, start, here := u32(at+8), u32(at+16), u32(at+20), at
+			word = func(i int64) string {
+				if i < 0 || i >= many {
+					return ""
+				}
+				p := int64(here) + start + u32(here+28+int(i)*4)
+				if p < 0 || p+2 > int64(len(b)) {
+					return ""
+				}
+				if flags&256 != 0 { // how many letters, then how many bytes, each in one byte or two
+					for range 2 {
+						if p >= int64(len(b)) {
+							return ""
+						}
+						if b[p]&128 != 0 && p+1 < int64(len(b)) {
+							p++
+						}
+						p++
+					}
+					e := p
+					for e < int64(len(b)) && b[e] != 0 {
+						e++
+					}
+					return string(b[min(p, e):e])
+				}
+				n := int64(u16(int(p)))
+				if p += 2; n&0x8000 != 0 || p+2*n > int64(len(b)) {
+					return ""
+				}
+				u := make([]uint16, n)
+				for k := range u {
+					u[k] = uint16(u16(int(p) + 2*k))
+				}
+				return string(utf16.Decode(u))
+			}
+		case 0x102: // the first tag, which is always <manifest>
+			if word == nil || word(u32(at+20)) != "manifest" {
+				return "", 0, bad
+			}
+			first, each, many := at+16+u16(at+24), u16(at+26), u16(at+28)
+			for i := range max(many, 0) {
+				p := first + i*each
+				switch word(u32(p + 4)) {
+				case "package":
+					name = word(u32(p + 16))
+				case "versionCode":
+					code = u32(p + 16)
+				}
+			}
+			if !packageRe.MatchString(name) || code <= 0 {
+				return "", 0, bad
+			}
+			return name, code, nil
+		}
+		at += int(size)
+	}
+	return "", 0, bad
 }
 
 // ------------------------------------------------------------------ iPhone and iPad
@@ -347,7 +451,9 @@ func altstore(c *catalog.Catalogue, url string) ([]byte, error) {
 func phone(o *catalog.Build, file, version string) (err error) {
 	switch o.Kind {
 	case "apk":
-		o.Signer, err = signer(file)
+		if o.Signer, err = signer(file); err == nil {
+			o.Package, o.Code, err = android(file)
+		}
 	case "ipa":
 		var v string
 		if o.IPhone, v, err = iphone(file); err == nil && v != version {

@@ -1,0 +1,62 @@
+name: Android
+# Builds EDX Hub for Android and uses it on phones (emulators), old and new
+on:
+  push: { branches-ignore: [main], paths: ['android/**', 'cmd/hubsmith/**', 'internal/catalog/**', 'trust/**', '.github/workflows/android.yml'] }
+  workflow_call:
+    inputs: { version: { type: string, required: true } }
+  workflow_dispatch:
+permissions: { contents: read }
+concurrency: { group: 'android-${{ github.workflow }}-${{ github.ref }}', cancel-in-progress: true }
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    permissions: { contents: read }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with: { go-version: stable, cache: false }
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: '21' }
+      - name: Seals, tartans and signatures, the same as the store's
+        run: mkdir -p /tmp/c && javac -d /tmp/c android/src/xyz/etworks/edxhub/{Ed25519,Seal}.java android/test/Check.java && java -cp /tmp/c xyz.etworks.edxhub.Check android/test/answers.txt
+      - name: Build
+        env: { ANDROID_KEY_PASSWORD: '${{ secrets.ANDROID_KEY_PASSWORD }}', V: '${{ inputs.version }}' }
+        run: |
+          v=${V:-0.0.1}
+          # a release may have made the key a moment ago, after this commit
+          git fetch -q --depth 1 origin main && git checkout -q FETCH_HEAD -- packaging/android-key.enc 2>/dev/null || true
+          if [ -n "$ANDROID_KEY_PASSWORD" ] && [ -f packaging/android-key.enc ]; then
+            openssl enc -d -aes-256-cbc -pbkdf2 -iter 600000 -pass env:ANDROID_KEY_PASSWORD -in packaging/android-key.enc -out "$RUNNER_TEMP/key.p12"
+            export ANDROID_KEYSTORE="$RUNNER_TEMP/key.p12" ANDROID_KEY_ALIAS=hub
+          fi
+          android/build.sh "$v" "dist/EDX-Hub-$v-android.apk"
+      - uses: actions/upload-artifact@v4
+        with: { name: android, path: dist, retention-days: 14 }
+      - name: A pretend store for the phones to use
+        run: android/test/store.sh stuff && tar cf stuff.tar stuff
+      - uses: actions/upload-artifact@v4
+        with: { name: stuff, path: stuff.tar, retention-days: 3 }
+  phone:
+    needs: build
+    runs-on: ubuntu-24.04
+    strategy: { fail-fast: false, matrix: { include: [{ api: 36, name: '16', profile: pixel_6 }, { api: 33, name: '13', profile: pixel_6 }, { api: 28, name: '9', profile: pixel_2 }] } }
+    name: Android ${{ matrix.name }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with: { name: android, path: dist }
+      - uses: actions/download-artifact@v4
+        with: { name: stuff }
+      - name: Let the emulator use KVM
+        run: |
+          tar xf stuff.tar
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules && sudo udevadm trigger --name-match=kvm
+      - uses: reactivecircus/android-emulator-runner@v2
+        with: { api-level: '${{ matrix.api }}', arch: x86_64, target: google_apis, profile: '${{ matrix.profile }}', disable-animations: true, script: bash android/test/try.sh dist/*.apk stuff }
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with: { name: 'screens-${{ matrix.api }}', path: screens, if-no-files-found: ignore }
+      - name: Small copies of the pictures, for reading in the log
+        if: always()
+        run: sudo apt-get update -q >/dev/null; sudo apt-get install -yq imagemagick >/dev/null || true; for f in screens/*.png; do convert "$f" -resize 540x -quality 80 s.jpg && echo "PICTURE $(basename "$f" .png)" && base64 -w 4000 s.jpg && echo ENDPICTURE; done || true

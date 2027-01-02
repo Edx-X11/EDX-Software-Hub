@@ -23,6 +23,11 @@
   </div>
 </header>
 <main id="apps">
+  {{if .Pocket}}<section class="tool" id="android">
+    <h2>The store as an Android app</h2>
+    <p>EDX Hub for Android shows what has an update and puts it on. With Android 12 or newer it can do that by itself. It checks every app against the store's seal first.</p>
+    <p class="row"><a class="btn" href="/app/hub/">Get EDX Hub</a></p>
+  </section>{{end}}
   {{if .Phones}}<section class="tool" id="iphone">
     <h2>Apps for iPhone and iPad</h2>
     <p>Apple only lets other stores in through an app like <a href="https://altstore.io/">AltStore Classic</a> or <a href="https://sidestore.io/">SideStore</a>. Put one of them on first, then add the EDX Hub to it. All our iPhone apps show up there, with their updates.</p>

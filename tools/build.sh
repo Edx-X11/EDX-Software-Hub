@@ -1,12 +1,12 @@
 #!/bin/sh
 # Builds edxhub, and EDX Hub with its window, for every system in their manifests, into dist/. Use: tools/build.sh VERSION
-# Needs go, python3, tar and zip.
+# The Android app is android/build.sh's. Needs go, python3, tar and zip.
 set -eu
 cd "$(dirname "$0")/.."
 v=${1:?which version?}
 rm -rf dist build; mkdir dist build
 export COPYFILE_DISABLE=1   # or a Mac adds files of its own to the archives
-systems() { python3 -c "import json, sys; print(*json.load(open(sys.argv[1]))['builds'])" "$1"; }
+systems() { python3 -c "import json, sys; print(*[b for b in json.load(open(sys.argv[1]))['builds'] if not b.startswith('android/')])" "$1"; }
 make() { # what, system, processor, more linker words, where to
   CGO_ENABLED=0 GOARM=6 GOOS=$2 GOARCH=$3 go build -trimpath -ldflags "-s -w $4 -X github.com/Edx-X11/EDX-Software-Hub/internal/hub.Version=$v" -o "$5" "./cmd/$1"
 }

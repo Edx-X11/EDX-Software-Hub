@@ -284,12 +284,13 @@ func (s *server) wait(w http.ResponseWriter, r *http.Request) {
 }
 
 func (s *server) view() (*view, error) {
+	// What's installed is read while nothing can finish, or a job could end in between and its app still look as it was.
+	s.mu.Lock()
+	defer s.mu.Unlock()
 	st, err := s.h.State()
 	if err != nil {
 		return nil, err
 	}
-	s.mu.Lock()
-	defer s.mu.Unlock()
 	v := &view{Mark: s.mark, Version: hub.Version, Computer: hub.Friendly(s.h.System + "/" + s.h.Arch), Apps: []listing{}, Asking: s.asking, Trouble: s.trouble, Note: s.note}
 	have := map[string]bool{}
 	add := func(a *catalog.App, store string, r *hub.Receipt) {

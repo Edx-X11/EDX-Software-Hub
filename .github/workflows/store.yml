@@ -1,5 +1,5 @@
 name: Store
-# Looks at every app's latest release each hour, checks and signs anything new, and publishes store.etworks.xyz.
+# Looks at every app's latest release each hour, checks and signs anything new, and publishes the store.
 on:
   schedule:
     - cron: '41 * * * *'
@@ -35,6 +35,9 @@ jobs:
     needs: ready
     if: needs.ready.outputs.go == 'yes'
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pages: read
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-go@v5
@@ -42,15 +45,19 @@ jobs:
           go-version: stable
           cache: false
       - run: go test ./internal/catalog
+      - id: where
+        uses: actions/configure-pages@v5
       - name: Check, sign and build
         env:
           RBIHUB_KEY: ${{ secrets.RBIHUB_KEY }}
           FIRST: ${{ inputs.first }}
           ACCEPT: ${{ inputs.accept }}
+          URL: ${{ steps.where.outputs.base_url }}
         run: |
-          prev=https://store.etworks.xyz
+          URL=${URL%/}
+          prev=$URL
           [ "$FIRST" = true ] && prev=
-          go run ./cmd/hubsmith build -out _site -prev "$prev" -accept "$ACCEPT"
+          go run ./cmd/hubsmith build -out _site -url "$URL" -prev "$prev" -accept "$ACCEPT"
       - uses: actions/upload-pages-artifact@v3
         with:
           path: _site

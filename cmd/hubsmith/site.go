@@ -20,6 +20,7 @@ type view struct {
 	*catalog.Catalogue
 	URL, KeyID string
 	Signed     bool // false until there's a key: then the pages only promise what's true
+	Tool       bool // whether edxhub itself is out, so the pages can say how to use it
 	App        *catalog.App
 	Shelves    []shelf
 	Systems    []string
@@ -78,6 +79,9 @@ func pages(c *catalog.Catalogue, pub ed25519.PublicKey, from, to, url string) er
 	v := view{Catalogue: c, URL: url, Signed: pub != nil}
 	if v.Signed {
 		v.KeyID = catalog.KeyID(pub)
+	}
+	for _, a := range c.Apps {
+		v.Tool = v.Tool || v.Signed && a.Alias == "edxhub"
 	}
 	// Pages link to "/app/x/". On an address with a folder in it, such as github.io/EDX-Software-Hub, the folder goes first.
 	folder := ""

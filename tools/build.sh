@@ -5,6 +5,7 @@ set -eu
 cd "$(dirname "$0")/.."
 v=${1:?which version?}
 rm -rf dist build; mkdir dist build
+export COPYFILE_DISABLE=1   # or a Mac adds files of its own to the archives
 systems() { python3 -c "import json, sys; print(*json.load(open(sys.argv[1]))['builds'])" "$1"; }
 make() { # what, system, processor, more linker words, where to
   CGO_ENABLED=0 GOARM=6 GOOS=$2 GOARCH=$3 go build -trimpath -ldflags "-s -w $4 -X github.com/Edx-X11/EDX-Software-Hub/internal/hub.Version=$v" -o "$5" "./cmd/$1"
@@ -21,6 +22,8 @@ for p in $(systems apps/hub.json); do
       a="$d/EDX Hub.app/Contents"; mkdir -p "$a/MacOS" "$a/Resources"
       make edx-hub "$os" "$arch" "" "$a/MacOS/edx-hub"
       sed "s/VERSION/$v/g" packaging/Info.plist > "$a/Info.plist"; cp packaging/icon.icns "$a/Resources/"
+      # A Mac calls an app with no signature "damaged". This one says nobody at Apple knows it, which is true, and it opens.
+      if command -v codesign >/dev/null; then codesign --force --deep --sign - "$d/EDX Hub.app"; codesign --verify --deep --strict "$d/EDX Hub.app"; fi
       (cd "$d" && zip -qry "../../dist/EDX-Hub-$v-mac-$arch.zip" "EDX Hub.app") ;;
     windows)
       make edx-hub "$os" "$arch" "-H windowsgui" "$d/EDX Hub.exe"
@@ -32,4 +35,4 @@ for p in $(systems apps/hub.json); do
   echo "EDX Hub $p"
 done
 rm -rf build
-(cd dist && sha256sum * > SHA256SUMS)
+(cd dist && { sha256sum * 2>/dev/null || shasum -a 256 *; } > ../SUMS && mv ../SUMS SHA256SUMS)

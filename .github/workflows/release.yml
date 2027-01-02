@@ -1,5 +1,6 @@
 name: Release
-# Put a tag like v0.1.0 on main and this builds edxhub for every system and publishes it. The store then picks it up by itself.
+# Publish a release with a tag like v0.1.0, or push the tag, and this builds edxhub and EDX Hub for every system and adds them.
+# The store then picks them up by itself.
 on:
   push:
     tags: ['v*']
@@ -8,7 +9,7 @@ permissions:
   actions: write
 jobs:
   release:
-    runs-on: ubuntu-latest
+    runs-on: macos-latest   # only a Mac can sign the Mac app. Everything else builds the same there
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-go@v5
@@ -23,5 +24,9 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          gh release create "$GITHUB_REF_NAME" dist/* --verify-tag --title "edxhub ${GITHUB_REF_NAME#v}" --generate-notes
+          if gh release view "$GITHUB_REF_NAME" >/dev/null 2>&1; then
+            gh release upload "$GITHUB_REF_NAME" dist/* --clobber
+          else
+            gh release create "$GITHUB_REF_NAME" dist/* --verify-tag --title "EDX Hub ${GITHUB_REF_NAME#v}" --generate-notes
+          fi
           gh workflow run store.yml --ref main -f first=false || echo "::notice::The store will pick this up within the hour"

@@ -19,7 +19,7 @@ Without the secret, the **Store** workflow still publishes the website, with dow
 2. In the repository's **Settings > Secrets and variables > Actions**, add a secret called `RBIHUB_KEY` holding what's in `store.key`.
 3. Keep a copy of `store.key` in a password manager, then delete the file. Without it you can't publish, and a new key means everybody has to install edxhub again.
 4. Commit `trust/store.pub`.
-5. In **Settings > Pages**, choose **GitHub Actions** as the source, and set the domain to `store.etworks.xyz`.
+5. In **Settings > Pages**, choose **GitHub Actions** as the source. For a domain of its own, set it there and tick **Enforce HTTPS**: GitHub sends the old address on to it, and edxhub follows.
 6. Run the **Store** workflow by hand with "first" ticked.
 7. Put the tag `v0.1.0` on main to release edxhub.
 

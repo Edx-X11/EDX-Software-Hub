@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app">EDX Hub</string>
+    <color name="page">#fbf4f5</color>
+    <bool name="light">true</bool>
+    <style name="Hub" parent="android:Theme.Material.Light.NoActionBar">
+        <item name="android:windowBackground">@color/page</item>
+        <item name="android:statusBarColor">@color/page</item>
+        <item name="android:navigationBarColor">@color/page</item>
+        <item name="android:windowLightStatusBar">true</item>
+        <item name="android:colorAccent">#933f53</item>
+    </style>
+</resources>

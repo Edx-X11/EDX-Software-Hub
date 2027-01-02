@@ -67,6 +67,8 @@ type Build struct {
 	Desktop map[string]string `json:"desktop,omitempty"` // extra lines for the Linux menu entry
 	Needs   string            `json:"needs,omitempty"`   // what has to be there already, in words
 	Signer  string            `json:"signer,omitempty"`  // an APK: the checksum of its signer's certificate, which mustn't change
+	Package string            `json:"package,omitempty"` // an APK: what Android calls it
+	Code    int64             `json:"code,omitempty"`    // an APK: the number Android compares to see which is newer
 	IPhone  *IPhone           `json:"iphone,omitempty"`  // an IPA: what it says about itself
 }
 

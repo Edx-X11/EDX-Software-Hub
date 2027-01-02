@@ -201,7 +201,7 @@ func release(ctx context.Context, m *Manifest, prev *catalog.App, accept bool) (
 	put := func(s string) string { return strings.ReplaceAll(s, "{version}", version) }
 	a := &catalog.App{ID: m.ID, Alias: m.Alias, Name: m.Name, Summary: m.Summary, About: m.About, Words: m.Words, Shelf: m.Shelf, Homepage: m.Homepage,
 		Source: "https://github.com/" + m.Repo, Licence: m.Licence, Version: version, Listed: time.Now().UTC().Truncate(time.Second), Data: m.Data}
-	old, signers := map[string]catalog.Build{}, map[string]string{}
+	old, before := map[string]catalog.Build{}, map[string]catalog.Build{}
 	if prev != nil {
 		if catalog.Newer(prev.Version, version) {
 			return nil, fmt.Errorf("its latest release went back from %s to %s", prev.Version, version)
@@ -210,7 +210,7 @@ func release(ctx context.Context, m *Manifest, prev *catalog.App, accept bool) (
 			a.Listed = prev.Listed
 		}
 		for _, b := range prev.Builds {
-			signers[b.Platform] = b.Signer
+			before[b.Platform] = b
 			if prev.Version == version {
 				old[b.Name] = b
 			}
@@ -241,10 +241,10 @@ func release(ctx context.Context, m *Manifest, prev *catalog.App, accept bool) (
 				o.Bins[n] = put(t)
 			}
 		}
-		if was, ok := old[name]; ok && was.SHA256 == sum {
-			o.Size, o.Signer, o.IPhone = was.Size, was.Signer, was.IPhone // sealed already
+		if was, ok := old[name]; ok && was.SHA256 == sum && (b.Kind != "apk" || was.Package != "") {
+			o.Size, o.Signer, o.Package, o.Code, o.IPhone = was.Size, was.Signer, was.Package, was.Code, was.IPhone // sealed already
 		} else {
-			if ok && !accept { // the same version with different insides is how a break-in would look
+			if ok && was.SHA256 != sum && !accept { // the same version with different insides is how a break-in would look
 				return nil, fmt.Errorf("%s was changed after the store sealed it. If you did that on purpose, run again with -accept %s", name, m.Alias)
 			}
 			keep := ""
@@ -270,7 +270,10 @@ func release(ctx context.Context, m *Manifest, prev *catalog.App, accept bool) (
 				fmt.Printf("  ! %s is left out for %s: %v\n", m.Name, p, err)
 				continue
 			}
-			if was := signers[p]; was != "" && o.Signer != was && !accept {
+			if was := before[p]; o.Code < was.Code && !accept {
+				return nil, fmt.Errorf("%s has the number %d inside, and the version before it had %d, so phones would take it for an older one and refuse it", name, o.Code, was.Code)
+			}
+			if was := before[p].Signer; was != "" && o.Signer != was && !accept {
 				return nil, fmt.Errorf("%s was signed by somebody else this time, so phones that have it couldn't update it. If that's on purpose, run again with -accept %s", name, m.Alias)
 			}
 			fmt.Printf("  ✓ %s\n", name)
